@@ -3,13 +3,14 @@
 // Solo sin conexión, o si la red tarda demasiado, se sirve la copia guardada.
 // Iconos y demás archivos propios: copia guardada primero.
 // Sube el número de CACHE con cada versión publicada.
-const CACHE = 'mc-v2-227';
+const CACHE = 'mc-v2-227-e1';
 const PRECACHE = [
   './',
   './icon-192.png',
   './icon-512.png',
 ];
 const ESPERA_RED_MS = 5000;
+const ENTREVISTA = new URL('./entrevista', self.location).pathname;
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -55,6 +56,10 @@ self.addEventListener('fetch', event => {
   // Externo (tipos de cambio, fuentes, formularios): siempre red, sin copia
   const url = new URL(req.url);
   if (url.host !== self.location.host) return;
+
+  // La entrevista (/entrevista/) es una página independiente: siempre red, sin copia.
+  // Así no se mezcla con la copia guardada de la app.
+  if (url.pathname === ENTREVISTA || url.pathname.startsWith(ENTREVISTA + '/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(paginaDesdeRed(req));
