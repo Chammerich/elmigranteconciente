@@ -306,6 +306,8 @@ const S = [
   ["final","","a","Was sollten wir unbedingt über dich wissen, damit wir eine Arbeit finden, die zu deinen Fähigkeiten, Interessen und Zukunftsplänen passt?","¿Qué debemos saber sin falta sobre ti para encontrar un trabajo que encaje con tus capacidades, intereses y planes?","What should we definitely know about you so that we find work that fits your skills, interests and plans?"]]}
 ];
 const LI = {de:0,es:1,en:2};
+// The link to the guide only exists on the website, where both pages sit side by side.
+const ON_SITE = /\/entrevista\/(index\.html)?$/.test(location.pathname);
 const KEY = "interview-bcn-v1";
 
 // ---------- State ----------
@@ -345,6 +347,8 @@ function renderIntro(main, t){
   main.append(el("h1", null, t.introH), el("p", "lead", t.introP));
   const ul = el("ul", "steps"); t.intro.forEach(x => ul.append(el("li", null, x)));
   const box = el("div", "q"); box.append(ul); main.append(box);
+  if(ON_SITE){ const p = el("p", "lead", "¿Tienes dudas sobre el padrón, la oficina de empleo o tu permiso? "); p.style.marginTop = "16px";
+    const g = el("a", null, "Lee primero la guía."); g.href = "../guia/"; g.style.cssText = "color:var(--accent);font-weight:600"; p.append(g); main.append(p); }
 }
 function renderSection(main, s, t){
   main.append(el("h2", null, (s.k === "Z" ? "" : s.k + ". ") + s[st.lang]));
@@ -627,6 +631,7 @@ function renderPlan(main){
     if(!isNaN(d)) c.append(el("div", "date", "Tu permiso vale hasta el " + fmt(d) + ". Puedes pedir el nuevo desde el " + fmt(f) + ".")); }
   const ol = el("ol"); PLAN.forEach(([h, x]) => { const li = el("li"); li.append(el("b", null, h), el("span", null, x)); ol.append(li); });
   c.append(ol, el("p", null, "¿Y si un paso no sale a la primera? Tranquilo: hay otros caminos, por ejemplo una prórroga de un año si estás apuntado en el SOC y buscando trabajo. Antes de presentar la solicitud lo revisamos todo contigo."));
+  if(ON_SITE){ const g = el("a", "btn", "Leer la guía paso a paso"); g.id = "to-guia"; g.href = "../guia/"; g.style.cssText = "width:100%;margin-top:14px"; c.append(g); }
   const fine = el("p", "fine", "Esta es una explicación sencilla y no sustituye el consejo de un especialista en extranjería."); c.append(fine);
   main.append(c);
 }

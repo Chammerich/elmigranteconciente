@@ -76,6 +76,7 @@ nav.foot{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border
 nav.foot div{max-width:640px;margin:0 auto;display:flex;gap:10px}
 .btn{font:600 16px var(--f-body);border-radius:10px;padding:13px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);flex:1}
+a.btn{display:block;text-align:center;text-decoration:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fine{font-size:13px;color:var(--muted);margin-top:22px}
 </style>
@@ -192,6 +193,10 @@ function renderHome(main){
     b.addEventListener("click", () => go(i, 0));
     main.append(b);
   });
+  if(/\/guia\/(index\.html)?$/.test(location.pathname)){ // only on the website, where the interview sits next to the guide
+    const c = el("section", "card"); c.style.marginTop = "20px";
+    c.append(el("p", null, "¿Ya lo tienes claro? El siguiente paso es contarnos qué sabes hacer y qué trabajo buscas."));
+    const a = el("a", "btn primary", "Hacer la entrevista profesional"); a.id = "to-entrevista"; a.href = "../entrevista/"; c.append(a); main.append(c); }
   main.append(el("p", "fine", "Esta guía es una explicación sencilla. No sustituye el consejo de un especialista en extranjería ni la información de las oficinas. Las normas y los requisitos pueden cambiar: confirma siempre los detalles antes de un trámite."));
 }
 function go(t, i){ cur = t; idx = i; try{ history.replaceState(null, "", t === null ? "#inicio" : "#" + TOPICS[t].id); }catch(e){} render(); window.scrollTo(0, 0); }
