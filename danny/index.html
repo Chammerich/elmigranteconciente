@@ -311,6 +311,7 @@ function render(){
   $("bar").style.width = (st.step === 0 ? 0 : Math.round(Math.min(st.step === LAST && st.ret ? st.ret - 1 : st.step, DOCS) / DOCS * 100)) + "%";
   $("stepinfo").textContent = (st.step >= 1 && st.step <= DOCS) ? t.step(st.step, DOCS, n, m) : "";
   $("back").textContent = st.step === LAST ? (st.ret ? t.cont : t.edit) : t.back;
+  const goOn = st.step === LAST && !!st.ret; $("back").classList.toggle("wa", goOn); $("back").style.flex = goOn ? "1" : "";
   $("back").hidden = st.step === 0;
   $("next").hidden = st.step === LAST;
   $("next").textContent = st.step === 0 ? t.start : (st.step === DOCS ? t.finish : t.next);
