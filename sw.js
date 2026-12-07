@@ -3,15 +3,15 @@
 // Solo sin conexión, o si la red tarda demasiado, se sirve la copia guardada.
 // Iconos y demás archivos propios: copia guardada primero.
 // Sube el número de CACHE con cada versión publicada.
-const CACHE = 'mc-v2-227-e2';
+const CACHE = 'mc-v2-227-e3';
 const PRECACHE = [
   './',
   './icon-192.png',
   './icon-512.png',
 ];
 const ESPERA_RED_MS = 5000;
-// Páginas independientes de la app: la entrevista y la guía.
-const APARTE = ['./entrevista', './guia'].map(p => new URL(p, self.location).pathname);
+// Páginas independientes de la app: la entrevista, la guía y el perfil.
+const APARTE = ['./entrevista', './guia', './danny'].map(p => new URL(p, self.location).pathname);
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -58,7 +58,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.host !== self.location.host) return;
 
-  // La entrevista (/entrevista/) y la guía (/guia/) son páginas independientes: siempre red, sin copia.
+  // Las páginas independientes (/entrevista/, /guia/, /danny/): siempre red, sin copia.
   // Así no se mezcla con la copia guardada de la app.
   if (APARTE.some(p => url.pathname === p || url.pathname.startsWith(p + '/'))) return;
 
