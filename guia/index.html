@@ -143,6 +143,19 @@ const TOPICS = [
   {h:"Lo que también miran", list:["Que no tengas antecedentes penales.","Que estés al día con Hacienda y con la Seguridad Social.","Si tienes hijos en edad escolar, que vayan al colegio."],
    tip:["warn","Pide que lo revisen","Antes de presentar la solicitud, enséñale tus papeles a una entidad de apoyo o a un especialista en extranjería. Hay detalles que dependen de tu caso."]},
   {h:"Tu lista", p:["Seis pasos. Marca los que ya tienes."], todo:["Sé la fecha en que caduca mi permiso","Mi padrón está donde vivo","Estoy apuntado en la oficina de empleo, sin interrupciones","Trabajo con contrato, o lo estoy buscando activamente","Hago un curso de catalán o me he apuntado a uno","Guardo contratos, nóminas, vida laboral y la hoja del SOC"]}
+ ]},
+ {id:"carne", t:"Tu carné de conducir", s:"Cómo cambiarlo por uno español", cards:[
+  {h:"Tu carné vale seis meses", p:["Con el carné de tu país puedes conducir en España durante los primeros seis meses desde que tienes la residencia.","El plazo cuenta desde tu residencia, no desde el día en que llegaste. Pasados los seis meses, ese carné ya no sirve para conducir aquí."],
+   tip:["warn","Ojo","Si ya han pasado los seis meses, no conduzcas hasta tener el carné español. Te pueden multar por conducir sin un permiso válido."]},
+  {h:"No hace falta empezar de cero", p:["España tiene acuerdos con muchos países, entre ellos Colombia. Si tu país tiene acuerdo, puedes cambiar tu carné por uno español. Se llama «canje».","Para coche y moto no hay que hacer examen. Para camión o autobús sí hay que pasar una prueba."],
+   tip:["good","Buena noticia","El canje se puede pedir aunque ya hayan pasado los seis meses, mientras tu carné siga vigente."]},
+  {h:"Lo que necesitas", list:["Tu carné original y vigente, sin caducar.","Que te lo dieran antes de venir a vivir a España.","Tu TIE o tu pasaporte, y tu empadronamiento.","Un reconocimiento médico sencillo en un centro de reconocimiento de conductores, según el tipo de carné."],
+   tip:["info","Si tu país no tiene acuerdo","Entonces hay que sacar el carné español desde el principio, con examen teórico y práctico."]},
+  {h:"Cómo se hace", steps:["Entra en la web de la DGT (Tráfico), busca «canje de permisos» y elige tu país.","Primero la DGT comprueba tu carné con tu país. Puede tardar unas semanas.","Cuando esté comprobado, presenta la solicitud: por internet o con cita en la Jefatura de Tráfico.","Paga la tasa y entrega tu carné. Te dan el carné español."],
+   tip:["warn","Confirma antes","Mira en la web de la DGT los papeles exactos y el precio para tu país. Pueden cambiar."]},
+  {h:"¿Por qué merece la pena?", list:["Con carné español tienes más opciones de trabajo: reparto, almacén, comercial.","Puedes ponerlo en tu currículum sin explicaciones.","Te sirve de documento en muchos sitios."],
+   tip:["good","Hazlo con calma","No hay prisa por el plazo. Lo único importante es no conducir hasta tener el carné nuevo."]},
+  {h:"Tu lista", p:["Marca lo que ya tienes hecho."], todo:["Sé si mi carné sigue vigente y de qué fecha es","He mirado en la web de la DGT los requisitos para mi país","He pedido la comprobación de mi carné","He pasado el reconocimiento médico","Tengo mi carné español"]}
  ]}
 ];
 const KEY = "guia-bcn-v1";
@@ -182,8 +195,8 @@ function render(){
   if(last){ st.seen[tp.id] = true; persist(); }
 }
 function renderHome(main){
-  main.append(el("h1", null, "Padrón, empleo y permiso"),
-    el("p", "lead", "Tres temas, explicados con palabras sencillas. Cada uno se lee en dos o tres minutos. Ve a tu ritmo: lo importante es dar un paso cada vez."));
+  main.append(el("h1", null, "Padrón, empleo, permiso y carné"),
+    el("p", "lead", "Cuatro temas, explicados con palabras sencillas. Cada uno se lee en dos o tres minutos. Ve a tu ritmo: lo importante es dar un paso cada vez."));
   TOPICS.forEach((tp, i) => {
     const b = el("button", "topic" + (st.seen[tp.id] ? " done" : "")); b.type = "button"; b.id = "topic-" + tp.id;
     const tx = el("div"); tx.append(el("b", null, tp.t), el("span", "s", tp.s));
