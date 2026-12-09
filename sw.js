@@ -3,7 +3,7 @@
 // Solo sin conexión, o si la red tarda demasiado, se sirve la copia guardada.
 // Iconos y demás archivos propios: copia guardada primero.
 // Sube el número de CACHE con cada versión publicada.
-const CACHE = 'mc-v2-227-e6';
+const CACHE = 'mc-v2-227-e7';
 const PRECACHE = [
   './',
   './icon-192.png',
@@ -11,7 +11,7 @@ const PRECACHE = [
 ];
 const ESPERA_RED_MS = 5000;
 // Páginas independientes de la app: la entrevista, la guía y el perfil.
-const APARTE = ['./entrevista', './guia', './danny', './erick', './jaimer', './juan'].map(p => new URL(p, self.location).pathname);
+const APARTE = ['./entrevista', './guia', './danny', './erick', './jaimer', './juan', './ag-limpieza'].map(p => new URL(p, self.location).pathname);
 
 self.addEventListener('install', event => {
   event.waitUntil(
