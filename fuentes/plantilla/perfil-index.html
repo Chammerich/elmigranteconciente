@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil profesional y financiero</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow column, one section per step, sticky progress on top, sticky nav at the bottom. */
+:root{
+  --bg:#f2f4f8; --surface:#ffffff; --ink:#131c33; --muted:#5b6680; --line:#d5dbe7;
+  --accent:#1f4fd8; --accent-ink:#ffffff; --accent-soft:#e4ebfd;
+  --wa:#128c4a; --wa-ink:#ffffff; --warn:#b4530a;
+  --f-display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1322; --surface:#182036; --ink:#e9edf7; --muted:#9aa5bf; --line:#2c3754;
+    --accent:#7d9dff; --accent-ink:#0b1020; --accent-soft:#232f52;
+    --wa:#2fbf71; --wa-ink:#06200f; --warn:#f0a35a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1322; --surface:#182036; --ink:#e9edf7; --muted:#9aa5bf; --line:#2c3754;
+  --accent:#7d9dff; --accent-ink:#0b1020; --accent-soft:#232f52;
+  --wa:#2fbf71; --wa-ink:#06200f; --warn:#f0a35a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.45}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 120px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:16px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:var(--surface);color:var(--muted);font:600 14px var(--f-body);padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .25s}
+.stepinfo{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+h1{font-family:var(--f-display);font-size:30px;line-height:1.1;margin:28px 0 8px;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:24px;line-height:1.15;margin:26px 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 20px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.q label.main,.q .main{display:block;font-weight:600;margin-bottom:10px}
+.q .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:6px}
+.q .hint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:block;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:15px}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.note{margin-top:10px}
+.note input{font-size:15px}
+nav.foot{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+nav.foot div{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.btn{font:600 16px var(--f-body);border-radius:10px;padding:13px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);flex:1}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:var(--wa-ink)}
+.btn[disabled]{opacity:.45;cursor:default}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.actions .btn{width:100%;padding:16px}
+.status{font-size:15px;color:var(--muted);min-height:1.4em;margin-top:10px}
+.status.warn{color:var(--warn)}
+.steps{margin:0;padding-left:22px}
+.steps li{margin:6px 0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;margin:16px 0 0}
+.warm{font-size:18px;margin:0 0 14px}
+.warm.sign{margin-top:18px;font-weight:600}
+.whyp{margin:0 0 10px;color:var(--muted)}
+.whyp:last-child{margin-bottom:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.card h3{font-family:var(--f-display);font-size:19px;margin:0 0 6px}
+.card p{margin:0 0 4px;color:var(--muted);font-size:15px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.filebtn{position:relative;overflow:hidden;width:100%;padding:16px;border-style:dashed;border-width:2px;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.filebtn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.doc{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center}
+.doc .nm{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.doc .sz{font-size:13px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.doc select{grid-column:1/-1;width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.doc .rm{padding:8px 12px;font-size:14px}
+.grp{font-family:var(--f-display);font-size:18px;margin:26px 0 0}
+.item .ttl{font-weight:600}
+.item .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.item .addf{position:relative;overflow:hidden;padding:8px 14px;font-size:15px;border-radius:999px;border-color:var(--accent);color:var(--accent);margin-left:auto}
+.item .addf input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.item .addf:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.item .file{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.item .file span{min-width:0;overflow-wrap:anywhere}
+.item .rm{padding:6px 10px;font-size:13px;flex:none}
+.item.ok{border-color:var(--wa)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0}
+.plan ol{margin:12px 0 14px;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}
+.plan li{counter-increment:p;position:relative;padding-left:44px}
+.plan li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.plan li b{display:block;color:var(--ink)}
+.plan li span{color:var(--muted);font-size:15px}
+.plan .date{background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-top:12px;color:var(--ink);font-weight:600;font-size:15px}
+.plan .fine{font-size:13px;margin-top:14px}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;margin-top:22px}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:0;margin-top:24px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="toprow">
+      <span class="brand" id="brand"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <div class="stepinfo" id="stepinfo"></div>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="foot"><div>
+  <button type="button" class="btn" id="back"></button>
+  <button type="button" class="btn primary" id="next"></button>
+</div></nav>
+
+<script>
+"use strict";
+// ---------- Texts ----------
+const UI = {
+  de:{brand:"Berufliches Interview",back:"Zurück",next:"Weiter",finish:"Fertig",start:"Interview starten",
+    step:(a,b,n,m)=>`Teil ${a} von ${b} · ${n} von ${m} Fragen beantwortet`,
+    introH:"Berufliches Interview und Kompetenzprofil",
+    introP:"Mit deinen Antworten erstellen wir deinen Lebenslauf, eine Analyse deiner beruflichen Möglichkeiten in Barcelona und einen persönlichen Plan für Kurse und nächste Schritte.",
+    intro:["Es gibt 9 kurze Teile. Du brauchst etwa 20 bis 30 Minuten.","Du kannst Fragen leer lassen, wenn du die Antwort nicht weißt.","Deine Antworten bleiben auf diesem Gerät, bis du die Datei selbst teilst. Du kannst pausieren und später weitermachen.","Antworte in der Sprache, in der du dich am besten ausdrücken kannst."],
+    note:"Ergänzung (freiwillig)",doneH:"Geschafft. Danke!",
+    doneP:"Speichere jetzt die Datei mit deinen Antworten und schicke sie per WhatsApp.",
+    save:"1. Datei speichern (.md)",wa:"2. Per WhatsApp teilen",copy:"Text kopieren",
+    saved:"Datei gespeichert. Du kannst sie jetzt in WhatsApp als Dokument anhängen.",
+    declined:"Speichern abgebrochen. Tippe noch einmal auf den Knopf, um es erneut zu versuchen.",
+    nosave:"Speichern ist in dieser Ansicht nicht möglich. Nutze stattdessen „Text kopieren“ oder teile die Antworten direkt per WhatsApp.",
+    copied:"Text kopiert. Du kannst ihn jetzt in WhatsApp einfügen.",nocopy:"Kopieren nicht möglich. Markiere den Text in der Vorschau unten und kopiere ihn von Hand.",
+    waHint:"WhatsApp öffnet sich mit deinen Antworten als Nachricht. Wähle den Kontakt und sende ab. Die gespeicherte Datei kannst du dort zusätzlich als Dokument anhängen.",
+    preview:"Vorschau der Datei",edit:"Antworten ändern",reset:"Alle Antworten löschen und neu beginnen",
+    resetQ:"Wirklich alles löschen? Noch einmal tippen zum Bestätigen."},
+  es:{brand:"Entrevista profesional",back:"Atrás",next:"Siguiente",finish:"Terminar",start:"Empezar la entrevista",
+    step:(a,b,n,m)=>`Parte ${a} de ${b} · ${n} de ${m} preguntas respondidas`,
+    introH:"Entrevista profesional y perfil de competencias",
+    introP:"Con tus respuestas preparamos tu currículum, un análisis de tus posibilidades laborales en Barcelona y un plan personal de cursos y próximos pasos.",
+    docsH:"Documentos (opcional)",docsP:"Esta es la lista de documentos habituales para tu permiso, su renovación y la búsqueda de trabajo. Marca los que tienes y, si quieres, añade una foto o un PDF de cada uno. Puedes hacer la foto con la cámara. Todo se queda en tu móvil y se guarda junto con tus respuestas.",
+    have:"Lo tengo",nohave:"No lo tengo",addf:"+ Foto o PDF",expL:"¿Hasta qué fecha es válido tu permiso de residencia (TIE)?",expH:"Lo necesitamos para preparar la renovación a tiempo.",
+    otherG:"Otros documentos",otherP:"¿Tienes otro documento importante que no está en la lista? Escribe su nombre y añádelo.",otherPh:"Nombre del documento",otherAdd:"Añadir",rmItem:"Quitar de la lista",
+    add:"Añadir fotos o PDF",rm:"Quitar",docsNone:"Todavía no has añadido ningún documento. Puedes continuar sin documentos.",
+    docsSum:(n,sz)=>`${n} documento${n===1?"":"s"} · ${sz}`,
+    saveH:"Guardar en tu móvil",saveTag:"Paso 1",
+    saveP0:"Se guarda un archivo de texto (.md) con tus respuestas.",
+    saveP:(n)=>`Se guarda un paquete (.zip) con tus respuestas y ${n} documento${n===1?"":"s"}.`,
+    saveMd:"Guardar respuestas (.md)",saveZip:"Guardar paquete (.zip)",
+    savedZip:"Paquete guardado en tu móvil.",savedMd:"Archivo guardado en tu móvil.",
+    zipFail:"No se pudo crear el paquete con los documentos. Se han guardado solo las respuestas.",
+    working:"Preparando el archivo…",
+    waH:"Enviar por WhatsApp",waTag:"Opcional",
+    waP:"Si quieres, envía tus respuestas por WhatsApp o WhatsApp Business. Se abre el chat con Christian con tus respuestas ya escritas; solo tienes que pulsar enviar.",
+    waDocs:"Los documentos no se envían solos. Para enviarlos, adjunta en el chat el archivo guardado en el paso 1: clip → Documento.",
+    waBtn:"Enviar mis respuestas a Christian",
+    intro:["Hay 10 partes cortas. Necesitas entre 20 y 30 minutos.","Al final puedes añadir fotos o PDF de tus títulos y certificados.","Puedes dejar preguntas en blanco si no sabes la respuesta.","Tus respuestas se quedan en este dispositivo hasta que tú compartas el archivo. Puedes parar y seguir más tarde.","Responde en el idioma en el que te expreses mejor."],
+    note:"Detalles (opcional)",doneH:"¡Listo, gracias!",
+    doneP:"Ahora guarda el archivo con tus respuestas y envíalo por WhatsApp.",
+    save:"1. Guardar archivo (.md)",wa:"2. Compartir por WhatsApp",copy:"Copiar texto",
+    saved:"Archivo guardado. Ahora puedes adjuntarlo en WhatsApp como documento.",
+    declined:"Guardado cancelado. Pulsa otra vez el botón para intentarlo de nuevo.",
+    nosave:"No se puede guardar en esta vista. Usa «Copiar texto» o comparte las respuestas directamente por WhatsApp.",
+    copied:"Texto copiado. Ya puedes pegarlo en WhatsApp.",nocopy:"No se pudo copiar. Selecciona el texto de la vista previa y cópialo a mano.",
+    waHint:"WhatsApp se abre con tus respuestas como mensaje. Elige el contacto y envía. También puedes adjuntar allí el archivo guardado como documento.",
+    preview:"Vista previa del archivo",edit:"Cambiar respuestas",reset:"Borrar todas las respuestas y empezar de nuevo",
+    resetQ:"¿Borrar todo? Pulsa otra vez para confirmar."},
+  en:{brand:"Career interview",back:"Back",next:"Next",finish:"Finish",start:"Start the interview",
+    step:(a,b,n,m)=>`Part ${a} of ${b} · ${n} of ${m} questions answered`,
+    introH:"Career interview and skills profile",
+    introP:"We use your answers to write your CV, an analysis of your job options in Barcelona and a personal plan for courses and next steps.",
+    intro:["There are 9 short parts. You need about 20 to 30 minutes.","You can leave a question empty if you do not know the answer.","Your answers stay on this device until you share the file yourself. You can pause and continue later.","Answer in the language you express yourself best in."],
+    note:"Details (optional)",doneH:"Done. Thank you!",
+    doneP:"Now save the file with your answers and send it by WhatsApp.",
+    save:"1. Save file (.md)",wa:"2. Share on WhatsApp",copy:"Copy text",
+    saved:"File saved. You can now attach it in WhatsApp as a document.",
+    declined:"Saving was cancelled. Tap the button again to retry.",
+    nosave:"Saving is not possible in this view. Use “Copy text” or share the answers directly on WhatsApp.",
+    copied:"Text copied. You can paste it into WhatsApp now.",nocopy:"Could not copy. Select the text in the preview below and copy it by hand.",
+    waHint:"WhatsApp opens with your answers as a message. Pick the contact and send. You can also attach the saved file there as a document.",
+    preview:"File preview",edit:"Change answers",reset:"Delete all answers and start again",
+    resetQ:"Really delete everything? Tap again to confirm."}
+};
+// Option sets: [de, es, en]
+const O = {
+  lvl:[["", "Ninguno", ""], ["", "Principiante", ""], ["", "Básico", ""], ["", "Intermedio", ""], ["", "Bueno", ""], ["", "Muy bueno", ""]],
+  yn:[["", "Sí", ""], ["", "No", ""]],
+  ynu:[["", "Sí", ""], ["", "No", ""], ["", "No lo sé", ""]],
+  ymn:[["", "Sí", ""], ["", "Quizás", ""], ["", "No", ""]],
+  ysn:[["", "Sí", ""], ["", "Un poco", ""], ["", "No", ""]],
+  ynna:[["", "Sí", ""], ["", "No", ""], ["", "No aplica", ""]],
+  pc:[["", "Ninguna", ""], ["", "Poca", ""], ["", "Buena", ""], ["", "Muy buena", ""]],
+  civil:[["", "Soltero/a", ""], ["", "Casado/a o pareja de hecho", ""], ["", "Separado/a o divorciado/a", ""], ["", "Viudo/a", ""]],
+  permit:[["", "Residencia y trabajo por cuenta ajena", ""], ["", "Residencia y trabajo por cuenta propia", ""], ["", "Arraigo (social, laboral, familiar o para la formación)", ""], ["", "Regularización extraordinaria 2026", ""], ["", "Protección internacional o solicitud en trámite", ""], ["", "Residencia de larga duración", ""], ["", "Familiar de ciudadano de la UE o español", ""], ["", "Estancia por estudios", ""], ["", "Nacionalidad española", ""], ["", "Otra", ""], ["", "No lo sé", ""]],
+  work:[["", "Sí, sin límites", ""], ["", "Sí, con límites de sector, zona u horas", ""], ["", "No", ""], ["", "No lo sé", ""]],
+  nac:[["", "No", ""], ["", "En preparación", ""], ["", "Presentada, en trámite", ""], ["", "Concedida", ""]],
+  padron:[["", "Sí", ""], ["", "No, en otro municipio", ""], ["", "No estoy empadronado", ""], ["", "No lo sé", ""]],
+  study:[["", "No", ""], ["", "Iniciados", ""], ["", "Terminados", ""]],
+  docs:[["", "Sí", ""], ["", "En parte", ""], ["", "No", ""]],
+  recog:[["", "Sí", ""], ["", "En parte", ""], ["", "En trámite", ""], ["", "No", ""], ["", "No lo sé", ""]],
+  sit:[["", "Trabajo por cuenta ajena con contrato", ""], ["", "Trabajo por cuenta propia (autónomo)", ""], ["", "Trabajo sin contrato", ""], ["", "Desempleado", ""], ["", "Estudiante", ""], ["", "Otra", ""]],
+  contr:[["", "Indefinido", ""], ["", "Temporal", ""], ["", "Fijo discontinuo", ""], ["", "Sin contrato", ""], ["", "No aplica", ""]],
+  fields:[["", "Hostelería / restaurante / cocina", ""], ["", "Hotel / turismo", ""], ["", "Limpieza / pisos", ""], ["", "Almacén / logística", ""], ["", "Transporte / reparto", ""], ["", "Construcción / oficios", ""], ["", "Producción / industria", ""], ["", "Ventas / comercio", ""], ["", "Agricultura", ""], ["", "Oficina / administración", ""], ["", "Informática", ""], ["", "Cuidados / asistencia", ""], ["", "Otros", ""]],
+  phys:[["", "Sí", ""], ["", "Con limitaciones", ""], ["", "No", ""]],
+  drive:[["", "Bicicleta", ""], ["", "Moto", ""], ["", "Coche", ""], ["", "Ninguno", ""]],
+  team:[["", "Solo", ""], ["", "En equipo", ""], ["", "Indistinto", ""]],
+  rel:[["", "Fiable", ""], ["", "Puntual", ""], ["", "Organizado", ""]],
+  inter:[["", "Oficios", ""], ["", "Técnica", ""], ["", "Hostelería", ""], ["", "Comercio", ""], ["", "Logística", ""], ["", "Turismo", ""], ["", "Oficina", ""]],
+  speed:[["", "Trabajar cuanto antes", ""], ["", "Primero formación", ""], ["", "Las dos cosas a la vez", ""]],
+  commute:[["", "Hasta 30 minutos", ""], ["", "Hasta 60 minutos", ""], ["", "Más de 60 minutos", ""]],
+  transp:[["", "Ninguno", ""], ["", "Bicicleta", ""], ["", "Moto", ""], ["", "Coche", ""], ["", "Abono de transporte", ""]],
+  aloj:[["", "Habitación alquilada", ""], ["", "Piso alquilado a su nombre", ""], ["", "Piso compartido", ""], ["", "Vivienda de familiares o amigos", ""], ["", "Vivienda en propiedad", ""], ["", "Otro", ""]],
+  ing:[["", "Salario con contrato", ""], ["", "Trabajo por cuenta propia", ""], ["", "Trabajo sin contrato", ""], ["", "Prestación o subsidio", ""], ["", "Ayuda de familiares", ""], ["", "Alquileres u otras rentas", ""], ["", "Otros", ""]],
+  estab:[["", "Sí", ""], ["", "Varían un poco", ""], ["", "Varían mucho", ""]],
+  finmes:[["", "Sobra dinero", ""], ["", "Queda lo justo", ""], ["", "Falta dinero", ""]],
+  cuentas:[["", "En España", ""], ["", "En Colombia", ""], ["", "En otro país", ""], ["", "Ninguna", ""]],
+  meses:[["", "Menos de 1 mes", ""], ["", "1 o 2 meses", ""], ["", "De 3 a 6 meses", ""], ["", "Más de 6 meses", ""]],
+  vis:[["", "VIS (interés social)", ""], ["", "VIP (interés prioritario)", ""], ["", "No VIS", ""], ["", "No lo sé", ""]],
+  obra:[["", "Sobre planos, obra no iniciada", ""], ["", "En construcción", ""], ["", "Terminada, sin entregar", ""], ["", "Entregada", ""], ["", "No lo sé", ""]],
+  visita:[["", "Sí, personalmente", ""], ["", "Sí, otra persona de confianza", ""], ["", "No", ""]],
+  firm:[["", "Formulario o carta de separación", ""], ["", "Encargo fiduciario o vinculación a la fiducia", ""], ["", "Promesa de compraventa", ""], ["", "Escritura pública", ""], ["", "Otros", ""], ["", "No lo sé", ""]],
+  titular:[["", "Solo yo", ""], ["", "Yo y otra persona", ""], ["", "Otra persona en mi nombre", ""], ["", "No lo sé", ""]],
+  fijo:[["", "Fijo", ""], ["", "Puede cambiar", ""], ["", "No lo sé", ""]],
+  pagos:[["", "Al día", ""], ["", "Retraso de una o dos cuotas", ""], ["", "Retraso de tres o más cuotas", ""], ["", "Pagos suspendidos", ""]],
+  resto:[["", "Crédito hipotecario en Colombia", ""], ["", "Leasing habitacional", ""], ["", "Crédito en España", ""], ["", "Ahorros propios", ""], ["", "Subsidio de vivienda", ""], ["", "Ayuda de familiares", ""], ["", "No lo sé", ""]],
+  cred:[["", "Aprobado", ""], ["", "Preaprobado", ""], ["", "Solicitado, sin respuesta", ""], ["", "No solicitado", ""], ["", "Denegado", ""]],
+  subs:[["", "Sí, concedido", ""], ["", "Solicitado", ""], ["", "No", ""], ["", "No lo sé", ""]],
+  origen:[["", "Ahorros de mi trabajo en España", ""], ["", "Ahorros anteriores", ""], ["", "Préstamo en España", ""], ["", "Préstamo en Colombia", ""], ["", "Dinero de familiares", ""], ["", "Otros", ""]],
+  envio:[["", "Empresa de remesas", ""], ["", "Transferencia bancaria internacional", ""], ["", "Cuenta propia en Colombia", ""], ["", "A través de un familiar", ""], ["", "Otro", ""]],
+  just:[["", "Sí, todos", ""], ["", "Algunos", ""], ["", "No", ""]],
+  fin:[["", "Vivir en ella", ""], ["", "Vivienda para familiares", ""], ["", "Alquilarla", ""], ["", "Inversión para vender", ""], ["", "Aún no decidido", ""]],
+  volver:[["", "Sí, en menos de dos años", ""], ["", "Sí, a más largo plazo", ""], ["", "No", ""], ["", "No lo sé", ""]],
+  renta:[["", "Sí, todos los años", ""], ["", "Algún año", ""], ["", "Nunca", ""], ["", "No lo sé", ""]],
+  m720:[["", "Sí", ""], ["", "No", ""], ["", "No sé qué es", ""]],
+  preoc:[["", "Trabajo", ""], ["", "Dinero o deudas", ""], ["", "Vivienda en Madrid", ""], ["", "La compra en Colombia", ""], ["", "Permiso de residencia", ""], ["", "Familia", ""], ["", "Salud", ""], ["", "Otro", ""]],
+  penal:[["", "No", ""], ["", "Sí, antiguos o ya cancelados", ""], ["", "Sí, vigentes", ""], ["", "Hay un procedimiento en curso", ""], ["", "No lo sé", ""]]
+};
+const S = [
+ {k:"A",de:"",es:"Situación actual y preocupaciones",en:"",q:[["p1", 1, "m", "", "Ámbitos que le preocupan en este momento", "", "preoc", 0, "", "", ""], ["p2", 2, "a", "", "Descripción de la situación que más le preocupa", "", null, 0, "", "", ""], ["p3", 3, "c", "", "¿Existe una fecha límite o un plazo próximo?", "", "yn", 1, "", "En el campo de detalles, indique la fecha y de qué se trata", ""], ["p4", 4, "a", "", "Qué necesitaría resolver primero para estar más tranquilo", "", null, 0, "", "", ""], ["p5", 5, "c", "", "¿Hay algo que prefiera tratar en persona y no por escrito?", "", "yn", 0, "", "", ""]]},
+ {k:"B",de:"",es:"Datos personales",en:"",q:[["name", "", "t", "", "Nombre y apellidos", "", null, 0, "", "", ""], ["p6", 6, "n", "", "Edad", "", null, 0, "", "", ""], ["p7", 7, "t", "", "Nacionalidad o nacionalidades", "", null, 0, "", "", ""], ["p8", 8, "t", "", "Municipio y barrio de residencia", "", null, 0, "", "Por ejemplo: Madrid, Carabanchel", ""], ["p9", 9, "tel", "", "Teléfono", "", null, 0, "", "", ""], ["email", "", "mail", "", "Correo electrónico", "", null, 0, "", "", ""], ["p10", 10, "t", "", "Fecha de llegada a España", "", null, 0, "", "Mes y año", ""], ["p11", 11, "c", "", "Estado civil", "", "civil", 0, "", "", ""], ["p12", 12, "a", "", "Personas a su cargo", "", null, 0, "", "Indique quiénes son, su edad y si viven en España o en otro país. Si no hay ninguna, escriba «ninguna».", ""], ["p13", 13, "t", "", "Idiomas que habla", "", null, 0, "", "", ""], ["p14", 14, "c", "", "Nivel de inglés", "", "lvl", 0, "", "", ""]]},
+ {k:"C",de:"",es:"Residencia y permiso de trabajo",en:"",q:[["p15", 15, "c", "", "Tipo de autorización de residencia actual", "", "permit", 1, "", "", ""], ["p16", 16, "c", "", "¿La autorización le permite trabajar?", "", "work", 1, "", "", ""], ["p17", 17, "c", "", "¿Tiene algún trámite de extranjería en curso?", "", "ynu", 1, "", "Renovación, modificación, recurso u otro", ""], ["p18", 18, "c", "", "¿Ha solicitado la nacionalidad española?", "", "nac", 0, "", "", ""], ["p19", 19, "c", "", "¿Dispone de número de la Seguridad Social?", "", "ynu", 0, "", "", ""], ["p20", 20, "c", "", "¿Está empadronado en el municipio donde vive?", "", "padron", 0, "", "", ""], ["p21", 21, "c", "", "¿Está inscrito como demandante de empleo?", "", "yn", 0, "", "", ""]]},
+ {k:"D",de:"",es:"Antecedentes y sanciones",en:"",q:[["p22", 22, "c", "", "¿Tiene antecedentes penales o policiales, en España o en otro país?", "", "penal", 1, "", "", ""], ["p23", 23, "c", "", "¿Tiene multas o sanciones pendientes de pago?", "", "yn", 1, "", "De tráfico, Hacienda, Seguridad Social, extranjería u otras. En el campo de detalles, indique el motivo y el importe.", ""], ["p24", 24, "c", "", "¿Ha tenido en el pasado multas o sanciones ya pagadas?", "", "yn", 1, "", "", ""], ["p25", 25, "c", "", "¿Tiene algún procedimiento judicial o administrativo en curso?", "", "ynu", 1, "", "", ""]]},
+ {k:"E",de:"",es:"Vivienda en Madrid",en:"",q:[["p26", 26, "c", "", "Tipo de alojamiento", "", "aloj", 0, "", "", ""], ["p27", 27, "n", "", "Coste mensual de la vivienda, con suministros (euros)", "", null, 0, "", "", ""], ["p28", 28, "c", "", "¿Tiene contrato de alquiler por escrito?", "", "ynna", 0, "", "", ""], ["p29", 29, "c", "", "¿Existe riesgo de tener que dejar la vivienda en los próximos meses?", "", "ynu", 1, "", "", ""], ["p30", 30, "c", "", "¿Entregó una fianza o depósito por la vivienda?", "", "ynna", 1, "", "En el campo de detalles, indique el importe y a quién se entregó", ""], ["p31", 31, "c", "", "¿Dispone de un justificante de la fianza o consta en el contrato?", "", "ynu", 0, "", "", ""]]},
+ {k:"F",de:"",es:"Ingresos y gastos mensuales",en:"",q:[["p32", 32, "n", "", "Ingresos netos mensuales totales (euros)", "", null, 0, "", "", ""], ["p33", 33, "m", "", "Origen de los ingresos", "", "ing", 1, "", "", ""], ["p34", 34, "c", "", "¿Son estables los ingresos de un mes a otro?", "", "estab", 0, "", "", ""], ["p35", 35, "n", "", "Gasto mensual en alimentación (euros)", "", null, 0, "", "", ""], ["p36", 36, "n", "", "Gasto mensual en transporte (euros)", "", null, 0, "", "", ""], ["p37", 37, "n", "", "Gasto mensual en teléfono e internet (euros)", "", null, 0, "", "", ""], ["p38", 38, "n", "", "Dinero enviado cada mes a familiares (euros)", "", null, 0, "", "", ""], ["p39", 39, "n", "", "Pago mensual por la vivienda de Colombia (euros, aproximado)", "", null, 0, "", "", ""], ["p40", 40, "n", "", "Cuotas mensuales de préstamos y tarjetas (euros)", "", null, 0, "", "", ""], ["p41", 41, "t", "", "Otros gastos fijos mensuales", "", null, 0, "", "Concepto e importe", ""], ["p42", 42, "c", "", "Situación al final de mes", "", "finmes", 0, "", "", ""], ["p43", 43, "t", "", "Ahorros disponibles hoy en España", "", null, 0, "", "Importe aproximado en euros", ""], ["p44", 44, "t", "", "Ahorros o dinero disponible en Colombia u otro país", "", null, 0, "", "Importe aproximado. Indique la moneda: pesos colombianos (COP) o euros.", ""], ["p45", 45, "m", "", "Cuentas bancarias", "", "cuentas", 0, "", "", ""], ["p46", 46, "c", "", "Tiempo que podría cubrir sus gastos sin ingresos", "", "meses", 0, "", "", ""]]},
+ {k:"G",de:"",es:"Deudas y obligaciones",en:"",q:[["p47", 47, "c", "", "¿Tiene préstamos o créditos en España?", "", "yn", 0, "", "", ""], ["p48", 48, "a", "", "Detalle de los préstamos", "", null, 0, "", "Por cada uno: entidad, importe pendiente, cuota mensual y fecha de finalización", ""], ["p49", 49, "c", "", "¿Tiene deudas de tarjetas de crédito o de pagos aplazados?", "", "yn", 1, "", "", ""], ["p50", 50, "c", "", "¿Tiene deudas con familiares, amigos u otras personas?", "", "yn", 1, "", "", ""], ["p51", 51, "c", "", "¿Tiene deudas en Colombia distintas de la vivienda?", "", "yn", 1, "", "", ""], ["p52", 52, "c", "", "¿Tiene actualmente pagos atrasados o impagados?", "", "yn", 1, "", "", ""], ["p53", 53, "c", "", "¿Ha recibido reclamaciones, avisos de cobro o embargos, o figura en un fichero de morosos?", "", "ynu", 1, "", "Por ejemplo ASNEF en España o DataCrédito en Colombia", ""], ["p54", 54, "c", "", "¿Es avalista o codeudor de otra persona?", "", "yn", 1, "", "", ""], ["p55", 55, "c", "", "¿Alguna persona es avalista o codeudora de usted?", "", "yn", 1, "", "", ""]]},
+ {k:"H",de:"",es:"Vivienda en Colombia: el inmueble",en:"",q:[["p56", 56, "t", "", "Departamento", "", null, 0, "", "", ""], ["p57", 57, "t", "", "Ciudad o municipio", "", null, 0, "", "", ""], ["p58", 58, "t", "", "Barrio, localidad o zona", "", null, 0, "", "Añada la dirección si la conoce", ""], ["p59", 59, "t", "", "Nombre del proyecto o conjunto residencial", "", null, 0, "", "", ""], ["p60", 60, "t", "", "Constructora o promotora", "", null, 0, "", "", ""], ["p61", 61, "c", "", "Tipo de vivienda", "", "vis", 0, "", "", ""], ["p62", 62, "t", "", "Superficie y número de habitaciones", "", null, 0, "", "Por ejemplo: 62 m², 3 habitaciones", ""], ["p63", 63, "t", "", "Torre, piso y número de apartamento", "", null, 0, "", "", ""], ["p64", 64, "c", "", "¿Incluye parqueadero o depósito?", "", "ynu", 0, "", "", ""], ["p65", 65, "t", "", "Estrato", "", null, 0, "", "Si lo conoce", ""], ["p66", 66, "c", "", "Estado actual de la obra", "", "obra", 0, "", "", ""], ["p67", 67, "t", "", "Fecha de entrega prevista en el contrato", "", null, 0, "", "", ""], ["p68", 68, "c", "", "¿Se han comunicado retrasos o cambios de fecha?", "", "ynu", 1, "", "", ""], ["p69", 69, "c", "", "¿Se ha visitado la obra?", "", "visita", 0, "", "", ""]]},
+ {k:"I",de:"",es:"La compra: contrato y pagos",en:"",q:[["p70", 70, "t", "", "Fecha de inicio de la compra", "", null, 0, "", "Fecha de la firma del primer documento", ""], ["p71", 71, "m", "", "Documentos firmados hasta ahora", "", "firm", 0, "", "", ""], ["p72", 72, "t", "", "Entidad fiduciaria", "", null, 0, "", "Nombre de la fiduciaria que recibe los pagos, si existe", ""], ["p73", 73, "c", "", "Titular o titulares de la compra", "", "titular", 1, "", "En el campo de detalles, indique quién y su parentesco", ""], ["p74", 74, "t", "", "Precio total de la vivienda", "", null, 0, "", "Importe aproximado. Indique la moneda: pesos colombianos (COP) o euros. Si está fijado en salarios mínimos (SMMLV), indíquelo.", ""], ["p75", 75, "c", "", "¿El precio es fijo o puede cambiar hasta la escritura?", "", "fijo", 0, "", "", ""], ["p76", 76, "t", "", "Importe total pagado hasta hoy", "", null, 0, "", "Importe aproximado. Indique la moneda: pesos colombianos (COP) o euros.", ""], ["p77", 77, "t", "", "Importe total de la cuota inicial acordada", "", null, 0, "", "La parte del precio que se paga durante la obra. Importe aproximado. Indique la moneda: pesos colombianos (COP) o euros.", ""], ["p78", 78, "t", "", "Cuota periódica actual", "", null, 0, "", "Importe, moneda y frecuencia", ""], ["p79", 79, "t", "", "Fecha del último pago realizado", "", null, 0, "", "", ""], ["p80", 80, "t", "", "Fecha prevista del último pago de la cuota inicial", "", null, 0, "", "", ""], ["p81", 81, "c", "", "Situación de los pagos", "", "pagos", 1, "", "", ""], ["p82", 82, "m", "", "Forma prevista de pagar el resto del precio", "", "resto", 0, "", "", ""], ["p83", 83, "c", "", "Estado del crédito para el resto del precio", "", "cred", 1, "", "En el campo de detalles, indique la entidad", ""], ["p84", 84, "c", "", "¿Ha solicitado o recibido un subsidio de vivienda?", "", "subs", 1, "", "", ""], ["p85", 85, "m", "", "Procedencia del dinero pagado hasta ahora", "", "origen", 0, "", "", ""], ["p86", 86, "m", "", "Medio utilizado para enviar el dinero a Colombia", "", "envio", 0, "", "", ""], ["p87", 87, "c", "", "¿Conserva los justificantes de los pagos?", "", "just", 0, "", "", ""], ["p88", 88, "t", "", "Persona que gestiona la compra en Colombia", "", null, 0, "", "Nombre y parentesco. Indique si dispone de un poder notarial.", ""], ["p89", 89, "c", "", "¿Conoce la penalización por desistir o por incumplir los pagos?", "", "ynu", 1, "", "En el campo de detalles, indique el importe o el porcentaje", ""], ["p90", 90, "c", "", "¿Ha recibido avisos o requerimientos de la constructora o de la fiduciaria?", "", "yn", 1, "", "", ""], ["p91", 91, "c", "", "¿Ha consultado la posibilidad de ceder o vender su posición en el contrato?", "", "yn", 0, "", "", ""]]},
+ {k:"J",de:"",es:"Finalidad de la vivienda y situación fiscal",en:"",q:[["p92", 92, "c", "", "Finalidad principal de la vivienda", "", "fin", 0, "", "", ""], ["p93", 93, "c", "", "¿Tiene previsto regresar a Colombia?", "", "volver", 0, "", "", ""], ["p94", 94, "c", "", "¿Ha presentado la declaración de la renta en España?", "", "renta", 0, "", "", ""], ["p95", 95, "c", "", "¿Ha declarado en España bienes o derechos en el extranjero (modelo 720)?", "", "m720", 0, "", "", ""], ["p96", 96, "c", "", "¿Presenta declaración de renta en Colombia (DIAN)?", "", "ynu", 0, "", "", ""], ["p97", 97, "c", "", "¿Posee otros bienes: inmuebles, vehículos, negocios o inversiones?", "", "yn", 1, "", "", ""], ["p98", 98, "c", "", "¿Tiene algún seguro: vida, salud u otro?", "", "yn", 1, "", "", ""], ["p99", 99, "c", "", "¿Ha recibido asesoramiento profesional sobre esta compra?", "", "yn", 1, "", "", ""]]},
+ {k:"K",de:"",es:"Estudios y formación",en:"",q:[["p100", 100, "t", "", "Título escolar obtenido en su país de origen", "", null, 0, "", "", ""], ["p101", 101, "n", "", "Años de escolarización", "", null, 0, "", "", ""], ["p102", 102, "c", "", "¿Ha terminado una formación profesional?", "", "yn", 0, "", "", ""], ["p103", 103, "t", "", "En caso afirmativo, profesión", "", null, 0, "", "", ""], ["p104", 104, "c", "", "Estudios universitarios", "", "study", 1, "", "", ""], ["p105", 105, "a", "", "Otros cursos o certificados", "", null, 0, "", "", ""], ["p106", 106, "c", "", "¿Dispone de los títulos o certificados?", "", "docs", 0, "", "", ""], ["p107", 107, "c", "", "¿Están homologados sus títulos en España?", "", "recog", 0, "", "", ""]]},
+ {k:"L",de:"",es:"Situación y experiencia laboral",en:"",q:[["p108", 108, "c", "", "Situación laboral actual", "", "sit", 1, "", "", ""], ["p109", 109, "t", "", "Puesto y empresa actuales", "", null, 0, "", "Si no trabaja, déjelo en blanco", ""], ["p110", 110, "c", "", "Tipo de contrato actual", "", "contr", 0, "", "", ""], ["p111", 111, "n", "", "Horas de trabajo por semana", "", null, 0, "", "", ""], ["p112", 112, "t", "", "Fecha de inicio del trabajo actual", "", null, 0, "", "", ""], ["p113", 113, "a", "", "Trabajos anteriores", "", null, 0, "", "Por cada uno: puesto, país y duración", ""], ["p114", 114, "a", "", "Tareas realizadas", "", null, 0, "", "", ""], ["p115", 115, "m", "", "Sectores en los que tiene experiencia", "", "fields", 1, "", "", ""], ["p116", 116, "t", "", "Trabajo que más le ha gustado", "", null, 0, "", "", ""], ["p117", 117, "a", "", "Capacidades en las que destaca", "", null, 0, "", "", ""], ["p118", 118, "c", "", "¿Ha trabajado por cuenta propia o en un negocio familiar?", "", "yn", 1, "", "", ""]]},
+ {k:"M",de:"",es:"Habilidades prácticas y competencias personales",en:"",q:[["p119", 119, "c", "", "¿Maneja herramientas y máquinas?", "", "ysn", 1, "", "", ""], ["p120", 120, "c", "", "¿Puede realizar trabajos físicamente exigentes?", "", "phys", 0, "", "", ""], ["p121", 121, "c", "", "Experiencia con ordenadores", "", "pc", 0, "", "", ""], ["p122", 122, "c", "", "Manejo de Word, Excel u otros programas", "", "pc", 1, "", "", ""], ["p123", 123, "t", "", "Carné de conducir y clase", "", null, 0, "", "Indique si es español o de otro país", ""], ["p124", 124, "m", "", "Vehículos que sabe conducir", "", "drive", 0, "", "", ""], ["p125", 125, "c", "", "¿Tiene destreza manual?", "", "ysn", 0, "", "", ""], ["p126", 126, "c", "", "¿Tiene facilidad en el trato con personas y clientes?", "", "ysn", 0, "", "", ""], ["p127", 127, "c", "", "Preferencia de trabajo", "", "team", 0, "", "", ""], ["p128", 128, "m", "", "Cualidades que le describen", "", "rel", 0, "", "", ""], ["p129", 129, "a", "", "Tres puntos fuertes personales", "", null, 0, "", "", ""]]},
+ {k:"N",de:"",es:"Intereses y objetivos profesionales",en:"",q:[["p130", 130, "a", "", "Trabajo que le gustaría realizar", "", null, 0, "", "", ""], ["p131", 131, "a", "", "Trabajos que no desea realizar", "", null, 0, "", "", ""], ["p132", 132, "m", "", "Áreas de interés", "", "inter", 0, "", "", ""], ["p133", 133, "c", "", "Prioridad actual", "", "speed", 0, "", "", ""], ["p134", 134, "t", "", "Profesión que desea aprender a largo plazo", "", null, 0, "", "", ""], ["p135", 135, "c", "", "¿Está dispuesto a realizar una formación profesional?", "", "ymn", 0, "", "", ""], ["p136", 136, "c", "", "¿Está dispuesto a mejorar el inglés u otro idioma?", "", "ymn", 0, "", "", ""]]},
+ {k:"O",de:"",es:"Condiciones de trabajo y disponibilidad",en:"",q:[["p137", 137, "t", "", "Fecha a partir de la cual puede empezar un nuevo trabajo", "", null, 0, "", "", ""], ["p138", 138, "n", "", "Horas semanales que desea trabajar", "", null, 0, "", "", ""], ["p139", 139, "c", "", "¿Puede trabajar por turnos?", "", "yn", 0, "", "", ""], ["p140", 140, "c", "", "¿Puede trabajar los fines de semana?", "", "yn", 0, "", "", ""], ["p141", 141, "c", "", "Tiempo máximo de desplazamiento al trabajo", "", "commute", 0, "", "", ""], ["p142", 142, "m", "", "Medio de transporte propio", "", "transp", 0, "", "", ""], ["p143", 143, "n", "", "Salario neto mensual que espera (euros)", "", null, 0, "", "", ""], ["p144", 144, "c", "", "¿Aceptaría un puesto inicial para ganar experiencia?", "", "ymn", 0, "", "", ""]]},
+ {k:"P",de:"",es:"Apoyo y formación",en:"",q:[["p145", 145, "a", "", "Ayuda que necesita para buscar o mejorar de trabajo", "", null, 0, "", "", ""], ["p146", 146, "c", "", "¿Necesita ayuda para preparar su currículum?", "", "yn", 0, "", "", ""], ["p147", 147, "c", "", "¿Necesita apoyo con candidaturas y entrevistas de trabajo?", "", "yn", 0, "", "", ""], ["p148", 148, "a", "", "Formación que le interesaría", "", null, 0, "", "", ""], ["p149", 149, "a", "", "Obstáculos personales u organizativos que deban tenerse en cuenta", "", null, 0, "", "Por ejemplo: cuidado de familiares, salud, horarios", ""]]},
+ {k:"Q",de:"",es:"Perspectiva de futuro",en:"",q:[["p150", 150, "a", "", "Situación profesional deseada dentro de un año", "", null, 0, "", "", ""], ["p151", 151, "a", "", "Profesión deseada dentro de tres años", "", null, 0, "", "", ""], ["p152", 152, "a", "", "Objetivo personal más importante", "", null, 0, "", "", ""], ["p153", 153, "a", "", "Qué está dispuesto a invertir para lograrlo", "", null, 0, "", "", ""]]},
+ {k:"Z",de:"",es:"Pregunta final",en:"",q:[["final", "", "a", "", "Qué más debe saberse para poder aconsejarle bien", "", null, 0, "", "", ""]]}
+];
+const LI = {de:0,es:1,en:2};
+Object.assign(UI.es, {"brand": "Perfil profesional y financiero", "start": "Empezar", "introH": "Tu perfil profesional y financiero", "introPs": ["Querido Danny:", "Gracias por tu confianza. Me alegra mucho que quieras ordenar y planificar tu futuro, y que podamos hablarlo todo con transparencia.", "Sé que ahora mismo hay cosas que te preocupan y que no estás en tu mejor momento. Por eso empezamos justo por ahí: lo primero que te pregunto es qué te preocupa. Cuando todo está escrito y a la vista, los problemas se hacen más pequeños y aparecen las soluciones."], "genH": "Un cuestionario general", "genPs": ["Este cuestionario lo he preparado yo, pero es un formulario general, igual para cualquier persona. No está hecho a tu medida.", "Por eso vas a encontrar preguntas que quizá no encajen contigo, que te parezcan fuera de lugar o cuya respuesta ya conozco. No te lo tomes como algo personal: respóndelas igualmente o déjalas en blanco."], "partial": "Guardar o enviar lo que llevo", "cont": "Seguir respondiendo", "partH": "Tu avance está a salvo", "partPs": ["No hace falta terminarlo todo hoy. Lo que ya has respondido tiene mucho valor.", "Puedes guardar o enviarme lo que llevas y continuar otro día: tus respuestas siguen aquí, en tu móvil."], "whyH": "¿Por qué tantas preguntas?", "whyPs": ["Para aconsejarte bien necesito el cuadro completo: tu trabajo, tu permiso, tu dinero y tu vivienda en Colombia. Un médico no receta sin un diagnóstico, y aquí pasa lo mismo. Cuanto más exactas sean tus respuestas, mejor será el plan.", "Las preguntas son directas y neutras, como en el formulario de una consulta médica. No es frialdad: así es más fácil responder con precisión. Aquí nadie juzga."], "intro": ["Hay 19 partes. No tienes que hacerlo de una vez: ve por etapas, a tu ritmo. Al final de cada parte puedes guardar o enviarme lo que llevas.", "En total son entre 45 y 60 minutos. El orden va de lo más urgente a lo menos: primero tus preocupaciones, después el dinero y la vivienda, y al final el trabajo.", "Si no sabes un dato, déjalo en blanco o escribe «no lo sé». Saber qué falta también es información.", "Ten a mano tu TIE, el contrato de la vivienda de Colombia y el plan de pagos.", "Tus respuestas se quedan en tu móvil. Solo las veo yo, y solo cuando tú me las envíes."], "sign": "Un abrazo, Christian", "doneH": "¡Lo has conseguido!", "donePs": ["Acabas de hacer algo que mucha gente evita durante años: mirar tu situación de frente. Eso ya es un paso grande.", "Con esto puedo prepararte un plan claro para tu trabajo, tu permiso, tu dinero y tu vivienda. No tienes que resolverlo todo a la vez ni hacerlo solo: lo vemos juntos, paso a paso.", "Gracias por tu confianza. Un abrazo, Christian."], "docsP": "Lista de documentos útiles para el análisis. Marque los que tiene y, si lo desea, añada una foto o un PDF de cada uno. Los documentos se quedan en su móvil y se guardan junto con las respuestas.", "expL": "Fecha de caducidad de la TIE", "expH": "Tal como figura en la tarjeta", "otherP": "Si dispone de otro documento relevante que no está en la lista, escriba su nombre y añádalo.", "saveP0": "Se guarda un archivo de texto (.md) con tus respuestas."});
+// The link to the guide only exists on the website, where both pages sit side by side.
+const ON_SITE = false;
+const KEY = "perfil-mad-v1";
+
+// ---------- State ----------
+let st = {lang:"es", step:0, a:{}};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.a) st = Object.assign(st, s); }catch(e){}
+st.lang = "es";
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
+const T = () => UI[st.lang];
+const qText = q => q[3 + LI[st.lang]];
+const DOCS = S.length + 1, LAST = S.length + 2; // 0 intro, 1..S.length sections, DOCS = uploads, LAST = done
+
+function answered(q){ const v = st.a[q[0]]; return Array.isArray(v) ? v.length > 0 : (v !== undefined && v !== ""); }
+function counts(){ let n = 0, m = 0; S.forEach(s => s.q.forEach(q => { m++; if(answered(q)) n++; })); return [n, m]; }
+
+// ---------- Render ----------
+function render(){
+  const t = T(), main = $("main");
+  document.documentElement.lang = st.lang;
+  $("brand").textContent = t.brand;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === st.lang)));
+  main.textContent = "";
+  const [n, m] = counts();
+  $("bar").style.width = (st.step === 0 ? 0 : Math.round(Math.min(st.step === LAST && st.ret ? st.ret - 1 : st.step, DOCS) / DOCS * 100)) + "%";
+  $("stepinfo").textContent = (st.step >= 1 && st.step <= DOCS) ? t.step(st.step, DOCS, n, m) : "";
+  $("back").textContent = st.step === LAST ? (st.ret ? t.cont : t.edit) : t.back;
+  const goOn = st.step === LAST && !!st.ret; $("back").classList.toggle("wa", goOn); $("back").style.flex = goOn ? "1" : "";
+  $("back").hidden = st.step === 0;
+  $("next").hidden = st.step === LAST;
+  $("next").textContent = st.step === 0 ? t.start : (st.step === DOCS ? t.finish : t.next);
+  if(st.step === 0) renderIntro(main, t);
+  else if(st.step === LAST) renderDone(main, t);
+  else if(st.step === DOCS) renderDocs(main, t);
+  else renderSection(main, S[st.step - 1], t);
+  if(st.step >= 1 && st.step <= DOCS){ const pb = el("button", "btn", t.partial); pb.type = "button"; pb.id = "partial"; pb.style.cssText = "width:100%;margin-top:20px";
+    pb.addEventListener("click", () => { st.ret = st.step; st.step = LAST; persist(); render(); window.scrollTo(0, 0); }); main.append(pb); }
+}
+function renderIntro(main, t){
+  main.append(el("h1", null, t.introH));
+  t.introPs.forEach(x => main.append(el("p", "warm", x)));
+  const gen = el("div", "q"); gen.append(el("div", "main", t.genH)); t.genPs.forEach(x => gen.append(el("p", "whyp", x))); main.append(gen);
+  const why = el("div", "q"); why.append(el("div", "main", t.whyH)); t.whyPs.forEach(x => why.append(el("p", "whyp", x))); main.append(why);
+  const ul = el("ul", "steps"); t.intro.forEach(x => ul.append(el("li", null, x)));
+  const box = el("div", "q"); box.append(ul); main.append(box);
+  main.append(el("p", "warm sign", t.sign));
+  if(ON_SITE){ const p = el("p", "lead", "¿Tienes dudas sobre el padrón, la oficina de empleo o tu permiso? "); p.style.marginTop = "16px";
+    const g = el("a", null, "Lee primero la guía."); g.href = "../guia/"; g.style.cssText = "color:var(--accent);font-weight:600"; p.append(g); main.append(p); }
+}
+function renderSection(main, s, t){
+  main.append(el("h2", null, (s.k === "Z" ? "" : s.k + ". ") + s[st.lang]));
+  s.q.forEach(q => {
+    const [id, num, type] = q, box = el("div", "q");
+    const isChoice = type === "c" || type === "m";
+    const lab = el(isChoice ? "div" : "label", "main");
+    if(!isChoice) lab.htmlFor = id; else lab.id = id + "-l";
+    if(num !== "") lab.append(el("span", "num", num + "."));
+    lab.append(document.createTextNode(qText(q)));
+    const hint = q[8 + LI[st.lang]]; if(hint) lab.append(el("span", "hint", hint));
+    box.append(lab);
+    if(isChoice){
+      const wrap = el("div", "chips"); wrap.setAttribute("role", "group"); wrap.setAttribute("aria-labelledby", id + "-l");
+      O[q[6]].forEach((o, i) => {
+        const l = el("label", "chip"), inp = el("input");
+        inp.type = type === "c" ? "radio" : "checkbox"; inp.name = id; inp.id = id + "-" + i;
+        const cur = st.a[id];
+        inp.checked = type === "c" ? cur === i : Array.isArray(cur) && cur.includes(i);
+        if(type === "c") inp.addEventListener("click", () => { // tap again to clear
+          if(st.a[id] === i){ delete st.a[id]; inp.checked = false; } else st.a[id] = i;
+          persist(); updateInfo();
+        });
+        else inp.addEventListener("change", () => {
+          const set = new Set(st.a[id] || []); inp.checked ? set.add(i) : set.delete(i);
+          st.a[id] = [...set].sort((a, b) => a - b); persist(); updateInfo();
+        });
+        l.append(inp, el("span", null, o[LI[st.lang]])); wrap.append(l);
+      });
+      box.append(wrap);
+      if(q[7]){
+        const nw = el("div", "note"), ni = el("input"); ni.type = "text"; ni.id = id + "-note";
+        ni.placeholder = t.note; ni.setAttribute("aria-label", t.note); ni.value = st.a[id + "_note"] || "";
+        ni.addEventListener("input", () => { st.a[id + "_note"] = ni.value; persist(); });
+        nw.append(ni); box.append(nw);
+      }
+    } else {
+      const inp = el(type === "a" ? "textarea" : "input"); inp.id = id;
+      if(type !== "a"){ inp.type = {t:"text", n:"number", tel:"tel", mail:"email"}[type]; if(type === "n"){ inp.inputMode = "numeric"; inp.min = "0"; } }
+      if(id === "name") inp.autocomplete = "name"; if(type === "tel") inp.autocomplete = "tel"; if(type === "mail") inp.autocomplete = "email";
+      inp.value = st.a[id] || "";
+      inp.addEventListener("input", () => { st.a[id] = inp.value.trim() === "" ? "" : inp.value; persist(); updateInfo(); });
+      box.append(inp);
+    }
+    main.append(box);
+  });
+}
+function updateInfo(){ const [n, m] = counts(); if(st.step >= 1 && st.step <= DOCS) $("stepinfo").textContent = T().step(st.step, DOCS, n, m); }
+
+// ---------- Documents (kept in memory, and in IndexedDB when the browser allows it) ----------
+// Checklist of usual documents: [id, name, hint]
+const DOCL = [
+ {g:"Identidad y residencia", items:[["pas", "Pasaporte", "Página de datos"], ["tie", "TIE (Tarjeta de Identidad de Extranjero)", "Por las dos caras"], ["res", "Resolución de la autorización de residencia"], ["pad", "Certificado de empadronamiento"], ["ss", "Documento del número de la Seguridad Social"]]},
+ {g:"Trabajo y estudios", items:[["cv", "Currículum actual"], ["con", "Contrato de trabajo actual"], ["nom", "Últimas tres nóminas"], ["vida", "Informe de vida laboral", "De la Seguridad Social"], ["tit", "Títulos de estudios"], ["cur", "Certificados de cursos"]]},
+ {g:"Ingresos y deudas", items:[["renta", "Última declaración de la renta"], ["ext", "Extractos bancarios recientes", "Últimos tres meses"], ["pre", "Contratos de préstamos o créditos"], ["alq", "Contrato de alquiler en Madrid"]]},
+ {g:"Vivienda en Colombia", items:[["prom", "Promesa de compraventa"], ["fid", "Contrato de encargo fiduciario o de vinculación"], ["plan", "Plan de pagos"], ["comp", "Comprobantes de los pagos realizados"], ["est", "Estado de cuenta de la constructora o de la fiduciaria"], ["cre", "Carta de aprobación o preaprobación del crédito"], ["com", "Comunicaciones de la constructora", "Cartas, correos o mensajes sobre retrasos, precio o pagos"], ["pod", "Poder notarial", "Si otra persona gestiona la compra"], ["fic", "Ficha o folleto del proyecto", "Con plano y características"]]}
+];
+let docs = [];
+function idb(){ return new Promise((res, rej) => { const r = indexedDB.open(KEY, 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("docs", {keyPath: "id"});
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbDo(mode, fn){ try{ const db = await idb(); return await new Promise((res, rej) => {
+  const tx = db.transaction("docs", mode), rq = fn(tx.objectStore("docs"));
+  tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); }); }catch(e){ return undefined; } }
+idbDo("readonly", os => os.getAll()).then(r => { if(r && r.length){ docs = r.sort((a, b) => a.id - b.id); adopt(); if(st.step >= DOCS) render(); } });
+function fmtSize(b){ return b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+const slugify = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function allGroups(){ return DOCL.concat([{g: T().otherG, items: (st.custom || []).map(c => [c.id, c.name])}]); }
+function itemName(id){ for(const g of allGroups()) for(const it of g.items) if(it[0] === id) return it[1]; return "Otro documento"; }
+// Files whose list entry no longer exists go to a custom entry so nothing is lost.
+function adopt(){ const ids = new Set(); allGroups().forEach(g => g.items.forEach(it => ids.add(it[0])));
+  if(docs.some(d => !ids.has(d.item))){ st.custom = st.custom || []; if(!st.custom.some(c => c.id === "c0")) st.custom.push({id: "c0", name: "Otro documento"});
+    docs.forEach(d => { if(!ids.has(d.item)) d.item = "c0"; }); persist(); } }
+function docFile(d, i){
+  const dot = d.name.lastIndexOf("."), ext = dot > 0 ? d.name.slice(dot).toLowerCase().replace(/[^.a-z0-9]/g, "") : "";
+  const base = slugify(dot > 0 ? d.name.slice(0, dot) : d.name).slice(0, 30) || "archivo";
+  return String(i + 1).padStart(2, "0") + "-" + (slugify(itemName(d.item)).toLowerCase().slice(0, 40) || "documento") + "-" + base + ext;
+}
+function renderDocs(main, t){
+  st.have = st.have || {}; st.custom = st.custom || [];
+  main.append(el("h2", null, t.docsH), el("p", "lead", t.docsP));
+  const eb = el("div", "q"), elab = el("label", "main", t.expL); elab.htmlFor = "tie_exp"; elab.append(el("span", "hint", t.expH));
+  const ei = el("input"); ei.type = "date"; ei.id = "tie_exp"; ei.value = st.a.tie_exp || "";
+  ei.style.cssText = "width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px";
+  ei.addEventListener("input", () => { st.a.tie_exp = ei.value; persist(); });
+  eb.append(elab, ei); main.append(eb);
+  const sum = el("div", "status", docs.length ? t.docsSum(docs.length, fmtSize(docs.reduce((a, d) => a + d.size, 0))) : t.docsNone);
+  main.append(sum);
+  allGroups().forEach((g, gi) => {
+    const custom = gi === DOCL.length;
+    main.append(el("h3", "grp", g.g));
+    if(custom) main.append(el("p", "lead", t.otherP));
+    g.items.forEach(([id, name, hint]) => {
+      const mine = docs.filter(d => d.item === id), box = el("div", "q item" + (mine.length ? " ok" : ""));
+      const ttl = el("div", "ttl", name); ttl.id = "it-" + id; if(hint) ttl.append(el("span", "hint", hint)); box.append(ttl);
+      const row = el("div", "row"); row.setAttribute("role", "group"); row.setAttribute("aria-labelledby", "it-" + id);
+      [[1, t.have], [0, t.nohave]].forEach(([v, txt]) => {
+        const l = el("label", "chip"), inp = el("input"); inp.type = "radio"; inp.name = "have-" + id; inp.id = "have-" + id + "-" + v;
+        inp.checked = st.have[id] === v;
+        inp.addEventListener("click", () => { if(st.have[id] === v){ delete st.have[id]; inp.checked = false; } else st.have[id] = v; persist(); });
+        l.append(inp, el("span", null, txt)); row.append(l);
+      });
+      const fl = el("label", "btn addf", t.addf), fi = el("input"); fi.type = "file"; fi.id = "file-" + id; fi.multiple = true; fi.accept = "image/*,application/pdf";
+      fi.setAttribute("aria-label", t.addf + ": " + name);
+      fi.addEventListener("change", () => {
+        [...fi.files].forEach((f, i) => { const d = {id: Date.now() + i, name: f.name, size: f.size, item: id, blob: f}; docs.push(d); idbDo("readwrite", os => os.put(d)); });
+        st.have[id] = 1; persist(); render();
+      });
+      fl.append(fi); row.append(fl); box.append(row);
+      mine.forEach(d => {
+        const f = el("div", "file"); f.append(el("span", null, d.name + " · " + fmtSize(d.size)));
+        const rm = el("button", "btn rm", t.rm); rm.type = "button"; rm.setAttribute("aria-label", t.rm + ": " + d.name);
+        rm.addEventListener("click", () => { docs.splice(docs.indexOf(d), 1); idbDo("readwrite", os => os.delete(d.id)); render(); });
+        f.append(rm); box.append(f);
+      });
+      if(custom){
+        const rb = el("button", "linkbtn", t.rmItem); rb.type = "button"; rb.style.marginTop = "12px"; rb.setAttribute("aria-label", t.rmItem + ": " + name);
+        rb.addEventListener("click", () => { mine.forEach(d => { docs.splice(docs.indexOf(d), 1); idbDo("readwrite", os => os.delete(d.id)); });
+          st.custom = st.custom.filter(c => c.id !== id); delete st.have[id]; persist(); render(); });
+        box.append(rb);
+      }
+      main.append(box);
+    });
+    if(custom){
+      const ar = el("div", "addrow"), ni = el("input"), ab = el("button", "btn", t.otherAdd);
+      ni.type = "text"; ni.id = "custom-name"; ni.placeholder = t.otherPh; ni.setAttribute("aria-label", t.otherPh); ni.maxLength = 80; ab.type = "button"; ab.id = "custom-add";
+      const add = () => { const v = ni.value.trim(); if(!v){ ni.focus(); return; } const id = "c" + Date.now(); st.custom.push({id, name: v}); st.have[id] = 1; persist(); render();
+        const n = document.getElementById("it-" + id); if(n) n.scrollIntoView({block: "center"}); };
+      ab.addEventListener("click", add); ni.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); add(); } });
+      ar.append(ni, ab); main.append(ar);
+    }
+  });
+}
+
+// ---------- Markdown (Spanish) ----------
+function ansText(q){
+  const v = st.a[q[0]], type = q[2];
+  let out;
+  if(type === "c") out = v === undefined ? "" : O[q[6]][v][1];
+  else if(type === "m") out = (v || []).map(i => O[q[6]][i][1]).join(", ");
+  else out = (v || "").toString().trim();
+  const note = (st.a[q[0] + "_note"] || "").trim();
+  if(note) out = out ? out + " (" + note + ")" : note;
+  return out;
+}
+function today(){ const d = new Date(), p = x => String(x).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+function buildMd(compact){
+  const [n, m] = counts(), L = [];
+  L.push("# Perfil profesional y financiero", "");
+  L.push("- **Nombre:** " + ((st.a.name || "").trim() || "—"));
+  L.push("- **Fecha:** " + today());
+  L.push("- **Respondidas:** " + n + " de " + m + " preguntas");
+  L.push("- **Documentos adjuntos:** " + docs.length);
+  L.push("- **Finalidad:** base para el asesoramiento profesional y financiero", "");
+  S.forEach(s => {
+    const rows = [];
+    s.q.forEach(q => {
+      if(q[0] === "name") return;
+      const a = ansText(q); if(compact && !a) return;
+      const label = (q[1] !== "" ? q[1] + ". " : "") + q[4];
+      if(a.includes("\n")) rows.push("**" + label + "**", "", a.split("\n").map(x => "> " + x).join("\n"), "");
+      else rows.push("**" + label + "**  ", (a || "—"), "");
+    });
+    if(rows.length){ L.push("## " + (s.k === "Z" ? "" : s.k + ". ") + s.es, "", ...rows); }
+  });
+  const have = st.have || {}, dl = [];
+  allGroups().forEach(g => {
+    const rows = [];
+    g.items.forEach(([id, name]) => {
+      const files = docs.map((d, i) => d.item === id ? "`documentos/" + docFile(d, i) + "`" : null).filter(Boolean);
+      const stt = files.length ? "adjunto: " + files.join(", ") : have[id] === 1 ? "lo tiene, sin adjuntar" : have[id] === 0 ? "NO lo tiene" : "sin respuesta";
+      if(compact && !files.length && have[id] === undefined) return;
+      rows.push("- **" + name + ":** " + stt);
+    });
+    if(rows.length) dl.push("### " + g.g, "", ...rows, "");
+  });
+  const exp = st.a.tie_exp ? st.a.tie_exp.split("-").reverse().join("/") : "";
+  if(dl.length || exp || !compact){
+    L.push("## Documentos", "", "**Fecha de caducidad de la TIE**  ", exp || "—", "", ...dl);
+  }
+  return L.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+}
+function fileName(ext){
+  const slug = (st.a.name || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return "perfil-" + (slug || "respuestas") + "-" + today() + "." + ext;
+}
+
+// ---------- Done screen: two separate functions, save (step 1) and WhatsApp (optional) ----------
+function renderDone(main, t){
+  const md = buildMd(false), hasDocs = docs.length > 0;
+  main.append(el("h1", null, st.ret ? t.partH : t.doneH));
+  (st.ret ? t.partPs : t.donePs).forEach(x => main.append(el("p", "warm", x)));
+
+  // 1. Save on the phone
+  const c1 = el("section", "card");
+  c1.append(el("span", "tag", t.saveTag), el("h3", null, t.saveH), el("p", null, hasDocs ? t.saveP(docs.length) : t.saveP0));
+  const a1 = el("div", "actions"), bSave = el("button", "btn primary", hasDocs ? t.saveZip : t.saveMd); bSave.type = "button"; bSave.id = "save";
+  a1.append(bSave);
+  const status = el("div", "status"); status.id = "status"; status.setAttribute("role", "status");
+  const say = (node, msg, warn) => { node.textContent = msg; node.className = "status" + (warn ? " warn" : ""); };
+  c1.append(a1, status); main.append(c1);
+
+  async function deliver(name, data){
+    if(window.claude && window.claude.use){
+      const dl = await window.claude.use("downloads");
+      if(!dl) throw {code: "unavailable"};
+      await dl.save({filename: name, data}); return;
+    }
+    const blob = data instanceof Blob ? data : new Blob([data], {type: "text/markdown;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  bSave.addEventListener("click", async () => {
+    bSave.disabled = true; say(status, t.working);
+    try{
+      let zip = null;
+      if(hasDocs){
+        try{
+          const z = new JSZip(); z.file("perfil.md", md);
+          docs.forEach((d, i) => z.file("documentos/" + docFile(d, i), d.blob));
+          zip = await z.generateAsync({type: "blob", compression: "STORE"});
+        }catch(e){ zip = null; }
+      }
+      if(zip){ await deliver(fileName("zip"), zip); say(status, t.savedZip); }
+      else { await deliver(fileName("md"), md); say(status, hasDocs ? t.zipFail : t.savedMd, hasDocs); }
+    }catch(e){
+      say(status, e && e.code === "declined" ? t.declined : t.nosave, !(e && e.code === "declined"));
+    }
+    bSave.disabled = false;
+  });
+
+  // 2. WhatsApp, optional and independent of saving
+  const c2 = el("section", "card");
+  c2.append(el("span", "tag", t.waTag), el("h3", null, t.waH), el("p", null, t.waP));
+  if(hasDocs) c2.append(el("p", null, t.waDocs));
+  const a2 = el("div", "actions"), aWa = el("a", "btn wa", t.waBtn); aWa.id = "wa"; aWa.target = "_blank"; aWa.rel = "noopener";
+  aWa.href = "https://wa.me/34602877115?text=" + encodeURIComponent(waText());
+  const bCopy = el("button", "btn", t.copy); bCopy.type = "button"; bCopy.id = "copy";
+  const status2 = el("div", "status"); status2.setAttribute("role", "status");
+  a2.append(aWa, bCopy); c2.append(a2, status2); main.append(c2);
+  aWa.addEventListener("click", async ev => {
+    // Opened as a standalone file on a phone: hand the answers and the documents to the share sheet.
+    // In the Claude viewer file sharing is not available, so the link opens WhatsApp with the text.
+    if(window.claude) return;
+    try{
+      const files = [new File([md], fileName("txt"), {type: "text/plain"})].concat(docs.map((d, i) => new File([d.blob], docFile(d, i), {type: d.blob.type})));
+      if(navigator.canShare && navigator.canShare({files})){ ev.preventDefault(); await navigator.share({files, title: "Perfil profesional y financiero"}); }
+    }catch(e){ if(e && e.name !== "AbortError") window.location.href = aWa.href; }
+  });
+  bCopy.addEventListener("click", async () => {
+    try{ await navigator.clipboard.writeText(md); say(status2, t.copied); }catch(e){ say(status2, t.nocopy, true); }
+  });
+
+  const det = el("details"); det.append(el("summary", null, t.preview), el("pre", null, md)); det.querySelector("pre").tabIndex = 0;
+  main.append(det);
+  const rb = el("button", "linkbtn", t.reset); rb.type = "button"; rb.id = "reset"; let armed = false;
+  rb.addEventListener("click", () => {
+    if(!armed){ armed = true; rb.textContent = t.resetQ; return; }
+    st = {lang: "es", step: 0, a: {}, have: {}, custom: []}; docs = []; idbDo("readwrite", os => os.clear()); persist(); render(); window.scrollTo(0, 0);
+  });
+  main.append(rb);
+}
+// WhatsApp message: answered questions only, in WhatsApp's own formatting (*bold*), so it stays short.
+function waText(){
+  return buildMd(true).replace(/^# (.*)$/m, "*$1*").replace(/^## (.*)$/gm, "*— $1 —*").replace(/\*\*(.+?)\*\*/g, "*$1*").replace(/ {2}\n/g, "\n").replace(/^- /gm, "").replace(/`/g, "");
+}
+
+// ---------- Navigation ----------
+function go(d){
+  if(st.step === LAST && d < 0 && st.ret){ st.step = st.ret; st.ret = null; }
+  else { if(d > 0) st.ret = null; st.step = Math.max(0, Math.min(LAST, st.step + d)); }
+  persist(); render(); window.scrollTo(0, 0);
+}
+$("next").addEventListener("click", () => go(1));
+$("back").addEventListener("click", () => go(-1));
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { st.lang = b.dataset.lang; persist(); render(); }));
+render();
+</script>
+</body>
+</html>

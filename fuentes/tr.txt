@@ -1,0 +1,361 @@
+Kunden-Portal|Portal del cliente|Client portal
+Web und Handy|Web y móvil|Web and phone
+Mitarbeiter-App|App del equipo|Staff app
+Handy, auch ohne Netz|Móvil, también sin cobertura|Phone, works offline too
+Management-Konsole|Consola de gestión|Management console
+Web, großer Bildschirm|Web, pantalla grande|Web, large screen
+eine Schnittstelle · Rechte je Rolle|una sola interfaz · permisos por rol|one interface · rights per role
+GEMEINSAMER KERN|NÚCLEO COMÚN|SHARED CORE
+Stammdaten|Datos base|Master data
+Kunden, Objekte|Clientes, locales|Clients, sites
+Mitarbeitende|Equipo|Staff
+Angebote|Presupuestos|Quotes
+Anfragen, Preise|Solicitudes,|Requests, prices
+Terminwünsche|precios, citas|Requested dates
+Planung|Planificación|Planning
+Kalender, Teams|Calendario,|Calendar, teams
+Fahrzeiten|equipos, trayectos|Travel times
+Durchführung|Ejecución|On site
+Check-in, Fotos|Llegada, fotos|Check-in, photos
+Aufgaben|Tareas|Tasks
+Qualität|Calidad|Quality
+Kontrollen|Controles|Inspections
+Reklamationen|Reclamaciones|Complaints
+Nachrichten|Mensajes|Messages
+Sprache zu Text|Voz a texto|Speech to text
+Lesebestätigung|Acuse de lectura|Read receipts
+Material|Material|Supplies
+Bestand|Existencias|Stock
+Verbrauch|Consumo|Usage
+Abrechnung|Facturación|Billing
+Stunden|Horas|Hours
+Rechnungen|Facturas|Invoices
+Zahlung|Pago|Payment
+Auswertung|Informes|Reports
+Kennzahlen|Indicadores|Key figures
+Berichte|Resúmenes|Summaries
+Regeln im Hintergrund: Erinnerungen · Konflikterkennung · Eskalation bei offenen Punkten · Protokoll aller Änderungen|Reglas automáticas: recordatorios · detección de conflictos · aviso si algo queda pendiente · registro de todos los cambios|Background rules: reminders · conflict detection · escalation of open items · log of every change
+liest und schreibt|lee y escribe|reads and writes
+DATENBESTAND|DATOS|DATA STORE
+Kunden|Clientes|Clients
+Personal|Personal|Staff
+Einsätze|Servicios|Jobs
+Checklisten|Listas|Checklists
+ANBINDUNGEN|CONEXIONES|INTEGRATIONS
+Website: Buchung, Angebot|Web: reserva, presupuesto|Website: booking, quote
+Karten und Routen (Fahrzeit)|Mapas y rutas (trayectos)|Maps and routes (travel time)
+Push, E-Mail, WhatsApp|Avisos, correo, WhatsApp|Push, e-mail, WhatsApp
+Buchhaltung (Export)|Contabilidad (exportación)|Accounting (export)
+Zahlungsdienst: Link, QR, Karte|Pasarela de pago: enlace, QR, tarjeta|Payments: link, QR, card
+Fotos liegen in einem Dateispeicher, alles andere in einer Datenbank.|Las fotos van a un almacén de archivos; todo lo demás, a una base de datos.|Photos go to file storage, everything else to a database.
+Anfrage|Solicitud|Request
+Website, Terminwunsch|Web, fecha deseada|Website, preferred date
+Angebot|Presupuesto|Quote
+Preis, gültig bis, Status|Precio, validez, estado|Price, valid until, status
+Kunde|Cliente|Client
+Rechnungsadresse, Tarif|Datos de facturación, tarifa|Billing address, rate
+Objekt|Local|Site
+Wohnung, Büro, Standort|Piso, oficina, sede|Flat, office, location
+Bereich|Zona|Area
+Raum, Sonderzone, Foto|Estancia, zona delicada, foto|Room, special zone, photo
+Auftrag|Encargo|Order
+einmalig oder Serie|puntual o periódico|one-off or recurring
+Einsatz|Servicio|Job
+Datum, Zeitfenster, Status|Fecha, franja horaria, estado|Date, time window, status
+Qualifikation, Verfügbarkeit|Capacitación, disponibilidad|Skills, availability
+Zuweisung|Asignación|Assignment
+Soll-Zeit, Ist-Zeit, Fahrzeit|Previsto, real, trayecto|Planned, actual, travel time
+Stundenkonto|Cuenta de horas|Hours account
+je Monat, freigegeben|por mes, aprobada|per month, approved
+Checkliste|Lista de tareas|Checklist
+Vorlage je Objekt|plantilla por local|template per site
+Checkpunkt|Tarea|Check item
+erledigt, Foto, Notiz|hecha, foto, nota|done, photo, note
+Materialverbrauch|Consumo de material|Supplies used
+Artikel, Menge|artículo, cantidad|item, quantity
+Qualitätsprüfung|Control de calidad|Quality check
+Note, Mängel, Nacharbeit|nota, fallos, repaso|score, defects, rework
+Nachricht|Mensaje|Message
+Text, Foto, gelesen um|texto, foto, leído a las|text, photo, read at
+Rechnungsposition|Línea de factura|Invoice line
+Leistung, Material|servicio, material|service, supplies
+Rechnung|Factura|Invoice
+Nummer, Status|número, estado|number, status
+wird Kunde|pasa a cliente|becomes client
+führt zu|genera|leads to
+angenommen|aceptado|accepted
+hat 1…n|tiene 1…n|has 1…n
+bestellt für|encarga para|ordered for
+erzeugt|genera|creates
+über|vía|via
+gehört zu|pertenece a|belongs to
+bucht in|suma en|posts to
+Vorlage|plantilla|template
+wird zu|pasa a|becomes
+im|en|in
+zu Einsatz oder Objekt|sobre servicio o local|about job or site
+Teil von|parte de|part of
+geht an Kunde|se envía al cliente|goes to client
+verbraucht · geprüft · abgerechnet|consume · se revisa · se factura|uses · checked · billed
+Management|Gestión|Management
+System|Sistema|System
+1 Anfrage, Angebot|1 Solicitud|1 Request, quote
+2 Planung|2 Planificación|2 Planning
+3 Zuteilung|3 Asignación|3 Assignment
+4 Einsatz|4 Servicio|4 Job
+5 Kontrolle|5 Control|5 Inspection
+6 Stunden|6 Horas|6 Hours
+7 Rechnung|7 Factura|7 Invoice
+Anfrage (Website):|Solicitud (web):|Request (website):
+Adresse, Termin|dirección, fecha|address, date
+Freie Termine für|Huecos libres|Free slots for
+die Website|para la web|the website
+Angebot, Auftrag,|Presupuesto, encargo,|Quote, order,
+Checkliste anlegen|crear lista|set up checklist
+Einsatz planen:|Planificar: hora,|Plan the job:
+Zeit, Team, Material|equipo, material|time, team, supplies
+Fahrzeit, Konflikte,|Trayecto, conflictos,|Travel time, clashes,
+Verfügbarkeit|disponibilidad|availability
+Terminbestätigung,|Cita confirmada,|Confirmation:
+wer kommt wann|quién viene y cuándo|who comes when
+Tagesplan, Route,|Plan del día, ruta,|Day plan, route,
+Aufgaben, Material|tareas, material|tasks, supplies
+Check-in, Checkliste,|Llegada, lista,|Check-in, checklist,
+Fotos, Verbrauch|fotos, consumo|photos, usage
+Live-Status,|Estado en directo ·|Live status ·
+Zeitstempel, Ort,|Guarda hora, lugar|Stores time, place
+Fotos speichern|y fotos|and photos
+Stichprobe, Mängel,|Revisión, fallos,|Spot check, defects,
+Nacharbeit|repaso|rework
+Abnahme, Bewertung,|Conformidad, nota,|Sign-off, rating,
+Reklamation|reclamación|complaint
+Eigene Stunden|Revisar sus|Check own
+prüfen|horas|hours
+Stunden freigeben|Aprobar horas|Approve hours
+(Soll gegen Ist)|(previsto / real)|(planned vs actual)
+Stundenkonto,|Cuenta de horas,|Hours account,
+Materialbestand|existencias|stock
+Rechnung erstellen|Emitir y enviar|Create and send
+und versenden|la factura|the invoice
+Rechnung, Zahlung,|Factura, pago,|Invoice, payment,
+Leistungsnachweis|parte de trabajo|proof of service
+Export Buchhaltung,|Contabilidad,|Accounting export,
+Auswertungen|informes|reports
+Kalender|agenda|calendar
+prüft|comprueba|checks
+Termin|cita|date
+Einsatzplan|plan|job plan
+Daten|datos|data
+Chat|chat|chat
+Ergebnis + Fotos|resultado + fotos|result + photos
+Freigabe|visto bueno|sign-off
+Ist-Zeiten, Verbrauch|horas reales, consumo|actual times, usage
+bestätigt|confirma|confirms
+Beleg|registro|record
+Jeder Schritt schreibt in denselben Einsatz-Datensatz; nichts wird doppelt erfasst.|Cada paso escribe en el mismo registro del servicio; nada se introduce dos veces.|Every step writes to the same job record; nothing is entered twice.
+1 Heute|1 Hoy|1 Today
+nächster Einsatz oben,|el próximo servicio arriba;|next job on top,
+antippen öffnet die Route|al tocar se abre la ruta|tap to open the route
+2 Ankommen|2 Llegar|2 Arrive
+Schlüssel: Portier · 3. Stock|Llaves: portería · 3.º piso|Keys: porter · 3rd floor
+Foto: Vorsicht Parkett|Foto: cuidado, parqué|Photo: mind the parquet
+ICH BIN DA|YA ESTOY AQUÍ|I'M HERE
+Zeit und Ort werden gespeichert|Se guardan la hora y el lugar|Time and place are saved
+3 Aufgaben|3 Tareas|3 Tasks
+Küche|Cocina|Kitchen
+Bad|Baño|Bathroom
+Fenster|Ventanas|Windows
+Boden|Suelo|Floor
+FOTO MACHEN|HACER FOTO|TAKE PHOTO
+4 Abschließen|4 Terminar|4 Finish
+FERTIG|TERMINADO|DONE
+Material verbraucht|Material gastado|Supplies used
+Problem melden|Avisar de un problema|Report a problem
+Sprechen → Text|Hablar → texto|Speak → text
+Kein Menü, keine Einstellungen. Wer die vier Bildschirme einmal gesehen hat, kann die App bedienen.|Sin menús ni ajustes. Quien ha visto las cuatro pantallas una vez ya sabe usar la app.|No menu, no settings. Anyone who has seen the four screens once can use the app.
+Auslastung|Ocupación|Utilisation
+Sind alle sinnvoll eingeplant?|¿Está todo el equipo bien aprovechado?|Is everyone sensibly scheduled?
+Geplante gegen geleistete Stunden je Person und Woche|Horas previstas frente a horas trabajadas, por persona y semana|Planned versus worked hours per person and week
+Soll gegen Ist je Objekt|Previsto frente a real por local|Planned vs actual per site
+Welche Objekte dauern immer länger als kalkuliert?|¿Qué locales tardan siempre más de lo calculado?|Which sites always take longer than estimated?
+Zeitstempel der Einsätze gegen die Zeit im Angebot|Horas registradas en los servicios frente al tiempo del presupuesto|Job timestamps against the time in the quote
+Fahrzeitanteil|Peso de los trayectos|Travel-time share
+Wie viel bezahlte Zeit geht auf der Straße verloren?|¿Cuánto tiempo pagado se pierde en desplazamientos?|How much paid time is lost on the road?
+Fahrzeit geteilt durch Arbeitszeit, je Tour und Tag|Tiempo de trayecto dividido entre tiempo de trabajo, por ruta y día|Travel time divided by working time, per route and day
+Ertrag je Kunde und Objekt|Margen por cliente y local|Margin per client and site
+Wo verdienen wir, wo legen wir drauf?|¿Dónde ganamos y dónde perdemos dinero?|Where do we earn, where do we lose money?
+Rechnungsbetrag minus Stunden und Material|Importe facturado menos horas y material|Invoiced amount minus hours and supplies
+Wo wird auffällig viel verbraucht?|¿Dónde se gasta llamativamente mucho?|Where is usage strikingly high?
+Verbrauch je Objekt und je Arbeitsstunde|Consumo por local y por hora trabajada|Usage per site and per working hour
+Pünktlichkeit|Puntualidad|Punctuality
+Kommen wir im zugesagten Zeitfenster an?|¿Llegamos dentro de la franja prometida?|Do we arrive within the promised window?
+Check-in gegen bestätigten Termin|Hora de llegada frente a la cita confirmada|Check-in against the confirmed appointment
+Wo häufen sich Mängel?|¿Dónde se acumulan los fallos?|Where do defects pile up?
+Mängel je Einsatz, Reklamationen, Nacharbeit je Team und Objekt|Fallos por servicio, reclamaciones y repasos por equipo y local|Defects per job, complaints, rework per team and site
+Wie viele Anfragen werden zu Aufträgen?|¿Cuántas solicitudes acaban en encargo?|How many requests become orders?
+Anfragen, Angebote, Aufträge; Anteil über die Website und das Neukundenangebot|Solicitudes, presupuestos y encargos; parte que llega por la web y por la oferta para nuevos clientes|Requests, quotes, orders; share coming through the website and the new-client offer
+Offene Rechnungen|Facturas pendientes|Unpaid invoices
+Wer hat noch nicht bezahlt?|¿Quién no ha pagado todavía?|Who has not paid yet?
+Rechnungen nach Alter und Kunde|Facturas por antigüedad y cliente|Invoices by age and client
+Ausfälle|Cambios e incidencias|Cancellations and absences
+Wie oft müssen wir umplanen?|¿Cuántas veces hay que replanificar?|How often do we have to reschedule?
+Absagen von Kunden, Fehltage, Vertretungen|Anulaciones de clientes, ausencias y sustituciones|Client cancellations, absences, cover shifts
+Kundenbindung|Fidelidad de clientes|Client retention
+Wer bleibt, wer geht?|¿Quién se queda y quién se va?|Who stays, who leaves?
+Wiederkehrende Kunden, beendete Serien|Clientes que repiten, servicios periódicos cancelados|Returning clients, ended recurring orders
+Nur für diesen Betrieb gebaut|Hecha solo para esta empresa|Built for this business only
+Keine allgemeine Software mit hundert Schaltern. Es gibt nur, was ein Reinigungsdienst täglich braucht, in seinen eigenen Wörtern.|Nada de programas genéricos con cien opciones. Solo lo que una empresa de limpieza necesita cada día, con sus propias palabras.|No generic software with a hundred switches. Only what a cleaning company needs every day, in its own words.
+Ein Bildschirm, eine Aufgabe|Una pantalla, una tarea|One screen, one task
+Immer genau eine große Taste für den nächsten Schritt. Keine Menüs, keine Einstellungen für Mitarbeitende.|Siempre un único botón grande para el paso siguiente. Sin menús ni ajustes para el equipo.|Always exactly one big button for the next step. No menus, no settings for staff.
+Baustellentauglich|Apta para obra|Fit for building sites
+Große Tasten für nasse Hände und Handschuhe, starker Kontrast für Sonne, läuft auf alten Handys, im Keller ohne Netz.|Botones grandes para manos mojadas y guantes, mucho contraste para el sol, funciona en móviles viejos y en un sótano sin cobertura.|Big buttons for wet hands and gloves, strong contrast for sunlight, runs on old phones and in a basement without signal.
+Bilder und Farben vor Text|Imágenes y colores antes que texto|Pictures and colours before text
+Symbole, Fotos vom Objekt und eine Ampel (grün erledigt, gelb offen, rot Problem) statt langer Sätze.|Iconos, fotos del local y un semáforo (verde hecho, amarillo pendiente, rojo problema) en lugar de frases largas.|Icons, photos of the site and a traffic light (green done, yellow open, red problem) instead of long sentences.
+Fotografieren und sprechen statt schreiben|Fotografiar y hablar en vez de escribir|Photograph and speak instead of writing
+Ein Problem wird mit Foto gemeldet und eingesprochen. Die App macht daraus im Gerät Text, auch ohne Netz, und verschickt nur den Text. Tippen ist nie Pflicht.|Un problema se comunica con una foto y hablando. La app lo convierte en texto en el propio móvil, también sin cobertura, y envía solo el texto. Nunca es obligatorio teclear.|A problem is reported with a photo and by speaking. The app turns it into text on the phone, even offline, and sends only the text. Typing is never required.
+Gelesen heißt gelesen|Leído es leído|Read means read
+Jede Nachricht zeigt, ob sie zugestellt und gelesen wurde, zwischen Kunde, Team und Büro in jeder Richtung.|Cada mensaje muestra si se ha entregado y leído, entre cliente, equipo y oficina, en cualquier dirección.|Every message shows whether it was delivered and read, between client, team and office, in every direction.
+Eigene Sprache, Vorlesen|Idioma propio y lectura en voz alta|Own language, read aloud
+Jede Person wählt ihre Sprache; Aufgaben und Hinweise lassen sich vorlesen.|Cada persona elige su idioma; las tareas y los avisos se pueden escuchar.|Each person chooses their language; tasks and notes can be read aloud.
+Anmelden ohne Hürde|Entrar sin complicaciones|Sign in without hurdles
+Einmal per Link oder QR-Code, danach eine kurze PIN. Keine E-Mail-Adresse, kein Passwort nötig.|Una vez con un enlace o un código QR; después, un PIN corto. Sin correo electrónico ni contraseña.|Once by link or QR code, then a short PIN. No e-mail address, no password needed.
+Fehler sind harmlos|Equivocarse no pasa nada|Mistakes are harmless
+Jede Eingabe lässt sich zurücknehmen, nichts geht verloren, das Büro kann alles korrigieren.|Todo se puede deshacer, nada se pierde y la oficina puede corregirlo todo.|Every entry can be undone, nothing gets lost, the office can correct everything.
+Check-in am Objekt|Llegada en el local|Check-in at the site
+QR-Code an der Tür oder Standort genügt; kein Suchen in Listen.|Basta el código QR de la puerta o la ubicación; sin buscar en listas.|A QR code at the door or the location is enough; no searching through lists.
+Mit dem Team erprobt|Probada con el equipo|Tested with the team
+Jeder Bildschirm wird mit echten Mitarbeitenden getestet, bevor er eingeführt wird. Was erklärt werden muss, wird vereinfacht.|Cada pantalla se prueba con personas reales del equipo antes de implantarla. Lo que haya que explicar, se simplifica.|Every screen is tested with real staff before it is introduced. Whatever needs explaining gets simplified.
+Sprechen|Hablar|Speak
+Team, Kunde|equipo, cliente|team, client
+oder Büro|u oficina|or office
+Spracherkennung|Voz a texto|Speech recognition
+im Gerät,|en el móvil,|on the device,
+ohne Netz|sin cobertura|offline
+Text prüfen|Revisar el texto|Check the text
+vorlesen lassen,|escucharlo,|have it read aloud,
+senden|enviar|send
+Warteschlange|Cola de envío|Queue
+sendet, sobald|envía cuando|sends as soon as
+Netz da ist|hay cobertura|there is signal
+Zentrale|Central|Server
+ordnet zu Einsatz|lo asigna al servicio|files it under job
+oder Objekt|o al local|or site
+Empfänger|Destinatario|Recipient
+Ton bleibt im Gerät|el audio no sale del móvil|audio stays on the device
+nur Text und Fotos werden übertragen|solo se envían texto y fotos|only text and photos are sent
+Lesebestätigung: zugestellt · gelesen, mit Uhrzeit|Confirmación: entregado · leído, con hora|Receipt: delivered · read, with time
+Nicht gelesen nach Frist|Sin leer tras el plazo|Unread after the deadline
+erst Erinnerung, dann Meldung ans Büro|primero recordatorio, luego aviso a la oficina|first a reminder, then a notice to the office
+Gilt in jede Richtung: Kunde, Mitarbeitende und Büro sehen bei jeder Nachricht, ob sie angekommen und gelesen ist.|Vale en todas las direcciones: cliente, equipo y oficina ven en cada mensaje si ha llegado y si se ha leído.|Works in every direction: client, staff and office see for each message whether it arrived and was read.
+Betrag, Nummer|importe, número|amount, number
+Zahlungslink|Enlace de pago|Payment link
+per Nachricht oder E-Mail|por mensaje o correo|by message or e-mail
+QR-Code|Código QR|QR code
+auf Rechnung oder Handy|en la factura o en el móvil|on the invoice or phone
+Karte vor Ort|Tarjeta en el local|Card on site
+Handy als Kartenleser|el móvil como datáfono|phone as card reader
+Zahlungsdienst|Pasarela de pago|Payment provider
+Karte, Bizum,|tarjeta, Bizum,|card, Bizum,
+Betrag, Zeit, Beleg|importe, hora, justificante|amount, time, receipt
+Rechnung: bezahlt|Factura: pagada|Invoice: paid
+automatisch|automático|automatic
+Quittung|Recibo|Receipt
+an den Kunden|para el cliente|to the client
+Buchhaltung|Contabilidad|Accounting
+Export, offene Posten|exportación, pendientes|export, open items
+Kartendaten berührt die App nie; sie laufen nur über den Zahlungsdienst. Gebühr je Zahlung statt Monatsvertrag.|La app nunca toca los datos de la tarjeta; pasan solo por la pasarela de pago. Comisión por cobro en lugar de cuota mensual.|The app never touches card data; it only passes through the payment provider. Fee per payment instead of a monthly contract.
+Eigene Objekte, Zugang (Schlüssel, Codes), Ansprechpersonen pflegen|Gestionar sus locales, accesos (llaves, códigos) y personas de contacto|Maintain own sites, access (keys, codes) and contacts
+Eigenes Profil, Verfügbarkeit, Abwesenheiten|Perfil propio, disponibilidad, ausencias|Own profile, availability, absences
+Kunden mit mehreren Standorten und Wohnungen, Tarife, Mitarbeitende, Qualifikationen|Clientes con varias sedes y pisos, tarifas, personal, capacitaciones|Clients with several locations and flats, rates, staff, skills
+Anfrage über die Website oder das Portal, Angebot ansehen, annehmen oder ablehnen|Solicitud por la web o el portal; ver el presupuesto, aceptarlo o rechazarlo|Request via website or portal; view, accept or decline the quote
+Anfragen sammeln, Angebot aus Preisliste und Objektgröße, Varianten, Gültigkeit, Nachfassen, Umwandlung in Auftrag|Reunir solicitudes, presupuesto según tarifa y tamaño del local, variantes, validez, seguimiento, conversión en encargo|Collect requests, quote from price list and site size, variants, validity, follow-up, conversion into an order
+Termine und Website|Citas y web|Appointments and website
+Freie Termine sehen, Wunschtermin buchen, Bestätigung und Erinnerung erhalten|Ver huecos libres, reservar la fecha deseada, recibir confirmación y recordatorio|See free slots, book a preferred date, receive confirmation and reminder
+Bestätigte Termine erscheinen im eigenen Plan|Las citas confirmadas aparecen en su plan|Confirmed appointments appear in their own plan
+Freie Zeitfenster für die Website freigeben, Terminwünsche bestätigen oder Alternativen vorschlagen, Neukundenangebot steuern|Abrir franjas libres para la web, confirmar citas o proponer alternativas, gestionar la oferta para nuevos clientes|Release free slots to the website, confirm requested dates or propose alternatives, manage the new-client offer
+Einsatzplanung|Planificación|Scheduling
+Termin anfragen, verschieben, absagen; Serien sehen|Pedir, mover o anular una cita; ver servicios periódicos|Request, move or cancel an appointment; see recurring jobs
+Tages- und Wochenplan, Route, Tausch anfragen|Plan del día y de la semana, ruta, pedir un cambio de turno|Day and week plan, route, request a swap
+Kalender und Karte, Teams zuteilen, Fahrzeiten, Konflikte, Vertretung bei Ausfall|Calendario y mapa, asignar equipos, trayectos, conflictos, sustitución en caso de baja|Calendar and map, assign teams, travel times, clashes, cover for absences
+Live-Status, „ist fertig“-Meldung|Estado en directo, aviso de «terminado»|Live status, "finished" notice
+Check-in und Check-out vor Ort, Checkliste abhaken, Fotos vorher und nachher, Vorfall melden|Marcar llegada y salida en el local, completar la lista, fotos de antes y después, avisar de incidencias|Check in and out on site, tick off the checklist, before and after photos, report incidents
+Übersicht aller laufenden Einsätze, Verspätungen|Vista de todos los servicios en curso, retrasos|Overview of all running jobs, delays
+Sonderbereiche|Zonas delicadas|Special areas
+Fotos und Hinweise zu empfindlichen Stellen hinterlegen|Dejar fotos e indicaciones sobre puntos delicados|Add photos and notes on delicate spots
+Hinweise und Fotos beim Einsatz sehen, bestätigen|Ver indicaciones y fotos durante el servicio y confirmarlas|See notes and photos during the job, confirm them
+Vorlagen je Objekt, Pflichtfotos festlegen|Plantillas por local, definir fotos obligatorias|Templates per site, define mandatory photos
+Abnahme, Bewertung, Reklamation mit Foto|Conformidad, valoración, reclamación con foto|Sign-off, rating, complaint with photo
+Nacharbeit erhalten und erledigen|Recibir y hacer repasos|Receive and complete rework
+Stichproben, Mängelliste, Auswertung je Objekt und Team|Revisiones al azar, lista de fallos, informe por local y equipo|Spot checks, defect list, report per site and team
+Nachrichten zum Objekt oder Einsatz, getippt oder gesprochen; sieht, ob gelesen|Mensajes sobre el local o el servicio, escritos o hablados; ve si se han leído|Messages about the site or job, typed or spoken; sees whether they were read
+Sprechen statt tippen, Text entsteht im Gerät; Übersetzung; bestätigt Anweisungen durch Lesen|Hablar en vez de teclear, el texto se crea en el móvil; traducción; confirma las instrucciones al leerlas|Speak instead of typing, text is created on the phone; translation; confirms instructions by reading them
+Alle Verläufe, Vorlagen, Rundnachrichten; Übersicht, wer was noch nicht gelesen hat|Todas las conversaciones, plantillas, mensajes a todo el equipo; vista de quién no ha leído qué|All threads, templates, broadcasts; overview of who has not read what
+Verbrauch buchen, Nachschub und Spezialmaterial anfordern|Anotar consumo, pedir reposición y material especial|Record usage, request refills and special supplies
+Bestand, Mindestmengen, Verbrauch je Objekt, Geräte und Schlüssel|Existencias, mínimos, consumo por local, máquinas y llaves|Stock, minimum levels, usage per site, equipment and keys
+Eigene Stunden und Fahrzeiten einsehen, bestätigen|Ver y confirmar sus horas y trayectos|View and confirm own hours and travel times
+Soll gegen Ist, Freigabe, Monatsübersicht je Person (ohne Lohnabrechnung)|Previsto frente a real, aprobación, resumen mensual por persona (sin nóminas)|Planned vs actual, approval, monthly summary per person (no payroll)
+Abrechnung Kunde|Facturación al cliente|Client billing
+Rechnungen, Leistungsnachweise; zahlt per Link, QR-Code oder Karte|Facturas y partes de trabajo; paga por enlace, código QR o tarjeta|Invoices, proofs of service; pays by link, QR code or card
+Kann vor Ort mit dem Handy kassieren; Bargeld wird nicht nötig|Puede cobrar en el local con el móvil; no hace falta efectivo|Can take payment on site with the phone; no cash needed
+Rechnungen aus Einsätzen und Material, Sammelrechnung je Kunde, Mahnwesen, Export|Facturas a partir de servicios y material, factura agrupada por cliente, reclamación de impagos, exportación|Invoices from jobs and supplies, combined invoice per client, payment reminders, export
+Eigene Historie|Su historial|Own history
+Eigene Bewertungen|Sus valoraciones|Own ratings
+Auslastung, Marge je Objekt, Pünktlichkeit, Reklamationsquote|Ocupación, margen por local, puntualidad, tasa de reclamaciones|Utilisation, margin per site, punctuality, complaint rate
+Schlüssel und Zugänge|Llaves y accesos|Keys and access
+Wer hat welchen Schlüssel oder Code, mit Übergabeprotokoll.|Quién tiene qué llave o código, con registro de entrega.|Who holds which key or code, with a handover log.
+Ausfall und Vertretung|Bajas y sustituciones|Absence and cover
+Krankmeldung in der App, Vorschlag für Ersatz nach Nähe und Qualifikation.|Aviso de baja en la app y propuesta de sustituto según cercanía y capacitación.|Sick note in the app, suggested replacement by proximity and skills.
+Offline-Betrieb|Uso sin conexión|Offline use
+Checklisten und Fotos funktionieren ohne Netz und werden später übertragen.|Las listas y las fotos funcionan sin cobertura y se envían después.|Checklists and photos work without signal and are sent later.
+Mehrsprachigkeit|Varios idiomas|Multiple languages
+Oberfläche und Chat in mehreren Sprachen für Team und Kunden.|Pantallas y mensajes en varios idiomas para equipo y clientes.|Interface and chat in several languages for team and clients.
+Verträge und Serien|Contratos y servicios periódicos|Contracts and recurring jobs
+Laufzeiten, Preisanpassungen und Kündigungsfristen für wiederkehrende Einsätze.|Duración, revisiones de precio y plazos de baja de los servicios periódicos.|Terms, price adjustments and notice periods for recurring jobs.
+Schäden und Fundsachen|Daños y objetos encontrados|Damage and lost property
+Meldung mit Foto, Benachrichtigung des Kunden, Nachverfolgung.|Aviso con foto, comunicación al cliente y seguimiento.|Report with photo, notice to the client, follow-up.
+Einarbeitung|Formación inicial|Onboarding
+Anleitungen je Objekt, kurze Schulungen, Nachweis gelesener Hinweise.|Instrucciones por local, formaciones breves y constancia de avisos leídos.|Instructions per site, short trainings, proof that notes were read.
+Datenschutz und Rechte|Protección de datos y permisos|Data protection and rights
+Fotos aus Privatwohnungen, Standortdaten und Zeiterfassung brauchen klare Regeln, Einwilligungen und Löschfristen.|Las fotos de viviendas, la ubicación y el registro horario necesitan reglas claras, consentimientos y plazos de borrado.|Photos from private homes, location data and time tracking need clear rules, consent and deletion periods.
+Ferienwohnungen|Pisos turísticos|Holiday lets
+Anbindung an Buchungskalender, damit An- und Abreisen automatisch Einsätze auslösen.|Conexión con los calendarios de reservas, para que entradas y salidas generen servicios automáticamente.|Link to booking calendars so arrivals and departures create jobs automatically.
+Arbeitszeitregeln|Normas de jornada|Working-time rules
+Pausen, Höchstarbeitszeit und Ruhezeiten bei der Planung prüfen.|Comprobar pausas, jornada máxima y descansos al planificar.|Check breaks, maximum hours and rest periods when planning.
+Drei Oberflächen und die Website greifen auf einen gemeinsamen Kern mit neun Modulen und einen Datenbestand zu|Tres interfaces y la web acceden a un núcleo común con nueve módulos y a unos mismos datos|Three interfaces and the website access a shared core with nine modules and one data store
+Der Einsatz ist der Mittelpunkt: Er verbindet Objekt, Mitarbeitende, Checkliste, Fotos, Material, Zeiten und Rechnung|El servicio es el centro: une local, equipo, lista de tareas, fotos, material, horas y factura|The job is the centre: it links site, staff, checklist, photos, supplies, times and invoice
+Vom Kundenwunsch bis zur Rechnung: welche Daten zwischen Kunde, Management, Mitarbeitenden und System fließen|De la solicitud a la factura: qué datos circulan entre cliente, gestión, equipo y sistema|From request to invoice: which data flows between client, management, staff and system
+Eine gesprochene Nachricht wird im Gerät zu Text, verschickt und mit Lesebestätigung quittiert|Un mensaje hablado se convierte en texto en el móvil, se envía y se confirma su lectura|A spoken message becomes text on the device, is sent and acknowledged with a read receipt
+Eine Rechnung wird per Link, QR-Code oder Karte vor Ort bezahlt; die Bestätigung setzt die Rechnung automatisch auf bezahlt|Una factura se paga por enlace, código QR o tarjeta en el local; la confirmación la marca como pagada automáticamente|An invoice is paid by link, QR code or card on site; the confirmation automatically marks it as paid
+Die Mitarbeiter-App besteht aus vier Bildschirmen mit je einer großen Taste|La app del equipo consta de cuatro pantallas con un botón grande cada una|The staff app consists of four screens with one big button each
+Einsatz-App für Reinigungsdienste: Struktur und Datenflüsse|App de gestión para empresas de limpieza: estructura y flujos de datos|Operations app for cleaning companies: structure and data flows
+Einsatz-App für einen Reinigungsdienst|App de gestión para una empresa de limpieza|Operations app for a cleaning company
+Grobkonzept: eine Anwendung mit drei Oberflächen für Kunden, Mitarbeitende und Management. Alle arbeiten auf denselben Daten, jeder sieht nur seinen Teil.|Concepto general: una aplicación con tres interfaces, para clientes, equipo y gestión. Todos trabajan sobre los mismos datos y cada uno ve solo su parte.|Outline concept: one application with three interfaces for clients, staff and management. Everyone works on the same data, each sees only their part.
+1. Struktur|1. Estructura|1. Structure
+Drei Oberflächen, ein gemeinsamer Kern. Die Module im Kern sind für alle Rollen dieselben; unterschiedlich ist nur, was eine Rolle sehen und ändern darf.|Tres interfaces y un núcleo común. Los módulos del núcleo son los mismos para todos los roles; solo cambia lo que cada rol puede ver y modificar.|Three interfaces, one shared core. The core modules are the same for all roles; only what a role may see and change differs.
+Kunden-Portal, Mitarbeiter-App und Management-Konsole sprechen dieselbe Schnittstelle an. Der Kern enthält neun Module und greift auf einen Datenbestand sowie fünf Anbindungen zu. Die Website liefert Anfragen und Terminwünsche und erhält freie Termine zurück.|El portal del cliente, la app del equipo y la consola de gestión usan la misma interfaz. El núcleo tiene nueve módulos y accede a unos mismos datos y a cinco conexiones. La web aporta solicitudes y fechas deseadas y recibe los huecos libres.|Client portal, staff app and management console use the same interface. The core has nine modules and accesses one data store and five integrations. The website delivers requests and preferred dates and gets free slots back.
+2. Datenmodell|2. Modelo de datos|2. Data model
+Der Einsatz ist der Mittelpunkt. Ein Kunde kann viele Objekte haben, ein Objekt viele Bereiche mit eigenen Hinweisen und Fotos. Alles, was vor Ort passiert, hängt am Einsatz.|El servicio es el centro. Un cliente puede tener muchos locales, y un local muchas zonas con sus indicaciones y fotos. Todo lo que ocurre en el local queda ligado al servicio.|The job is the centre. A client can have many sites, a site many areas with their own notes and photos. Everything that happens on site is attached to the job.
+Eine Anfrage von der Website wird zum Angebot und, wenn angenommen, zum Auftrag. Am Einsatz hängen Zuweisung (Zeiten), Checkpunkte, Materialverbrauch, Qualitätsprüfung, Nachrichten und Rechnungspositionen.|Una solicitud de la web pasa a presupuesto y, si se acepta, a encargo. Del servicio dependen la asignación (horas), las tareas, el consumo de material, el control de calidad, los mensajes y las líneas de factura.|A request from the website becomes a quote and, if accepted, an order. Attached to the job are assignment (times), check items, supplies used, quality check, messages and invoice lines.
+3. Funktionen je Rolle|3. Funciones por rol|3. Functions by role
+Modul|Módulo|Module
+4. Datenflüsse|4. Flujos de datos|4. Data flows
+Ein Einsatz durchläuft sieben Schritte. Die Zeilen zeigen, wer beteiligt ist; die Pfeile, welche Daten weitergegeben werden.|Un servicio pasa por siete pasos. Las filas muestran quién participa; las flechas, qué datos se transmiten.|A job runs through seven steps. The rows show who is involved; the arrows show which data is passed on.
+Die Anfrage kommt über die Website, das Management erstellt das Angebot und plant, die Mitarbeitenden dokumentieren vor Ort. Aus Zeitstempeln und Verbrauch entstehen ohne erneute Eingabe das Stundenkonto und die Rechnung.|La solicitud llega por la web, la gestión prepara el presupuesto y planifica, y el equipo documenta en el local. De las horas registradas y del consumo salen, sin volver a introducir nada, la cuenta de horas y la factura.|The request arrives via the website, management prepares the quote and plans, staff document on site. Timestamps and usage produce the hours account and the invoice without any re-entry.
+5. Nachrichten|5. Mensajes|5. Messages
+Gesprochen wird ins Handy, verschickt wird Text. Die Spracherkennung läuft im Gerät und braucht kein Netz; die Tonaufnahme verlässt das Handy nicht. Jede Nachricht hängt an einem Einsatz oder Objekt und trägt eine Lesebestätigung.|Se habla al móvil y se envía texto. El reconocimiento de voz funciona en el propio móvil y no necesita cobertura; la grabación no sale del teléfono. Cada mensaje va ligado a un servicio o a un local y lleva confirmación de lectura.|You speak into the phone, text is sent. Speech recognition runs on the device and needs no signal; the recording never leaves the phone. Every message is attached to a job or site and carries a read receipt.
+Sprechen, Erkennung im Gerät, Text prüfen, Versand sobald Netz da ist. Der Absender sieht, wann die Nachricht zugestellt und gelesen wurde; bleibt sie ungelesen, wird erinnert und danach das Büro informiert.|Hablar, reconocimiento en el móvil, revisar el texto y envío en cuanto hay cobertura. Quien envía ve cuándo se entregó y se leyó el mensaje; si queda sin leer, se recuerda y después se avisa a la oficina.|Speak, recognition on the device, check the text, send as soon as there is signal. The sender sees when the message was delivered and read; if it stays unread, a reminder goes out and then the office is informed.
+6. Zahlung|6. Pago|6. Payment
+Ein Zahlungsmodul nach dem Muster von SumUp: Jede Rechnung trägt einen Zahlungslink und einen QR-Code; vor Ort kann das Handy der Mitarbeitenden als Kartenleser dienen. Die Bestätigung des Zahlungsdienstes setzt die Rechnung ohne Zutun auf „bezahlt“.|Un módulo de pago al estilo de SumUp: cada factura lleva un enlace de pago y un código QR; en el local, el móvil del equipo puede servir de datáfono. La confirmación de la pasarela marca la factura como «pagada» sin intervención de nadie.|A payment module modelled on SumUp: every invoice carries a payment link and a QR code; on site, the staff phone can act as a card reader. The provider's confirmation marks the invoice as "paid" with no manual step.
+Drei Wege zur Zahlung, ein Zahlungsdienst dahinter. Die bestätigte Zahlung aktualisiert die Rechnung, erzeugt die Quittung für den Kunden und geht in die Buchhaltung.|Tres formas de pagar y una sola pasarela detrás. El pago confirmado actualiza la factura, genera el recibo para el cliente y pasa a contabilidad.|Three ways to pay, one payment provider behind them. The confirmed payment updates the invoice, creates the client's receipt and goes to accounting.
+7. Auswertungen|7. Informes|7. Reports
+Jede Auswertung beantwortet eine Frage der Geschäftsführung und entsteht aus Daten, die ohnehin beim Einsatz anfallen. Niemand muss dafür etwas zusätzlich eintragen.|Cada informe responde a una pregunta de la dirección y sale de datos que ya se generan en el servicio. Nadie tiene que introducir nada adicional.|Each report answers a question the owners have and comes from data the job produces anyway. Nobody has to enter anything extra.
+Frage|Pregunta|Question
+Woraus sie entsteht|De dónde sale|Where it comes from
+8. Bedienung: einfach, robust, ohne Schnickschnack|8. Manejo: sencillo, resistente, sin florituras|8. Usability: simple, sturdy, no frills
+Die Anwendung wird für genau diesen Betrieb gebaut. Maßstab ist, dass jemand mit wenig Schulbildung, wenig Spanisch und nassen Händen sie am ersten Tag ohne Schulung benutzen kann.|La aplicación se construye para esta empresa en concreto. La vara de medir: que una persona con pocos estudios, poco español y las manos mojadas pueda usarla el primer día sin formación.|The application is built for exactly this business. The benchmark: someone with little schooling, little Spanish and wet hands can use it on day one without training.
+Die Mitarbeiter-App hat vier Bildschirme: Heute, Ankommen, Aufgaben, Abschließen. Auf jedem gibt es eine große Haupttaste.|La app del equipo tiene cuatro pantallas: Hoy, Llegar, Tareas, Terminar. En cada una hay un botón principal grande.|The staff app has four screens: Today, Arrive, Tasks, Finish. Each has one big main button.
+9. Was noch dazugehört|9. Qué más hace falta|9. What else belongs to it
+Expressdienst|Servicio exprés|Express service
+Erhält den Eileinsatz sofort als Nachricht und bestätigt ihn|Recibe el servicio urgente al momento como mensaje y lo confirma|Receives the urgent job immediately as a message and confirms it
+Die App berechnet die Verfügbarkeit selbst: sie prüft, wer vom Personal frei ist, und rechnet die Anfahrt von dessen Standort oder letztem Einsatz bis zur Adresse des Kunden. Das Management legt nur Paket, Preis und Höchstanfahrt fest und kann den Dienst sperren; feste Kunden haben immer Vorrang|La app calcula sola la disponibilidad: comprueba quién del equipo está libre y calcula el trayecto desde donde está, o desde su último servicio, hasta la dirección del cliente. La gestión solo fija paquete, precio y trayecto máximo y puede bloquear el servicio; los clientes fijos siempre tienen prioridad|The app works out availability itself: it checks who on the team is free and calculates the trip from where they are, or from their last job, to the client's address. Management only sets package, price and maximum travel time and can block the service; regular clients always have priority
+Gibt auf der Website die Adresse ein, sieht sofort, ob heute jemand rechtzeitig kommen kann, und bucht|Indica su dirección en la web, ve al momento si hoy alguien puede llegar a tiempo y reserva|Enters the address on the website, sees at once whether someone can arrive in time today, and books
