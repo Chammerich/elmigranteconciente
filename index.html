@@ -2186,6 +2186,8 @@
     border-color: #c44 !important;
     color: #fff !important;
   }
+  .rumor-pill { border-color: #1a2a4a; color: #1a2a4a; font-weight: 600; }
+  .rumor-pill.active { background: #1a2a4a; border-color: #1a2a4a; color: #fff; }
   .lgbtq-pill { border-color: #9c27b0; color: #9c27b0; }
   .lgbtq-pill.active { background: #9c27b0; border-color: #9c27b0; color: white; }
   .badge-purple { background: #f3e5f5; color: #6a1b9a; }
@@ -4609,6 +4611,7 @@
 
   <!-- Quick Nav Pills -->
   <div class="tramites-pills" id="tramites-pills">
+    <button class="tpill rumor-pill" onclick="showTramiteSection('rumores',this)">🗳️ Tras las elecciones: rumorología</button>
     <button class="tpill active" onclick="showTramiteSection('entrada',this)">Entrada</button>
     <button class="tpill" onclick="showTramiteSection('visados',this)">Visados</button>
     <button class="tpill regul-pill" onclick="showTramiteSection('regularizacion',this)">★ Regularización 2026</button>
@@ -5346,7 +5349,7 @@ function getActivePuntosDoneCount() {
 }
 
 // ─── STATE ──────────────────────────────────────────────────
-const APP_VERSION = 237;
+const APP_VERSION = 238;
 // Auto-sync visible version badge from APP_VERSION constant (no manual update needed)
 document.addEventListener('DOMContentLoaded', () => {
   const badge = document.getElementById('sidebar-version-badge');
@@ -11409,6 +11412,48 @@ const TRAMITES_SECTIONS = {
           <div class="tramites-step"><div class="tramites-step-num">4<\/div><div class="tramites-step-text">Una vez concedida: jurar o prometer lealtad al Rey y a la Constitución en el Registro Civil.<\/div><\/div>`
       }
     ],
+  },
+  rumores: {
+    title: '🗳️ Tras las elecciones: lo último de la rumorología',
+    sub: 'Rumores que circulan desde el 29 de noviembre · Lo que se sabe · Con fuentes',
+    cards: [
+      {
+        icon: '📄', title: 'Me van a quitar los papeles de la regularización', badge: 'badge-yellow', badgeText: 'Aún no',
+        body: `
+          <div class="tramites-warn" style="margin-bottom:12px">💬 <strong>Lo que circula:<\/strong> «Con el nuevo Gobierno se anula la regularización y te quitan los papeles.»<\/div><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Lo que se sabe hoy:<\/strong> todavía no hay Gobierno nuevo. Pedro Sánchez sigue como presidente <strong>en funciones<\/strong>, PP y Vox siguen negociando y la fecha de la investidura de Feijóo no está fijada. Un Gobierno en funciones solo despacha los asuntos ordinarios.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;">El Real Decreto 316/2026, que abrió la regularización, sigue vigente mientras ninguna norma nueva lo cambie o lo derogue. Según un abogado de extranjería citado por AFP, el cambio de Gobierno <strong>no debería afectar a los permisos ya concedidos<\/strong>. Quien aún espera una resolución sí podría encontrarse con criterios más estrictos y tener que recurrir.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Qué puedes hacer:<\/strong> consulta el estado de tu expediente, guarda todos los justificantes y, si recibes una denegación, busca enseguida a un abogado de extranjería: el recurso tiene plazo.<\/p><a class="tramites-link" href="https://www.que.es/2026/12/16/investidura-feijoo-pacto-pp-vox/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Qué.es, 16.12.2026<\/strong><span>Investidura de Feijóo: qué negocian PP y Vox<\/span><\/div><\/a><a class="tramites-link" href="https://www.primicias.ec/internacional/regularizacion-masiva-espana-migrantes-temen-perder-derechos-nuevo-gobierno-138796/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>AFP / Primicias, 07.12.2026<\/strong><span>Migrantes temen perder sus derechos con el nuevo Gobierno<\/span><\/div><\/a>
+          <div class="tramites-warn" style="margin-top:12px">⚖︎ Estado: 18 de diciembre de 2026. La situación cambia con la negociación del nuevo Gobierno. Antes de decidir nada, consulta a un abogado de extranjería.<\/div>`
+      },
+      {
+        icon: '✈️', title: 'Empiezan las deportaciones masivas', badge: 'badge-yellow', badgeText: 'Aún no',
+        body: `
+          <div class="tramites-warn" style="margin-bottom:12px">💬 <strong>Lo que circula:<\/strong> «Tras las elecciones empiezan las deportaciones masivas.»<\/div><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Lo que se sabe hoy:<\/strong> no se ha aprobado ninguna medida nueva. La portavoz del PP en el Congreso, Ester Muñoz, dijo el 16 de diciembre que las deportaciones masivas «no corresponden» ni en el ordenamiento jurídico español ni en el de la Unión Europea. Para los menores no acompañados, cualquier retorno tiene que hacerse de forma individual.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;">Lo que el PP plantea son programas de <strong>retorno voluntario<\/strong>. Vox propone expulsar a las personas en situación irregular, a los extranjeros que cometan delitos y a quienes vivan de ayudas públicas. Qué se aplique dependerá del acuerdo entre ambos partidos.<\/p><a class="tramites-link" href="https://infomigrante.es/2026/12/16/pp-remigracion-deportaciones-masivas-retorno-vox/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Infomigrante, 16.12.2026<\/strong><span>El PP descarta deportaciones masivas<\/span><\/div><\/a>
+          <div class="tramites-warn" style="margin-top:12px">⚖︎ Estado: 18 de diciembre de 2026. La situación cambia con la negociación del nuevo Gobierno. Antes de decidir nada, consulta a un abogado de extranjería.<\/div>`
+      },
+      {
+        icon: '🏠', title: 'Se acaba el arraigo', badge: 'badge-yellow', badgeText: 'Propuesta',
+        body: `
+          <div class="tramites-warn" style="margin-bottom:12px">💬 <strong>Lo que circula:<\/strong> «Ya no se puede pedir el arraigo.»<\/div><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Lo que se sabe hoy:<\/strong> el arraigo sigue existiendo y se puede solicitar como hasta ahora. Vox propone suprimir esas vías de residencia; el PP propone restringir la residencia por vínculos familiares, laborales o sociales y endurecer la renovación de los permisos.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;">Son propuestas de programa. Para cambiar el arraigo hace falta una norma nueva, y hasta hoy no se ha aprobado ninguna.<\/p><a class="tramites-link" href="https://www.primicias.ec/internacional/regularizacion-masiva-espana-migrantes-temen-perder-derechos-nuevo-gobierno-138796/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>AFP / Primicias, 07.12.2026<\/strong><span>Lo que proponen PP y Vox<\/span><\/div><\/a><a class="tramites-link" href="https://infomigrante.es/2026/12/16/pp-remigracion-deportaciones-masivas-retorno-vox/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Infomigrante, 16.12.2026<\/strong><span>Programa de Vox<\/span><\/div><\/a>
+          <div class="tramites-warn" style="margin-top:12px">⚖︎ Estado: 18 de diciembre de 2026. La situación cambia con la negociación del nuevo Gobierno. Antes de decidir nada, consulta a un abogado de extranjería.<\/div>`
+      },
+      {
+        icon: '🔁', title: '«Remigración» significa expulsar a todos los extranjeros', badge: 'badge-yellow', badgeText: 'Engañoso',
+        body: `
+          <div class="tramites-warn" style="margin-bottom:12px">💬 <strong>Lo que circula:<\/strong> «La remigración echará a todos los extranjeros, también a los que tienen papeles o nacionalidad.»<\/div><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Lo que se sabe hoy:<\/strong> la palabra no tiene una definición común. El propio PP pidió a Vox dejar la remigración «para los publicistas» mientras no exista una interpretación compartida. Vox habla de que vuelvan los españoles emigrados y de que regresen a sus países quienes cometan delitos o vivan de ayudas públicas.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;">Según la portavoz de Vox en la negociación, la propuesta <strong>no afectaría a quienes tienen la nacionalidad española<\/strong>. El retorno voluntario no es nuevo: el Ministerio de Inclusión ya gestiona programas de retorno asistido y de retorno productivo.<\/p><a class="tramites-link" href="https://www.que.es/2026/12/16/investidura-feijoo-pacto-pp-vox/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Qué.es, 16.12.2026<\/strong><span>La remigración, punto de fricción<\/span><\/div><\/a><a class="tramites-link" href="https://infomigrante.es/2026/12/16/pp-remigracion-deportaciones-masivas-retorno-vox/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Infomigrante, 16.12.2026<\/strong><span>Qué propone Vox con la remigración<\/span><\/div><\/a>
+          <div class="tramites-warn" style="margin-top:12px">⚖︎ Estado: 18 de diciembre de 2026. La situación cambia con la negociación del nuevo Gobierno. Antes de decidir nada, consulta a un abogado de extranjería.<\/div>`
+      },
+      {
+        icon: '🗳️', title: 'Los regularizados votaron el 29-N', badge: 'badge-red', badgeText: 'Falso',
+        body: `
+          <div class="tramites-warn" style="margin-bottom:12px">💬 <strong>Lo que circula:<\/strong> «Regularizaron a medio millón de personas para que votaran.»<\/div><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Los hechos:<\/strong> la regularización da permiso de residencia y trabajo, no la nacionalidad. En las elecciones generales y autonómicas solo votan las personas con nacionalidad española.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;">Con residencia legal se puede votar solo en las elecciones <strong>municipales<\/strong>, y únicamente si tu país tiene un acuerdo de reciprocidad con España.<\/p><a class="tramites-link" href="https://www.infobae.com/espana/2026/04/15/de-una-supuesta-invasion-al-voto-en-las-elecciones-generales-los-bulos-mas-frecuentes-sobre-la-regularizacion-de-migrantes-en-espana/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Infobae, 15.04.2026<\/strong><span>Los bulos más frecuentes sobre la regularización<\/span><\/div><\/a>
+          <div class="tramites-warn" style="margin-top:12px">⚖︎ Estado: 18 de diciembre de 2026. La situación cambia con la negociación del nuevo Gobierno. Antes de decidir nada, consulta a un abogado de extranjería.<\/div>`
+      },
+      {
+        icon: '🇪🇺', title: 'Con los papeles me puedo ir a trabajar a otro país de la UE', badge: 'badge-red', badgeText: 'Falso',
+        body: `
+          <div class="tramites-warn" style="margin-bottom:12px">💬 <strong>Lo que circula:<\/strong> «Con la regularización tienes estatus europeo y puedes vivir y trabajar en cualquier país de la UE.»<\/div><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;"><strong>Los hechos:<\/strong> la autorización permite residir y trabajar <strong>en España<\/strong>. En el resto del espacio Schengen puedes viajar como turista, pero no establecerte ni trabajar.<\/p><p style="font-size:13px;line-height:1.7;color:var(--ink);margin-bottom:10px;">Vivir y trabajar en otro país de la UE es un derecho de quienes tienen la nacionalidad de un Estado miembro.<\/p><a class="tramites-link" href="https://maldita.es/malditobulo/20260414/espana-aprueba-un-decreto-para-acelerar-la-legalizacion-de-mas-de-500000-inmigrantes-ilegales-y-solicitantes-de-asilo-que-podran-cruzar-a-cualquier-pais-de-la-union-europea-para-trabajar-o-residir/" target="_blank" rel="noopener"><div class="tramites-link-icon">🔎<\/div><div class="tramites-link-text"><strong>Maldita.es, 14.04.2026<\/strong><span>Desmentido: no hay estatus legal europeo<\/span><\/div><\/a>
+          <div class="tramites-warn" style="margin-top:12px">⚖︎ Estado: 18 de diciembre de 2026. La situación cambia con la negociación del nuevo Gobierno. Antes de decidir nada, consulta a un abogado de extranjería.<\/div>`
+      }
+    ]
   },
   lgbtq: {
     title: '🏳️‍🌈 Migración LGBTIQ+',
