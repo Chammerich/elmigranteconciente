@@ -1,0 +1,3 @@
+# Eine Adresse, ein Speicher: www der neuen Domain führt auf die Domain ohne www.
+https://www.elmigranteconsciente.com/*  https://elmigranteconsciente.com/:splat  301!
+http://www.elmigranteconsciente.com/*   https://elmigranteconsciente.com/:splat  301!

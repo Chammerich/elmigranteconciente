@@ -5312,7 +5312,7 @@ function getActivePuntosDoneCount() {
 }
 
 // ─── STATE ──────────────────────────────────────────────────
-const APP_VERSION = 229;
+const APP_VERSION = 230;
 // Auto-sync visible version badge from APP_VERSION constant (no manual update needed)
 document.addEventListener('DOMContentLoaded', () => {
   const badge = document.getElementById('sidebar-version-badge');
@@ -12869,7 +12869,7 @@ async function bkAplicar(c) {
 // Kein Server, nichts geht durchs Netz. Klappt das nicht (z. B. installierte App auf dem iPhone),
 // bleibt Plan B: Kopie speichern und unter der neuen Adresse «Restaurar».
 // ============================================================
-const MUD_ACTIVA = false; // wird true, sobald die neue Adresse ausgeliefert wird
+const MUD_ACTIVA = true; // seit v230: die neue Adresse wird ausgeliefert
 let MUD_NUEVO = 'https://elmigranteconsciente.com';
 let MUD_VIEJOS = ['https://elmigranteconciente.com', 'https://www.elmigranteconciente.com', 'https://chammerich.github.io'];
 const MUD_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
