@@ -5346,7 +5346,7 @@ function getActivePuntosDoneCount() {
 }
 
 // ─── STATE ──────────────────────────────────────────────────
-const APP_VERSION = 235;
+const APP_VERSION = 236;
 // Auto-sync visible version badge from APP_VERSION constant (no manual update needed)
 document.addEventListener('DOMContentLoaded', () => {
   const badge = document.getElementById('sidebar-version-badge');
@@ -5677,7 +5677,6 @@ function initMiDia() {
   const now = new Date();
   const dayOfYear = Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
   const punto = PUNTOS[dayOfYear % ACTIVE_PUNTOS_COUNT];
-  const wisdom = getWISDOMS()[dayOfYear % getWISDOMS().length];
   const reflQ = punto.reflPreguntas ? punto.reflPreguntas[0] : '';
   const hoyEl = document.getElementById('midia-hoy-content');
   if (!hoyEl) return;
@@ -5722,17 +5721,14 @@ function initMiDia() {
         <button onclick="navTo('contrato')" style="display:inline-flex;align-items:center;gap:4px;background:rgba(139,58,30,0.14);border:none;border-radius:6px;padding:5px 10px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8B3A1E;cursor:pointer;">${t('midiaSeeActions')}<\/button>
       <\/div>
     <\/div>
-    <div style="margin:0 20px 16px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:16px 18px;">
-      <div style="font-family:'DM Sans',sans-serif;font-weight:500;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8B3A1E;margin-bottom:8px;">${t('midiaSabiduriaLabel')}<\/div>
-      <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:#8a5530;margin-bottom:8px;letter-spacing:0.3px;">${wisdom.cap}<\/div>
-      <div style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink);line-height:1.7;font-style:italic;">"${wisdom.quote}"<\/div>
-    <\/div>
+    <div id="midia-sabiduria" style="margin:0 20px 16px;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:16px 18px;"><\/div>
     <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 20px 0;">
       <div style="flex:1;height:1px;max-width:60px;background:linear-gradient(90deg,transparent,rgba(200,146,42,0.5),transparent);"><\/div>
       <span style="color:var(--gold);font-size:11px;opacity:0.7;">⚖︎<\/span>
       <div style="flex:1;height:1px;max-width:60px;background:linear-gradient(90deg,transparent,rgba(200,146,42,0.5),transparent);"><\/div>
     <\/div>
   `;
+  renderSabiduria(false);
   renderMiDiaDiario();
 }
 
@@ -6004,6 +6000,23 @@ Con esta técnica es posible evitar que el pasado tenga influencia negativa sobr
 El pasado es parte inalterable de nuestra vida. Aceptarlo, estar orgulloso de haberlo gestionado y superado todo, es poder.`, expert:`` },
     { id:'re5', title:'Lady Gaga y Liberace: dos formas de vivir', simple:`Y aquí llegamos a uno de mis referentes y fuentes de inspiración: Lady Gaga: „Monsters (su sinónimo para los traumas) Never die. Invite them into your life and dance with them"… en otros contextos algo más radical: „Dance or Die". Lady Gaga estuvo durante mucho tiempo de su vida deprimida y confrontada con miedos y paranoia, y desarrolló una terapia completamente propia: transparencia y honestidad totales… Habla abiertamente de todo y entreteje sus experiencias en su forma de arte… increíblemente impresionante, y con ello no solo se ha ayudado a sí misma sino a millones de personas.
 
+Sobre sus monstruos interiores, Lady Gaga dice ante todo una cosa: no se puede huir de ellos; hay que aceptarlos, asumirlos como parte de uno mismo y aprender a dirigirlos. En declaraciones en torno a su música (especialmente sobre su canción Disease, así como en sus espectáculos en vivo) describe su postura de forma muy abierta y gráfica:
+• No se puede escapar de ellos. Antes intentaba huir de las partes de sí misma que le daban miedo. Pero sin importar cuánto corriera, volvía a encontrarse una y otra vez con esos lados oscuros. Esta lucha no se «gana» huyendo.
+• Son una parte indispensable de ella. En lugar de combatir o reprimir sus demonios interiores, considera que integrarlos es algo hermoso. Llama a sus miedos y a su caos interior una parte inseparable de lo que la define como persona y como artista.
+• Ella misma lleva la batuta. Una de sus citas más conocidas dice: «Soy la directora de mi propia sinfonía. Soy cada actriz en las obras que son mi arte y mi vida». Aunque los monstruos estén ahí, es ella quien mantiene el control y decide cómo lidiar con ellos.
+• Las respuestas están dentro de ella misma. Por aterradoras que sean las preguntas o los demonios interiores, está convencida de que se salva a sí misma simplemente siguiendo adelante, y de que las soluciones residen en su interior.
+• «Monsters never die» (Los monstruos nunca mueren). En el interludio de concierto del mismo nombre mantiene un diálogo con su lado oscuro («Mistress of Mayhem») y llega a la conclusión de que la fortaleza y la debilidad van unidas. Al abrazar a su monstruo interior y fundirse con él, encuentra paz interior.
+
+Durante su primera gran gira mundial, según sus propias palabras, se enfrentó a los lados oscuros de la fama y procesó cada uno de estos miedos en una canción propia:
+• «Fear of Sex Monster» (miedo al sexo y al compromiso) – en la canción Monster
+• «Fear of Love Monster» (miedo al amor) – en la canción Bad Romance
+• «Fear of Alcohol Monster» (miedo al alcohol y a la adicción) – en la canción So Happy I Could Die
+• «Fear of Death Monster» (miedo a la muerte) – en la canción Speechless
+• «Fear of Self Monster» (miedo a uno mismo y dudas sobre sí misma) – en la canción Dance in the Dark
+• «Fear of Suffocation Monster» (miedo a la asfixia por la presión y las expectativas) – en la canción Telephone
+
+De ahí surgió también esa conexión especial con sus fans: al llamar a sus seguidores «Little Monsters», creó una comunidad en la que nadie tiene que esconder sus propios miedos, defectos o «monstruos interiores», sino que los celebran y los aceptan juntos. Para Lady Gaga, sus monstruos interiores no son enemigos a los que deba vencer, sino compañeros de los que extrae su fuerza creativa.
+
 Su gira actual „Mayhem Ball" no es un concierto en el sentido clásico. Es una terapia en forma de espectáculo, más bien una ópera. Tuve la experiencia que cambia la vida de vivirla aquí en Barcelona en directo… ¡incomparable!
 
 Por supuesto, otros artistas, otras filosofías. „Demasiado de algo bueno es maravilloso", Liberace, un genial pianista y creador de espectaculares shows en el Las Vegas de los años 50, vivía sobre esta base. Pero esa vida era fachada. Detrás, una persona profundamente infeliz durante toda su vida, negando su verdadera identidad. Rico, lujo, fiestas. ¿Pero queremos NOSOTROS eso? (Magnífica película con un maravilloso Michael Douglas en el papel principal: "Behind the Candelabra", título alemán: Liberace – Zu viel des Guten ist wundervoll)
@@ -6022,6 +6035,15 @@ Shakespeare escribió sobre la oscuridad humana con una honestidad que cuatro si
 La inspiración está en todas partes: en la música, en el arte, en la literatura. La clave no es copiar — es identificar qué resuena contigo específicamente.
 
 No estás solo en lo que sientes. En algún lugar, alguien ya lo vivió y encontró una forma de convertirlo en algo. Busca esa persona. Deja que sea tu inspiración.`, expert:`` },
+    { id:'re_tina44', title:'Private Dancer: empezar de nuevo a los 44', simple:`Tina Turner ya había tenido éxito, y también años de sufrimiento en un matrimonio violento. En 1976 se fue con casi nada; de todo lo que había construido, se quedó sobre todo con su nombre. Durante años cantó en salas pequeñas y empezó otra vez desde abajo.
+
+En 1984, con 44 años, sacó «Private Dancer». El disco dio la vuelta al mundo y le trajo varios Grammy.
+
+Y la historia sigue: en 1986 conoció a Erwin Bach. Con él tuvo una relación tranquila, de respeto y apoyo mutuo, muy distinta a la de antes. Se casaron en 2013, después de casi 27 años juntos, y vivieron en paz junto al lago de Zúrich. Cuando ella enfermó de los riñones, él le donó uno. En su camino hacia la calma también le ayudó el budismo, que practicaba cada día.
+
+Tina Turner murió en 2023, con 83 años, en su casa de Suiza. Después del éxito y del sufrimiento, encontró lo que había buscado: paz y una buena pareja.
+
+Un nuevo comienzo no depende de la edad ni de lo que pasó antes. Lo decides tú.` },
     { id:'re6', title:'El lenguaje del inconsciente', simple:`Aun así puede ocurrir que nuestra percepción consciente no coincida con el procesamiento que tiene lugar en el inconsciente. Esto no es un error, es más bien como entre dos personas: la percepción desde la perspectiva de una persona no es siempre la misma que la de la otra. Nuestro inconsciente tiene su propia, bastante desconocida, forma de interpretar y priorizar acontecimientos. Y en esos momentos quiere comunicarse con nosotros como persona consciente. Un intento bien intencionado — que, sin embargo, cuando no entendemos el lenguaje, a menudo conlleva consecuencias negativas para nuestra salud psíquica o física y con ello para nuestra resiliencia.
 
 Nuestro inconsciente utiliza como lenguaje los únicos medios que tiene, no puede escribirnos mensajes claros. Recibe sus informaciones a través de nuestros sentidos y los procesos bioquímicos del cuerpo, con los que está directamente conectado.
@@ -6138,6 +6160,23 @@ With this technique it is possible to prevent the past from having a negative in
 The past is an unchangeable part of our lives. To accept it, to be proud of having managed and overcome everything, is power.`, expert:`` },
     { id:'re5', title:'Lady Gaga and Liberace: two ways of living', simple:`And here we come to one of my role models and sources of inspiration: Lady Gaga: „Monsters (her synonym for traumas) never die. Invite them into your life and dance with them"… in other contexts somewhat more radical: „Dance or Die". Lady Gaga was for a long time in her life depressed and confronted with fears and paranoia, and developed an entirely personal therapy: complete transparency and honesty… She speaks openly about everything and weaves her experiences into her form of art… incredibly impressive, and with this she has not only helped herself but millions of others.
 
+About her inner monsters, Lady Gaga says one thing above all: you cannot run from them; you have to accept them, embrace them as part of yourself and learn to direct them. In statements about her music (especially her song Disease, and in her live shows) she describes this stance very openly and vividly:
+• You cannot escape them. She used to try to run from the parts of herself that frightened her. But no matter how far she ran, she kept meeting those dark sides again. This fight is not "won" by running away.
+• They are an indispensable part of her. Instead of fighting or suppressing her inner demons, she finds it beautiful to integrate them. She calls her fears and her inner chaos an inseparable part of what defines her as a person and as an artist.
+• She holds the baton herself. One of her best-known quotes on this says: "I am the conductor of my own symphony. I am every actress in the plays that are my art and my life." Even if the monsters are there, she keeps control and decides how to deal with them.
+• The answers are within her. However frightening the questions or the inner demons are, she is convinced that she saves herself simply by moving on, and that the solutions lie inside her.
+• "Monsters never die". In the concert interlude of the same name she holds a dialogue with her dark side ("Mistress of Mayhem") and concludes that strength and weakness belong together. By embracing her inner monster and merging with it, she finds inner peace.
+
+During her first big world tour, in her own words, she faced the dark sides of fame and worked through each of these fears in a song of its own:
+• "Fear of Sex Monster" (fear of sex and commitment) – in the song Monster
+• "Fear of Love Monster" (fear of love) – in the song Bad Romance
+• "Fear of Alcohol Monster" (fear of alcohol and addiction) – in the song So Happy I Could Die
+• "Fear of Death Monster" (fear of death) – in the song Speechless
+• "Fear of Self Monster" (fear of oneself and self-doubt) – in the song Dance in the Dark
+• "Fear of Suffocation Monster" (fear of suffocating under pressure and expectations) – in the song Telephone
+
+This is also where her special bond with her fans comes from: by calling her followers "Little Monsters", she created a community in which nobody has to hide their fears, flaws or "inner monsters"; they celebrate and accept them together. For Lady Gaga, her inner monsters are not enemies to defeat but companions from which she draws her creative strength.
+
 Her current tour „Mayhem Ball" is not a concert in the classical sense. It is a therapy in the form of a spectacle, more an opera. I had the life-changing experience of witnessing it live here in Barcelona… incomparable!
 
 Certainly, other artists, other philosophies. „Too much of a good thing is wonderful", Liberace, a brilliant pianist and creator of spectacular shows in the Las Vegas of the 1950s, lived on this basis. Yet this life was a façade. Behind it, a person who was unhappy his whole life, denying his true identity. Rich, luxury, parties. But do WE want that? (Great film with a wonderful Michael Douglas in the lead role: "Behind the Candelabra", German title: Liberace – Zu viel des Guten ist wundervoll)
@@ -6156,6 +6195,15 @@ Shakespeare wrote about human darkness with an honesty that four centuries later
 Inspiration is everywhere: in music, in art, in literature. The key is not to copy — it is to identify what resonates with you specifically.
 
 You are not alone in what you feel. Somewhere, someone has already lived it and found a way to turn it into something. Find that person. Let them be your inspiration.`, expert:`` },
+    { id:'re_tina44', title:'Private Dancer: starting over at 44', simple:`Tina Turner had already been successful, and had also suffered for years in a violent marriage. In 1976 she left with almost nothing; of everything she had built, she kept above all her name. For years she sang in small venues and started again from the bottom.
+
+In 1984, aged 44, she released "Private Dancer". The album went round the world and brought her several Grammys.
+
+And the story goes on: in 1986 she met Erwin Bach. With him she had a calm relationship of respect and mutual support, very different from before. They married in 2013, after almost 27 years together, and lived in peace by Lake Zurich. When she fell ill with kidney disease, he donated one of his. Buddhism, which she practised every day, also helped her on her way to calm.
+
+Tina Turner died in 2023, aged 83, at her home in Switzerland. After success and suffering, she found what she had been looking for: peace and a good partner.
+
+A new beginning does not depend on your age or on what happened before. You decide.` },
     { id:'re6', title:'The language of the unconscious', simple:`Still, it can happen that our conscious perception does not coincide with the processing taking place in the unconscious. This is not a fault, it is rather like between two people: the perception from the perspective of one person is not always the same as that of the other person. Our unconscious has its own, fairly unknown way of interpreting and prioritising events. And in those moments it wants to communicate with us as a conscious person. A well-meant attempt — which, however, when we do not understand the language, often has negative consequences for our psychological or physical health and thereby for our resilience.
 
 Our unconscious uses as language the only means it has, it cannot write us clear messages. It receives its information through our senses and the biochemical processes in the body, with which it is directly connected.
@@ -6270,7 +6318,24 @@ Mit dieser Technik ist es möglich, zu verhindern, dass die Vergangenheit negati
     { id:'re4', title:'Die Vergangenheit ändert sich nicht. Deine Beziehung zu ihr schon.', simple:`Es ist möglich, sich dieser Dinge zu erinnern, ohne dass sie negative Energien erzeugen. Ganz im Gegenteil: die Analyse und das Lernen entwickeln Kraft und positive Energie.
 
 Die Vergangenheit ist unveränderbarer Teil unseres Lebens. Sie zu akzeptieren, stolz zu sein alles gemanagt und überstanden zu haben, ist Power.` },
-    { id:'re5', title:'Lady Gaga und Liberace: zwei Lebensformen', simple:`Und hier sind wir bei einem meiner Vorbilder und Quelle der Inspiration: Lady Gaga: „Monsters (Ihr Synonym für Traumata) Never die. Invite them into your live and dance with them"… in anderen Kontexten etwas radikaler: Dance or Die". Lady Gaga war lange Zeit in ihrem Leben depressiv und mit Ängsten und Paranoia konfrontiert und hat eine ganz eigene Therapie entwickelt: vollständige Transparenz und Ehrlichkeit…. Sie spricht über alles offen und verwebt ihre Erfahrungen in ihre Form von Kunst.. unglaublich beindruckend und damit hat sie nicht nur sich selbst geholfen sondern Millionen anderen.
+    { id:'re5', title:'Lady Gaga und Liberace: zwei Lebensformen', simple:`Und hier sind wir bei einem meiner Vorbilder und Quelle der Inspiration: Lady Gaga: „Monsters (Ihr Synonym für Traumata) Never die. Invite them into your life and dance with them"… in anderen Kontexten etwas radikaler: Dance or Die". Lady Gaga war lange Zeit in ihrem Leben depressiv und mit Ängsten und Paranoia konfrontiert und hat eine ganz eigene Therapie entwickelt: vollständige Transparenz und Ehrlichkeit…. Sie spricht über alles offen und verwebt ihre Erfahrungen in ihre Form von Kunst.. unglaublich beindruckend und damit hat sie nicht nur sich selbst geholfen sondern Millionen anderen.
+
+Über ihre inneren Monster sagt Lady Gaga vor allem eines: Man kann nicht vor ihnen fliehen; man muss sie annehmen, als Teil von sich selbst akzeptieren und lernen, sie zu lenken. In Aussagen zu ihrer Musik (besonders zu ihrem Lied Disease und in ihren Live-Shows) beschreibt sie ihre Haltung sehr offen und bildhaft:
+• Man kann ihnen nicht entkommen. Früher versuchte sie, vor den Teilen ihrer selbst zu fliehen, die ihr Angst machten. Aber egal, wie weit sie lief, sie traf immer wieder auf diese dunklen Seiten. Diesen Kampf „gewinnt“ man nicht durch Flucht.
+• Sie sind ein unverzichtbarer Teil von ihr. Statt ihre inneren Dämonen zu bekämpfen oder zu verdrängen, findet sie es schön, sie zu integrieren. Ihre Ängste und ihr inneres Chaos nennt sie einen untrennbaren Teil dessen, was sie als Mensch und als Künstlerin ausmacht.
+• Sie selbst hat den Taktstock in der Hand. Eines ihrer bekanntesten Zitate dazu lautet: „Ich bin die Dirigentin meiner eigenen Sinfonie. Ich bin jede Schauspielerin in den Stücken, die meine Kunst und mein Leben sind.“ Auch wenn die Monster da sind, behält sie die Kontrolle und entscheidet, wie sie mit ihnen umgeht.
+• Die Antworten liegen in ihr selbst. So beängstigend die Fragen oder die inneren Dämonen auch sind, sie ist überzeugt, dass sie sich selbst rettet, indem sie einfach weitergeht, und dass die Lösungen in ihrem Inneren liegen.
+• „Monsters never die“ (Monster sterben nie). Im gleichnamigen Zwischenspiel ihrer Konzerte führt sie einen Dialog mit ihrer dunklen Seite („Mistress of Mayhem“) und kommt zu dem Schluss, dass Stärke und Schwäche zusammengehören. Indem sie ihr inneres Monster umarmt und mit ihm verschmilzt, findet sie inneren Frieden.
+
+Auf ihrer ersten großen Welttournee stellte sie sich nach eigenen Worten den dunklen Seiten des Ruhms und verarbeitete jede dieser Ängste in einem eigenen Lied:
+• „Fear of Sex Monster“ (Angst vor Sex und Bindung) – im Lied Monster
+• „Fear of Love Monster“ (Angst vor der Liebe) – im Lied Bad Romance
+• „Fear of Alcohol Monster“ (Angst vor Alkohol und Sucht) – im Lied So Happy I Could Die
+• „Fear of Death Monster“ (Angst vor dem Tod) – im Lied Speechless
+• „Fear of Self Monster“ (Angst vor sich selbst und Selbstzweifel) – im Lied Dance in the Dark
+• „Fear of Suffocation Monster“ (Angst, unter Druck und Erwartungen zu ersticken) – im Lied Telephone
+
+Daraus entstand auch die besondere Verbindung zu ihren Fans: Indem sie ihre Anhänger „Little Monsters“ nennt, hat sie eine Gemeinschaft geschaffen, in der niemand seine Ängste, Fehler oder „inneren Monster“ verstecken muss; man feiert und akzeptiert sie gemeinsam. Für Lady Gaga sind ihre inneren Monster keine Feinde, die sie besiegen muss, sondern Begleiter, aus denen sie ihre schöpferische Kraft schöpft.
 
 Ihre aktuelle Tour „Mayhem Ball" ist kein Konzert im klassischen Sinne. Es ist eine Therapie in Form eines Spektakels, mehr eine Oper. Ich hatte die lebensverändernde Erfahrung, das hier in Barcelona live zu erleben… unvergleichlich!
 
@@ -6282,6 +6347,15 @@ Aber heute ist unsere Welt überkomplex. Zu viel, zu schnell, Reisen über Zeitz
 
 Die fest in uns verankerte Verhaltensweise des „Ignorierens" zu überwinden, erfordert Kraft und Energie — und ist nur möglich in Phasen relativer Ruhe und Stabilität unseres Lebens. Gerade dann, wenn es einem gut geht, seine Energie in Reflexion zu investieren, erfordert eine klare, rationale Entscheidung. Aber es lohnt sich garantiert. Eine kurze Zeit der Reflexion, auch wenn möglicherweise schmerzhaft, traurig oder belastend, ist ein Weg womöglich lange und schwerere Konsequenzen zu vermeiden. Eine wertvolle Investition.` },
     { id:'re_tina', title:'Andere Stimmen: Tina Turner, Shakespeare und du', simple:`Bei leichten Signalen sind die Techniken der Visualisierung und des Reframing für mich die Effektivsten. Es gibt weitere. Bei Interesse gerne Feedback. Oder Inspiration bei Tina Turner? Wir sind nicht alleine.. vielleicht Shakespeare? Und natürlich jede Menge Literatur mit vielen Ideen und Inspirationen. Nur bitte nicht einfach Kopieren… immer auf Relevanz für sich selbst überprüfen.` },
+    { id:'re_tina44', title:'Private Dancer: Neuanfang mit 44', simple:`Tina Turner hatte schon Erfolg gehabt, und auch Jahre des Leidens in einer gewalttätigen Ehe. 1976 ging sie mit fast nichts; von allem, was sie aufgebaut hatte, blieb ihr vor allem ihr Name. Jahrelang sang sie in kleinen Sälen und fing noch einmal von unten an.
+
+1984, mit 44 Jahren, brachte sie „Private Dancer“ heraus. Das Album ging um die Welt und brachte ihr mehrere Grammys.
+
+Und die Geschichte geht weiter: 1986 lernte sie Erwin Bach kennen. Mit ihm hatte sie eine ruhige Beziehung, voller Respekt und gegenseitiger Unterstützung, ganz anders als früher. Sie heirateten 2013, nach fast 27 gemeinsamen Jahren, und lebten in Frieden am Zürichsee. Als sie an den Nieren erkrankte, spendete er ihr eine. Auf ihrem Weg zur Ruhe half ihr auch der Buddhismus, den sie jeden Tag praktizierte.
+
+Tina Turner starb 2023 mit 83 Jahren in ihrem Haus in der Schweiz. Nach Erfolg und Leiden fand sie, was sie gesucht hatte: Frieden und einen guten Partner.
+
+Ein Neuanfang hängt nicht vom Alter ab und nicht davon, was vorher war. Du entscheidest.` },
     { id:'re6', title:'Die Sprache des Unterbewusstseins', simple:`Trotzdem kann es sein, dass unsere bewusste Wahrnehmung nicht mit der im Unterbewussten stattfindenden Verarbeitung übereinstimmt. Das ist kein Fehler, es ist eher wie zwischen zwei Menschen, die Wahrnehmung aus der Perspektive einer Person ist nicht immer dieselbe wie die der anderen Person. Unser Unterbewusstsein hat seine eigene, ziemlich unbekannte, Art der Interpretation und Priorisierung von Ereignissen. Und in diesen Momenten will es mit uns als bewusster Person kommunizieren. Ein gut gemeinter Versuch — der aber, wenn wir die Sprache nicht verstehen, oft negative Konsequenzen für unsere psychische oder physische Gesundheit hat und damit für unsere Resilienz.
 
 Unser Unterbewusstsein nutzt als Sprache die einzigen Mittel, die es hat, es kann uns keine klaren Nachrichten schreiben. Es empfängt seine Informationen über unsere Sinne und die biochemischen Prozesse im Körper, mit denen es direkt verbunden ist.
@@ -8374,6 +8448,212 @@ function renderInspiraTexto() {
   window.scrollTo(0, 0);
 }
 
+const SABIDURIAS = [
+{s:"cap:1",p:{es:"¿Crees que tu migración empezó en el aeropuerto? Spoiler: no.",de:"Glaubst du, deine Migration begann am Flughafen? Spoiler: nein.",en:"Think your migration started at the airport? Spoiler: it didn't."},q:{es:"La migración comienza mucho antes del aeropuerto. Comienza exactamente en el momento en que una persona reconoce que ya no puede quedarse donde está.",de:"Die Migration beginnt lange vor dem Flughafen. Sie beginnt genau in dem Moment, in dem eine Person erkennt, dass sie nicht mehr dort bleiben kann, wo sie ist.",en:"Migration begins long before the airport. It begins exactly at the moment a person realises they can no longer stay where they are."}},
+{s:"cap:1",p:{es:"¿Se puede echar de menos una casa en la que todavía vives?",de:"Kann man ein Zuhause vermissen, in dem man noch wohnt?",en:"Can you miss a home you still live in?"},q:{es:"Migrar significa despedirse de una vida que todavía está ahí.",de:"Migrieren heißt, sich von einem Leben zu verabschieden, das noch da ist.",en:"Migrating means saying goodbye to a life that is still there."}},
+{s:"cap:1",p:{es:"¿Por qué tu abrazo de bienvenida asusta a los alemanes?",de:"Warum erschreckt deine Begrüßungsumarmung die Deutschen?",en:"Why does your welcome hug scare the Germans?"},q:{es:"Un gesto que en tu país es cortesía aquí puede parecer invasión.",de:"Eine Geste, die in deinem Land Höflichkeit ist, kann hier übergriffig sein.",en:"A gesture that is courtesy in your country can seem intrusive here."}},
+{s:"cap:1",p:{es:"¿Lo haces todo bien y aun así sale mal? Tenemos una noticia para ti.",de:"Du machst alles richtig, und trotzdem geht es schief? Wir haben eine Nachricht für dich.",en:"You do everything right and it still goes wrong? We have news for you."},q:{es:"no estás fallando. Estás migrando.",de:"Du versagst nicht. Du migrierst.",en:"You are not failing. You are migrating."}},
+{s:"cap:1",p:{es:"¿Qué cambias además de país, número de teléfono y enchufes?",de:"Was wechselst du außer Land, Telefonnummer und Steckdosen?",en:"What do you change besides country, phone number and plugs?"},q:{es:"Migrar no significa solo cambiar de país — significa cambiar de significado.",de:"Migrieren heißt nicht nur, das Land zu wechseln – es heißt, die Bedeutung zu wechseln.",en:"Migrating does not only mean changing country — it means changing meaning."}},
+{s:"cap:2",p:{es:"¿Encontraste el paraíso o solo la ventanilla número 7?",de:"Hast du das Paradies gefunden oder nur Schalter Nummer 7?",en:"Did you find paradise or just counter number 7?"},q:{es:"Europa no es un paraíso. Es un sistema.",de:"Europa ist kein Paradies. Es ist ein System.",en:"Europe is not a paradise. It is a system."}},
+{s:"cap:2",p:{es:"¿Qué hacen tus sueños cuando el primer trámite les cierra la puerta?",de:"Was machen deine Träume, wenn ihnen das erste Amt die Tür zuschlägt?",en:"What do your dreams do when the first office slams the door?"},q:{es:"La ilusión de una vida mejor es necesaria para dar el salto. Pero la ilusión debe transformarse en estrategia.",de:"Die Illusion eines besseren Lebens ist notwendig, um den Sprung zu wagen. Aber die Illusion muss sich in Strategie verwandeln.",en:"The illusion of a better life is necessary to take the leap. But the illusion must turn into strategy."}},
+{s:"cap:2",p:{es:"¿Llegar es cuestión de billete?",de:"Ist Ankommen eine Frage des Tickets?",en:"Is arriving a matter of the ticket?"},q:{es:"Migrar no significa llegar a un lugar mejor. Migrar significa convertirte en alguien capaz de vivir en ese lugar.",de:"Migrieren bedeutet nicht, an einen besseren Ort zu gelangen. Migrieren bedeutet, jemand zu werden, der fähig ist, an diesem Ort zu leben.",en:"Migrating does not mean arriving at a better place. Migrating means becoming someone able to live in that place."}},
+{s:"cap:2",p:{es:"¿Tu mapa de Europa venía de Instagram?",de:"Kam deine Europakarte von Instagram?",en:"Did your map of Europe come from Instagram?"},q:{es:"Acepta que tus expectativas eran solo un mapa, no el territorio.",de:"Akzeptiere, dass deine Erwartungen nur eine Karte waren, nicht das Territorium.",en:"Accept that your expectations were only a map, not the territory."}},
+{s:"cap:3",p:{es:"Mismo idioma, cero entendimiento: ¿cómo es posible?",de:"Gleiche Sprache, null Verständnis: Wie geht das?",en:"Same language, zero understanding: how is that possible?"},q:{es:"Si hubiera una sola causa del sufrimiento migrante, sería esta: creer que nos entendemos porque hablamos el mismo idioma.",de:"Gäbe es eine einzige Ursache für das migrantische Leiden, dann wäre es diese: zu glauben, dass wir dasselbe verstehen, weil wir die gleiche Sprache sprechen.",en:"If there were a single cause of migrant suffering, it would be this: believing we understand each other because we speak the same language."}},
+{s:"cap:3",p:{es:"¿Por qué «ahorita» puede significar hoy, mañana o nunca?",de:"Warum kann „ahorita“ heute, morgen oder nie heißen?",en:"Why can “ahorita” mean today, tomorrow or never?"},q:{es:"Las palabras viajan, pero los significados no siempre las acompañan.",de:"Die Wörter reisen, aber die Bedeutungen begleiten sie nicht immer.",en:"Words travel, but meanings do not always go with them."}},
+{s:"cap:3",p:{es:"¿Y si ellos no saben que tú no sabes?",de:"Und wenn sie nicht wissen, dass du es nicht weißt?",en:"What if they don't know that you don't know?"},q:{es:"Pero tú no lo sabes — y ellos no saben que no lo sabes.",de:"Aber du weißt es nicht – und sie wissen nicht, dass du es nicht weißt.",en:"But you don't know — and they don't know that you don't know."}},
+{s:"cap:3",p:{es:"¿Humildad cultural es agachar la cabeza?",de:"Heißt kulturelle Demut, den Kopf einzuziehen?",en:"Does cultural humility mean ducking your head?"},q:{es:"La humildad cultural no significa rebajarse. No significa perder la identidad.",de:"Kulturelle Demut bedeutet nicht, sich herabzusetzen. Es bedeutet nicht, die Identität zu verlieren.",en:"Cultural humility does not mean lowering yourself. It does not mean losing your identity."}},
+{s:"cap:3",p:{es:"¿Te ofendió alguien… o solo una costumbre?",de:"Hat dich jemand beleidigt … oder nur eine Gewohnheit?",en:"Did someone offend you… or just a custom?"},q:{es:"La contradicción cultural no es un ataque. Es una señal.",de:"Der kulturelle Widerspruch ist kein Angriff. Er ist ein Signal.",en:"A cultural contradiction is not an attack. It is a signal."}},
+{s:"cap:4",p:{es:"¿Por qué en Europa no existe el «ya lo arreglamos»?",de:"Warum gibt es in Europa kein „Das regeln wir schon“?",en:"Why is there no “we'll sort it out” in Europe?"},q:{es:"Europa no es perfecta. Pero es predecible.",de:"Europa ist nicht perfekt. Aber es ist vorhersehbar.",en:"Europe is not perfect. But it is predictable."}},
+{s:"cap:4",p:{es:"¿Conmueve tu historia triste al funcionario? Lee esto antes de intentarlo.",de:"Rührt deine traurige Geschichte den Beamten? Lies das, bevor du es versuchst.",en:"Will your sad story move the official? Read this before you try."},q:{es:"El sistema no se mueve por emociones. Se mueve por procedimientos.",de:"Das System lässt sich nicht von Emotionen bewegen. Es bewegt sich durch Verfahren.",en:"The system is not moved by emotions. It moves by procedures."}},
+{s:"cap:4",p:{es:"¿Por qué hace falta confiar en el sistema?",de:"Warum musst du dem System vertrauen?",en:"Why do you need to trust the system?"},q:{es:"Y para entenderlo necesitas aceptar que no funciona como el tuyo. Ni mejor ni peor: diferente.",de:"Und um es zu verstehen, musst du akzeptieren, dass es nicht wie deines funktioniert. Weder besser noch schlechter: anders.",en:"And to understand it you need to accept that it does not work like yours. Neither better nor worse: different."}},
+{s:"cap:4",p:{es:"¿Puede un formulario ser tu amigo?",de:"Kann ein Formular dein Freund sein?",en:"Can a form be your friend?"},q:{es:"Cuando entiendes eso, la burocracia deja de ser un enemigo. Y se convierte en una herramienta.",de:"Wenn du das verstehst, hört die Bürokratie auf, ein Feind zu sein. Und sie wird zu einem Werkzeug.",en:"When you understand that, bureaucracy stops being an enemy. And it becomes a tool."}},
+{s:"cap:5",p:{es:"Arepas en casa y cena a las diez: ¿es eso integrarse?",de:"Arepas zu Hause und Abendessen um zehn: Ist das Integration?",en:"Arepas at home and dinner at ten: is that integration?"},q:{es:"La integración no es fácil. Pero es libertad.",de:"Integration ist nicht einfach. Aber sie ist Freiheit.",en:"Integration is not easy. But it is freedom."}},
+{s:"cap:5",p:{es:"¿Más europeo que los europeos? ¿Cuánto dura eso?",de:"Europäischer als die Europäer? Wie lange hält das?",en:"More European than the Europeans? How long does that last?"},q:{es:"Porque nadie puede negar su propia historia durante mucho tiempo.",de:"Denn niemand kann lange Zeit die eigene Geschichte verleugnen.",en:"Because nobody can deny their own story for long."}},
+{s:"cap:5",p:{es:"¿Vives en Madrid como si fuera tu barrio de siempre?",de:"Lebst du in Madrid, als wäre es dein altes Viertel?",en:"Do you live in Madrid as if it were your old neighbourhood?"},q:{es:"La separación es cómoda. Pero es una trampa.",de:"Separation ist bequem. Aber sie ist eine Falle.",en:"Separation is comfortable. But it is a trap."}},
+{s:"cap:5",p:{es:"¿Puedes cambiar de camino?",de:"Kannst du den Weg wechseln?",en:"Can you change paths?"},q:{es:"La integración no ocurre sola. Es una decisión.",de:"Integration geschieht nicht von allein. Sie ist eine Entscheidung.",en:"Integration does not happen by itself. It is a decision."}},
+{s:"cap:5",p:{es:"¿Sabías que tienes un superpoder?",de:"Wusstest du, dass du eine Superkraft hast?",en:"Did you know you have a superpower?"},q:{es:"Porque la integración no es solo una estrategia: es tu superpoder.",de:"Denn Integration ist nicht nur eine Strategie: Sie ist deine Superkraft.",en:"Because integration is not just a strategy: it is your superpower."}},
+{s:"cap:6",p:{es:"«Soy así, no puedo cambiar»: ¿qué opina tu cerebro?",de:"„Ich bin halt so“: Was sagt dein Gehirn dazu?",en:"“That's just how I am”: what does your brain say?"},q:{es:"La ciencia tiene una respuesta mucho más esperanzadora: tu cerebro puede cambiar a cualquier edad.",de:"Die Wissenschaft hat eine viel hoffnungsvollere Antwort: Dein Gehirn kann sich in jedem Alter ändern.",en:"Science has a far more hopeful answer: your brain can change at any age."}},
+{s:"cap:6",p:{es:"¿Cuál es el enemigo de tu cerebro?",de:"Was ist der Feind deines Gehirns?",en:"What is your brain's enemy?"},q:{es:"Si te cierras, tu cerebro se cierra contigo.",de:"Wenn du dich verschließt, verschließt sich dein Gehirn mit dir.",en:"If you close yourself off, your brain closes with you."}},
+{s:"cap:6",p:{es:"¿Tu cerebro hace horas extra sin cobrarlas?",de:"Macht dein Gehirn unbezahlte Überstunden?",en:"Is your brain working unpaid overtime?"},q:{es:"Tu cerebro no es un obstáculo. Es tu aliado. Pero necesita entrenamiento.",de:"Dein Gehirn ist kein Hindernis. Es ist dein Verbündeter. Aber es braucht Training.",en:"Your brain is not an obstacle. It is your ally. But it needs training."}},
+{s:"cap:6",p:{es:"¿Cuánto de ti es plastilina?",de:"Wie viel von dir ist Knetmasse?",en:"How much of you is modelling clay?"},q:{es:"Tu cerebro es plástico. Tu identidad es flexible. Tu futuro es moldeable.",de:"Dein Gehirn ist plastisch. Deine Identität ist flexibel. Deine Zukunft ist gestaltbar.",en:"Your brain is plastic. Your identity is flexible. Your future can be shaped."}},
+{s:"cap:7",p:{es:"¿Pierdes tu cultura si aprendes a hacer cola?",de:"Verlierst du deine Kultur, wenn du lernst, Schlange zu stehen?",en:"Do you lose your culture if you learn to queue?"},q:{es:"Tu cultura no se pierde cuando aprendes otra. Se expande.",de:"Deine Kultur geht nicht verloren, wenn du eine andere lernst. Sie expandiert.",en:"Your culture is not lost when you learn another. It expands."}},
+{s:"cap:7",p:{es:"¿Preguntar te hace quedar como tonto?",de:"Stehst du dumm da, wenn du fragst?",en:"Does asking make you look silly?"},q:{es:"Comunicar no te hace débil. Te hace inteligente.",de:"Kommunikation macht dich nicht schwach. Sie macht dich intelligent.",en:"Communicating does not make you weak. It makes you smart."}},
+{s:"cap:7",p:{es:"¿Una cultura se guarda en el congelador?",de:"Bewahrt man Kultur im Gefrierfach auf?",en:"Do you keep a culture in the freezer?"},q:{es:"Porque la cultura no se preserva encerrándola, sino compartiéndola.",de:"Denn Kultur bewahrt man nicht, indem man sie einsperrt, sondern indem man sie teilt.",en:"Because culture is not preserved by locking it up, but by sharing it."}},
+{s:"cap:7",p:{es:"¿Defensa o generosidad?",de:"Verteidigung oder Großzügigkeit?",en:"Defence or generosity?"},q:{es:"La resiliencia cultural no es un acto de defensa. Es un acto de generosidad.",de:"Kulturelle Resilienz ist kein Akt der Verteidigung. Es ist ein Akt der Großzügigkeit.",en:"Cultural resilience is not an act of defence. It is an act of generosity."}},
+{s:"cap:7",p:{es:"¿Qué casa cabe en una maleta?",de:"Welches Zuhause passt in einen Koffer?",en:"Which home fits in a suitcase?"},q:{es:"Es tu fortaleza. Tu raíz. Tu hogar portátil.",de:"Sie ist deine Stärke. Deine Wurzel. Dein tragbares Zuhause.",en:"It is your strength. Your root. Your portable home."}},
+{s:"cap:8",p:{es:"¿Dos migraciones no eran suficientes?",de:"Zwei Migrationen waren nicht genug?",en:"Two migrations weren't enough?"},q:{es:"Pero hay una tercera migración, silenciosa y decisiva, que muchos no ven venir: la migración lingüística hacia el inglés.",de:"Aber es gibt eine dritte Migration, lautlos und entscheidend, die viele nicht kommen sehen: die linguistische Migration hin zum Englischen.",en:"But there is a third migration, silent and decisive, that many do not see coming: the linguistic migration towards English."}},
+{s:"cap:8",p:{es:"¿Inglés en España? ¿En serio?",de:"Englisch in Spanien? Im Ernst?",en:"English in Spain? Seriously?"},q:{es:"El inglés no es un lujo. Es una llave.",de:"Englisch ist kein Luxus. Es ist ein Schlüssel.",en:"English is not a luxury. It is a key."}},
+{s:"cap:8",p:{es:"¿Qué tiene que ver «se me perdió» con Europa?",de:"Was hat „se me perdió“ mit Europa zu tun?",en:"What does “se me perdió” have to do with Europe?"},q:{es:"Aprender inglés es aprender Europa.",de:"Englisch lernen heißt Europa lernen.",en:"Learning English is learning Europe."}},
+{s:"cap:8",p:{es:"¿Demasiado mayor para el inglés? Tu cerebro no está de acuerdo.",de:"Zu alt für Englisch? Dein Gehirn sieht das anders.",en:"Too old for English? Your brain disagrees."},q:{es:"Español e inglés juntos, y el mundo es tuyo.",de:"Spanisch und Englisch zusammen, und die Welt gehört dir.",en:"Spanish and English together, and the world is yours."}},
+{s:"cap:9",p:{es:"¿Te da vergüenza fregar platos con un título en la maleta?",de:"Ist es dir peinlich, mit einem Diplom im Koffer Teller zu spülen?",en:"Embarrassed to wash dishes with a degree in your suitcase?"},q:{es:"Y sobrevivir no es vergonzoso. Sobrevivir es un acto de valentía.",de:"Und zu überleben ist nicht beschämend. Überleben ist ein Akt des Mutes.",en:"And surviving is not shameful. Surviving is an act of courage."}},
+{s:"cap:9",p:{es:"¿Vas a montar tu casa en mitad del puente?",de:"Willst du mitten auf der Brücke dein Haus bauen?",en:"Are you going to set up house in the middle of the bridge?"},q:{es:"Y como todo puente, hay que cruzarlo, no vivir en él.",de:"Und wie jede Brücke muss man sie überqueren, nicht auf ihr leben.",en:"And like every bridge, you have to cross it, not live on it."}},
+{s:"cap:9",p:{es:"¿Quién lleva el volante: tú o la urgencia?",de:"Wer sitzt am Steuer: du oder die Dringlichkeit?",en:"Who is at the wheel: you or the urgency?"},q:{es:"La precariedad puede ser una herramienta si la usas tú. Se convierte en trampa cuando te usa ella a ti.",de:"Prekarität kann ein Werkzeug sein, wenn du sie nutzt. Sie wird zur Falle, wenn sie dich benutzt.",en:"Precarity can be a tool if you use it. It becomes a trap when it uses you."}},
+{s:"cap:9",p:{es:"¿Cuándo se convierte la ayuda en dependencia?",de:"Wann wird Hilfe zur Abhängigkeit?",en:"When does help become dependence?"},q:{es:"El problema no es recibir ayuda. El problema es ceder la autonomía.",de:"Das Problem ist nicht, Hilfe zu erhalten. Das Problem ist, die Autonomie aufzugeben.",en:"The problem is not receiving help. The problem is giving up your autonomy."}},
+{s:"cap:9",p:{es:"¿Qué pequeñas cosas te ayudan contra el estrés?",de:"Welche kleinen Dinge helfen dir gegen Stress?",en:"Which small things help you against stress?"},q:{es:"No necesitas una vida perfecta para estar bien. Necesitas equilibrio.",de:"Du brauchst kein perfektes Leben, um gesund zu sein. Du brauchst Balance.",en:"You don't need a perfect life to be well. You need balance."}},
+{s:"cap:10",p:{es:"¿Integrarte es desaparecer en la foto de grupo?",de:"Heißt Integration, auf dem Gruppenfoto zu verschwinden?",en:"Does integrating mean vanishing from the group photo?"},q:{es:"Integrarse significa aprender a vivir en un nuevo entorno sin dejar de ser tú mismo.",de:"Integration bedeutet zu lernen, in einer neuen Umgebung zu leben, ohne aufzuhören, du selbst zu sein.",en:"Integrating means learning to live in a new environment without ceasing to be yourself."}},
+{s:"cap:10",p:{es:"¿Empieza la integración por la boca?",de:"Beginnt Integration mit dem Mund?",en:"Does integration start with the mouth?"},q:{es:"La integración empieza con los ojos, no con la boca.",de:"Integration beginnt mit den Augen, nicht mit dem Mund.",en:"Integration begins with the eyes, not the mouth."}},
+{s:"cap:10",p:{es:"¿Cómo se gana libertad en un país nuevo?",de:"Wie gewinnt man Freiheit in einem neuen Land?",en:"How do you gain freedom in a new country?"},q:{es:"La observación te da información. La información te da contexto. El contexto te da libertad.",de:"Die Beobachtung gibt dir Information. Information gibt dir Kontext. Kontext gibt dir Freiheit.",en:"Observation gives you information. Information gives you context. Context gives you freedom."}},
+{s:"cap:10",p:{es:"¿Tu entorno es brújula o laberinto?",de:"Ist dein Umfeld Kompass oder Labyrinth?",en:"Is your circle a compass or a labyrinth?"},q:{es:"Una buena red social es una brújula. Una mala red social es un laberinto.",de:"Ein gutes soziales Netzwerk ist ein Kompass. Ein schlechtes soziales Netzwerk ist ein Labyrinth.",en:"A good social network is a compass. A bad social network is a labyrinth."}},
+{s:"cap:10",p:{es:"¿Eres menos latino por aprender a ser puntual?",de:"Bist du weniger Latino, weil du lernst, pünktlich zu sein?",en:"Are you less Latino for learning to be punctual?"},q:{es:"La identidad no es una piedra. Es un río.",de:"Identität ist kein Stein. Sie ist ein Fluss.",en:"Identity is not a stone. It is a river."}},
+{s:"cap:11",p:{es:"¿Por qué en Instagram todos los migrantes viven en una terraza?",de:"Warum leben auf Instagram alle Migranten auf einer Dachterrasse?",en:"Why do all migrants on Instagram live on a terrace?"},q:{es:"Instagram no es un espejo. Es un escenario.",de:"Instagram ist kein Spiegel. Es ist eine Bühne.",en:"Instagram is not a mirror. It is a stage."}},
+{s:"cap:11",p:{es:"¿Te comparas con las fotos de otros?",de:"Vergleichst du dich mit den Fotos anderer?",en:"Do you compare yourself with other people's photos?"},q:{es:"La comparación es injusta porque no estás comparando vidas: estás comparando tu realidad con su ficción.",de:"Der Vergleich ist ungerecht, weil du nicht Leben vergleichst: Du vergleichst deine Realität mit ihrer Fiktion.",en:"The comparison is unfair because you are not comparing lives: you are comparing your reality with their fiction."}},
+{s:"cap:11",p:{es:"¿Quién se atreve a decir «a mí no me va bien»?",de:"Wer traut sich zu sagen: „Mir geht es nicht gut“?",en:"Who dares to say “I'm not doing well”?"},q:{es:"Y la migración no es una competencia. Es un proceso humano.",de:"Und Migration ist kein Wettbewerb. Sie ist ein menschlicher Prozess.",en:"And migration is not a competition. It is a human process."}},
+{s:"cap:11",p:{es:"¿Vives para avanzar o para mostrarlo?",de:"Lebst du, um voranzukommen, oder um es zu zeigen?",en:"Do you live to move forward or to show it?"},q:{es:"Muestra lo que quieras, pero no vivas para mostrarlo.",de:"Zeige, was du willst, aber lebe nicht, um es zu zeigen.",en:"Show whatever you like, but don't live to show it."}},
+{s:"cap:12",p:{es:"¿Enviar dinero a casa es obligación o valor?",de:"Ist Geld nach Hause schicken Pflicht oder Wert?",en:"Is sending money home an obligation or a value?"},q:{es:"Una obligación te aplasta. Un valor te guía.",de:"Eine Verpflichtung erdrückt dich. Ein Wert leitet dich.",en:"An obligation crushes you. A value guides you."}},
+{s:"cap:12",p:{es:"¿Qué sabe la azafata que tú todavía no?",de:"Was weiß die Flugbegleiterin, was du noch nicht weißt?",en:"What does the flight attendant know that you don't yet?"},q:{es:"Porque no puedes salvar a nadie si a ti mismo te falta el aire.",de:"Weil du niemanden retten kannst, wenn dir selbst die Luft ausgeht.",en:"Because you cannot save anyone if you yourself run out of air."}},
+{s:"cap:12",p:{es:"¿Es egoísmo cuidarte primero?",de:"Ist es egoistisch, zuerst auf dich zu achten?",en:"Is it selfish to look after yourself first?"},q:{es:"El amor propio no es un lujo. Es tu oxígeno.",de:"Selbstliebe ist kein Luxus. Sie ist dein Sauerstoff.",en:"Self-love is not a luxury. It is your oxygen."}},
+{s:"cap:12",p:{es:"¿Qué te dice tu culpa?",de:"Was sagt dir dein Schuldgefühl?",en:"What is your guilt telling you?"},q:{es:"Pero la culpa no es una señal de responsabilidad. Es una señal de desequilibrio.",de:"Aber Schuld ist kein Zeichen von Verantwortung. Sie ist ein Zeichen von Ungleichgewicht.",en:"But guilt is not a sign of responsibility. It is a sign of imbalance."}},
+{s:"cap:12",p:{es:"¿Tu ayuda nace del amor o del miedo?",de:"Entsteht deine Hilfe aus Liebe oder aus Angst?",en:"Does your help come from love or from fear?"},q:{es:"La ayuda sana nace de la estabilidad. La ayuda tóxica nace de la culpa.",de:"Gesunde Hilfe entsteht aus Stabilität. Toxische Hilfe entsteht aus Schuldgefühlen.",en:"Healthy help comes from stability. Toxic help comes from guilt."}},
+{s:"cap:12",p:{es:"¿Eres el salvavidas oficial de toda tu familia?",de:"Bist du der offizielle Rettungsring der ganzen Familie?",en:"Are you the whole family's official lifebuoy?"},q:{es:"No eres un salvavidas permanente.",de:"Du bist kein permanenter Rettungsring.",en:"You are not a permanent lifebuoy."}},
+{s:"cap:13",p:{es:"¿Es la soledad un castigo?",de:"Ist die Einsamkeit eine Strafe?",en:"Is loneliness a punishment?"},q:{es:"Pero la soledad no es un castigo. Es un territorio.",de:"Aber Einsamkeit ist keine Strafe. Sie ist ein Territorium.",en:"But loneliness is not a punishment. It is a territory."}},
+{s:"cap:13",p:{es:"¿Qué te da la soledad?",de:"Was gibt dir die Einsamkeit?",en:"What does loneliness give you?"},q:{es:"La soledad es el laboratorio donde se fabrica tu nueva identidad.",de:"Die Einsamkeit ist das Labor, in dem deine neue Identität hergestellt wird.",en:"Loneliness is the laboratory where your new identity is made."}},
+{s:"cap:13",p:{es:"¿Significa la soledad que haces algo mal?",de:"Bedeutet Einsamkeit, dass du etwas falsch machst?",en:"Does loneliness mean you are doing something wrong?"},q:{es:"La soledad es el puente entre tu vida anterior y tu nueva vida. Y los puentes, por definición, se cruzan solos.",de:"Die Einsamkeit ist die Brücke zwischen deinem früheren Leben und deinem neuen Leben. Und Brücken überquert man per Definition allein.",en:"Loneliness is the bridge between your former life and your new life. And bridges, by definition, are crossed alone."}},
+{s:"cap:13",p:{es:"¿A quién le das la llave de tu vida?",de:"Wem gibst du den Schlüssel zu deinem Leben?",en:"Who gets the key to your life?"},q:{es:"La soledad te enseña a elegir. Y elegir es poder.",de:"Die Einsamkeit lehrt dich zu wählen. Und wählen ist Macht.",en:"Loneliness teaches you to choose. And choosing is power."}},
+{s:"cap:13",p:{es:"¿Huyes de la soledad o aprendes de ella?",de:"Fliehst du vor der Einsamkeit oder lernst du von ihr?",en:"Do you run from loneliness or learn from it?"},q:{es:"La soledad no es tu enemiga. Es tu maestra.",de:"Die Einsamkeit ist nicht deine Feindin. Sie ist deine Lehrerin.",en:"Loneliness is not your enemy. It is your teacher."}},
+{s:"cap:14",p:{es:"¿Cómo encuentras amigos donde nadie te conoce?",de:"Wie findest du Freunde, wo dich niemand kennt?",en:"How do you find friends where nobody knows you?"},q:{es:"Una red sana no es un accidente. Es una decisión.",de:"Ein gesundes Netzwerk ist kein Zufall. Es ist eine Entscheidung.",en:"A healthy network is no accident. It is a decision."}},
+{s:"cap:14",p:{es:"¿Cómo se reconoce a un falso amigo antes del tercer favor?",de:"Woran erkennst du falsche Freunde vor dem dritten Gefallen?",en:"How do you spot a false friend before the third favour?"},q:{es:"Pero la energía no miente.",de:"Aber Energie lügt nicht.",en:"But energy does not lie."}},
+{s:"cap:14",p:{es:"¿Cuántos amigos caben en una red sana? Menos de los que crees.",de:"Wie viele Freunde passen in ein gesundes Netzwerk? Weniger, als du denkst.",en:"How many friends fit in a healthy network? Fewer than you think."},q:{es:"Una red pequeña y sana te sostiene.",de:"Ein kleines und gesundes Netzwerk stützt dich.",en:"A small, healthy network holds you up."}},
+{s:"cap:14",p:{es:"¿Dónde empieza una red sana?",de:"Wo beginnt ein gesundes Netzwerk?",en:"Where does a healthy network begin?"},q:{es:"Eres el primer miembro de tu red.",de:"Du bist das erste Mitglied deines Netzwerks.",en:"You are the first member of your network."}},
+{s:"cap:15",p:{es:"¿Por qué te duele la espalda desde que llegaste?",de:"Warum tut dir der Rücken weh, seit du angekommen bist?",en:"Why has your back hurt since you arrived?"},q:{es:"Tu cuerpo migra contigo.",de:"Dein Körper migriert mit dir.",en:"Your body migrates with you."}},
+{s:"cap:15",p:{es:"¿Por qué estás tan cansado sin trabajar más?",de:"Warum bist du so müde, obwohl du nicht mehr arbeitest?",en:"Why are you so tired without working more?"},q:{es:"No estás cansado porque seas débil. Estás cansado porque estás migrando.",de:"Du bist nicht müde, weil du schwach bist. Du bist müde, weil du migrierst.",en:"You are not tired because you are weak. You are tired because you are migrating."}},
+{s:"cap:15",p:{es:"¿Qué tienen en común un tigre y la oficina de extranjería?",de:"Was haben ein Tiger und die Ausländerbehörde gemeinsam?",en:"What do a tiger and the immigration office have in common?"},q:{es:"Pero el cuerpo no distingue entre un tigre y una oficina de extranjería.",de:"Aber der Körper unterscheidet nicht zwischen einem Tiger und einem Behördengang.",en:"But the body does not distinguish between a tiger and an immigration office."}},
+{s:"cap:15",p:{es:"¿Qué refugios rápidos te quitan energía?",de:"Welche schnellen Zufluchten kosten dich Energie?",en:"Which quick refuges drain your energy?"},q:{es:"El cuerpo migrante necesita recuperación real, no anestesia.",de:"Der migrantische Körper braucht echte Erholung, keine Betäubung.",en:"The migrant body needs real recovery, not anaesthesia."}},
+{s:"cap:15",p:{es:"¿Cuidas a tu compañero de viaje?",de:"Passt du auf deinen Reisebegleiter auf?",en:"Do you look after your travel companion?"},q:{es:"Porque si tu cuerpo cae, tu migración se detiene.",de:"Denn wenn dein Körper fällt, hält deine Migration an.",en:"Because if your body falls, your migration stops."}},
+{s:"res:re2",p:{es:"¿Se puede olvidar de verdad?",de:"Kann man wirklich vergessen?",en:"Can you really forget?"},q:{es:"En general: es imposible olvidar algo.",de:"Ganz allgemein gilt: es ist unmöglich, etwas zu vergessen.",en:"In general: it is impossible to forget anything."}},
+{s:"res:re3",p:{es:"¿Quién manda: tú o tu pasado?",de:"Wer bestimmt: du oder deine Vergangenheit?",en:"Who is in charge: you or your past?"},q:{es:"Estamos en control, no es nuestro pasado quien nos controla.",de:"Wir sind in Kontrolle, nicht unsere Vergangenheit kontrolliert uns.",en:"We are in control; it is not our past that controls us."}},
+{s:"res:re4",p:{es:"¿Puedes recordar sin que duela?",de:"Kannst du dich erinnern, ohne dass es wehtut?",en:"Can you remember without it hurting?"},q:{es:"Aceptarlo, estar orgulloso de haberlo gestionado y superado todo, es poder.",de:"Sie zu akzeptieren, stolz zu sein alles gemanagt und überstanden zu haben, ist Power.",en:"Accepting it, being proud of having managed and overcome it all, is power."}},
+{s:"res:re5",p:{es:"¿Te interesa cómo trata Lady Gaga a sus monstruos?",de:"Interessiert dich, wie Lady Gaga ihre Monster behandelt?",en:"Curious how Lady Gaga treats her monsters?"},q:{es:"Monsters (su sinónimo para los traumas) Never die. Invite them into your life and dance with them",de:"Monsters (Ihr Synonym für Traumata) Never die. Invite them into your life and dance with them",en:"Monsters (her word for traumas) never die. Invite them into your life and dance with them"}},
+{s:"res:re5",p:{es:"¿Demasiado de algo bueno es maravilloso? Pregúntale a Liberace.",de:"Zu viel des Guten ist wundervoll? Frag Liberace.",en:"Too much of a good thing is wonderful? Ask Liberace."},q:{es:"Pero esa vida era fachada.",de:"Doch dieses Leben war Fassade.",en:"But that life was a facade."}},
+{s:"res:re5",p:{es:"¿Cuántos monstruos cabían en la primera gira mundial de Lady Gaga?",de:"Wie viele Monster passten in Lady Gagas erste Welttournee?",en:"How many monsters fitted into Lady Gaga's first world tour?"},q:{es:"Para Lady Gaga, sus monstruos interiores no son enemigos a los que deba vencer, sino compañeros de los que extrae su fuerza creativa.",de:"Für Lady Gaga sind ihre inneren Monster keine Feinde, die sie besiegen muss, sondern Begleiter, aus denen sie ihre schöpferische Kraft schöpft.",en:"For Lady Gaga, her inner monsters are not enemies to defeat but companions from which she draws her creative strength."}},
+{s:"res:re5",p:{es:"¿Quién dirige la orquesta cuando tocan los monstruos?",de:"Wer dirigiert das Orchester, wenn die Monster spielen?",en:"Who conducts the orchestra when the monsters play?"},q:{es:"Aunque los monstruos estén ahí, es ella quien mantiene el control y decide cómo lidiar con ellos.",de:"Auch wenn die Monster da sind, behält sie die Kontrolle und entscheidet, wie sie mit ihnen umgeht.",en:"Even if the monsters are there, she keeps control and decides how to deal with them."}},
+{s:"res:re_tina44",p:{es:"¿Demasiado tarde para empezar de nuevo a los 44? Pregúntale a Tina Turner.",de:"Zu spät für einen Neuanfang mit 44? Frag Tina Turner.",en:"Too late to start over at 44? Ask Tina Turner."},q:{es:"Un nuevo comienzo no depende de la edad ni de lo que pasó antes. Lo decides tú.",de:"Ein Neuanfang hängt nicht vom Alter ab und nicht davon, was vorher war. Du entscheidest.",en:"A new beginning does not depend on your age or on what happened before. You decide."}},
+{s:"res:re6",p:{es:"¿Y si tu dolor de estómago es un mensaje?",de:"Und wenn dein Bauchweh eine Nachricht ist?",en:"What if your stomach ache is a message?"},q:{es:"Nuestro inconsciente utiliza como lenguaje los únicos medios que tiene, no puede escribirnos mensajes claros.",de:"Unser Unterbewusstsein nutzt als Sprache die einzigen Mittel, die es hat, es kann uns keine klaren Nachrichten schreiben.",en:"Our unconscious uses the only means it has as its language; it cannot write us clear messages."}},
+{s:"res:re9",p:{es:"¿Qué tiene que ver la moda con no explotar en una reunión?",de:"Was hat Mode damit zu tun, in einer Besprechung nicht zu explodieren?",en:"What does fashion have to do with not exploding in a meeting?"},q:{es:"Si no puedo cambiar una situación, sí puedo cambiar su efecto sobre mí.",de:"Kann ich eine Situation nicht verändern, kann ich doch die Wirkung auf mich verändern.",en:"If I cannot change a situation, I can change its effect on me."}},
+{s:"res:re10",p:{es:"¿Quién te conoce mejor que nadie?",de:"Wer kennt dich am besten?",en:"Who knows you better than anyone?"},q:{es:"Si somos honestos con nosotros mismos: nos conocemos a nosotros mismos mejor que nadie.",de:"Wenn wir ehrlich zu uns selber sind: wir kennen uns am besten.",en:"If we are honest with ourselves: we know ourselves better than anyone."}},
+{s:"res:re12",p:{es:"¿Qué pasa si ignoras las señales de tu inconsciente?",de:"Was passiert, wenn du die Signale deines Unterbewusstseins überhörst?",en:"What happens if you ignore your unconscious's signals?"},q:{es:"Cada uno tal como es, es un individuo perfecto.",de:"Jeder wie er ist, ist ein perfektes Individuum.",en:"Everyone, just as they are, is a perfect individual."}},
+{s:"tra:t_intro",p:{es:"¿Por qué tu corazón trata un comentario en Instagram como a un tigre dientes de sable?",de:"Warum behandelt dein Herz einen Instagram-Kommentar wie einen Säbelzahntiger?",en:"Why does your heart treat an Instagram comment like a sabre-toothed tiger?"},q:{es:"Vivimos en un mundo digital con un cerebro de la Edad de Piedra.",de:"Wir leben in einer digitalen Welt mit einem Gehirn aus der Steinzeit.",en:"We live in a digital world with a Stone Age brain."}},
+{s:"tra:t1",p:{es:"¿Adónde van los recuerdos que tu cerebro esconde?",de:"Wohin gehen die Erinnerungen, die dein Gehirn versteckt?",en:"Where do the memories your brain hides go?"},q:{es:"Lo que fue reprimido no desaparece.",de:"Was verdrängt wurde, verschwindet nicht.",en:"What was repressed does not disappear."}},
+{s:"tra:t2",p:{es:"¿Funciona aguantarse?",de:"Funktioniert es, sich zusammenzureißen?",en:"Does holding it in work?"},q:{es:"El sentimiento no desaparece. Solo espera.",de:"Das Gefühl verschwindet nicht. Es wartet nur.",en:"The feeling does not disappear. It just waits."}},
+{s:"tra:t5",p:{es:"¿Qué diferencia hay entre estrés y trauma?",de:"Was unterscheidet Stress von Trauma?",en:"What is the difference between stress and trauma?"},q:{es:"No es debilidad — es biología.",de:"Keine Schwäche — Biologie.",en:"It is not weakness — it is biology."}},
+{s:"tra:t7",p:{es:"¿Por qué reaccionas antes de pensar?",de:"Warum reagierst du, bevor du denken kannst?",en:"Why do you react before you can think?"},q:{es:"Un trigger no es un pensamiento. Es una alarma corporal.",de:"Ein Trigger ist kein Gedanke. Es ist ein Körperalarm.",en:"A trigger is not a thought. It is a bodily alarm."}},
+{s:"tra:t8",p:{es:"¿Cómo puedes estar seguro y sentir pánico a la vez?",de:"Wie kannst du sicher sein und trotzdem Panik fühlen?",en:"How can you be safe and feel panic at the same time?"},q:{es:"La amígdala no sabe que aquello ya pasó.",de:"Die Amygdala weiß nicht, dass es vorbei ist.",en:"The amygdala does not know that it is over."}},
+{s:"tra:t9",p:{es:"¿Sientes algo en el cuerpo y no sabes por qué?",de:"Spürst du etwas im Körper und weißt nicht, warum?",en:"Do you feel something in your body and don't know why?"},q:{es:"Eso no es imaginación. Es memoria somática.",de:"Das ist keine Einbildung. Das ist somatisches Gedächtnis.",en:"That is not imagination. It is somatic memory."}},
+{s:"tra:t10",p:{es:"¿Por qué no sirve decir «cálmate»?",de:"Warum hilft „Beruhige dich“ nicht?",en:"Why doesn't “calm down” work?"},q:{es:"Primero seguridad corporal. Después pensamiento.",de:"Erst körperliche Sicherheit. Dann Denken.",en:"First bodily safety. Then thinking."}},
+{s:"tra:t11",p:{es:"¿Basta con entender lo que te pasó?",de:"Reicht es zu verstehen, was dir passiert ist?",en:"Is it enough to understand what happened to you?"},q:{es:"Entender no es suficiente. El sistema nervioso necesita aprender — no saber.",de:"Verstehen reicht nicht. Das Nervensystem muss lernen — nicht wissen.",en:"Understanding is not enough. The nervous system needs to learn — not to know."}},
+{s:"tra:t13",p:{es:"¿Se calma la alarma con el tiempo?",de:"Wird der Alarm mit der Zeit leiser?",en:"Does the alarm calm down over time?"},q:{es:"El sistema nervioso puede aprender de nuevo.",de:"Das Nervensystem kann neu lernen.",en:"The nervous system can learn again."}},
+{s:"ana:b0",p:{es:"¿Quién decide tu vida?",de:"Wer entscheidet über dein Leben?",en:"Who decides your life?"},q:{es:"No eres víctima de las circunstancias ni de este mundo injusto. Tú tienes el control.",de:"Du bist kein Opfer der Umstände oder dieser ungerechten Welt. Du hast die Kontrolle.",en:"You are not a victim of circumstances or of this unfair world. You are in control."}},
+{s:"ana:b1",p:{es:"¿Adaptarte significa negarte a ti mismo?",de:"Heißt Anpassen, dich selbst zu verleugnen?",en:"Does adapting mean denying yourself?"},q:{es:"Tú como individuo no tienes que cambiar.",de:"Du als Individuum musst dich nicht verändern.",en:"You as an individual do not have to change."}},
+{s:"ana:b2",p:{es:"¿Lápiz y papel en la era del móvil? Sí, y hay razones.",de:"Stift und Papier im Handyzeitalter? Ja, und es gibt Gründe.",en:"Pen and paper in the smartphone age? Yes, and there are reasons."},q:{es:"Empieza de manera muy simple: escribir todo con un bolígrafo sobre papel.",de:"Es beginnt ganz simpel damit, alles mit einem Kugelschreiber auf Papier zu schreiben.",en:"It starts very simply: writing everything down with a pen on paper."}},
+{s:"ana:b_abschluss",p:{es:"¿Qué pasa cuando tu plan cambia al día siguiente?",de:"Was passiert, wenn sich dein Plan am nächsten Tag ändert?",en:"What happens when your plan changes the next day?"},q:{es:"Más bien, el camino es la meta.",de:"Vielmehr ist der Weg das Ziel.",en:"Rather, the journey is the goal."}},
+{s:"ana:b_hand",p:{es:"¿Qué hace la escritura a mano con tu cerebro?",de:"Was macht Handschrift mit deinem Gehirn?",en:"What does handwriting do to your brain?"},q:{es:"Los psicólogos subrayan que las notas manuscritas fortalecen la llamada „metacognición“ — es decir, el pensar sobre el propio pensar.",de:"Psychologen betonen, dass handschriftliche Notizen die sogenannte „Metakognition“ stärken – also das Nachdenken über das eigene Denken.",en:"Psychologists stress that handwritten notes strengthen so-called “metacognition” — thinking about one's own thinking."}},
+{s:"lid:d1",p:{es:"¿«Siempre», «nunca», «inmediato»? Conoce las palabras-asesinas.",de:"„Immer“, „nie“, „sofort“? Lerne die Killerworte kennen.",en:"“Always”, “never”, “immediately”? Meet the killer words."},q:{es:"Evitar palabras-asesinas como: siempre, nunca, peor, mejor, bueno y malo, rápido, inmediato etc.",de:"Vermeiden von Killerworten wie: immer, nie, schlechter, besser, gut und böse, schnell, sofort etc.",en:"Avoid killer words such as: always, never, worse, better, good and bad, fast, immediately etc."}},
+{s:"lid:d2",p:{es:"¿Qué es la tercera realidad?",de:"Was ist die dritte Realität?",en:"What is the third reality?"},q:{es:"El liderazgo no siempre es democrático.",de:"Führung ist nicht immer demokratisch.",en:"Leadership is not always democratic."}},
+{s:"lid:d3",p:{es:"¿Liderar siendo «auténtico»? Por Dios: no.",de:"Führen und dabei „authentisch“ sein? Um Gottes Willen: nein.",en:"Leading by being “authentic”? Good heavens: no."},q:{es:"La confianza, el respeto y el reconocimiento como líder deben ganarse.",de:"Vertrauen, Respekt und die Anerkennung als Führungskraft müssen erworben werden.",en:"Trust, respect and recognition as a leader must be earned."}},
+{s:"lid:d4",p:{es:"¿Suavizas tus palabras para no molestar?",de:"Machst du deine Worte weich, um nicht zu stören?",en:"Do you soften your words so as not to bother anyone?"},q:{es:"Respetuoso: sí, pero corto, preciso y fácil de entender.",de:"Respektvoll: ja, aber kurz, präzise und leicht verständlich.",en:"Respectful: yes, but short, precise and easy to understand."}},
+{s:"lid:d6",p:{es:"¿Qué contestas a «Tengo 83 años, si pienso algo así, entonces así es»?",de:"Was antwortest du auf „Ich bin 83 Jahre alt, wenn ich etwas so denke, dann ist das so“?",en:"What do you answer to “I'm 83; if I think so, then that's how it is”?"},q:{es:"Se habla contra una pared.",de:"Man spricht gegen eine Wand.",en:"You are talking to a wall."}},
+{s:"lid:d7",p:{es:"¿Qué tienen en común un Rolex y Einstein?",de:"Was haben eine Rolex und Einstein gemeinsam?",en:"What do a Rolex and Einstein have in common?"},q:{es:"Incluso el tiempo, medido por un Rolex, es solo relativo y medido desde el punto de vista del individuo.",de:"Sogar die Zeit, gemessen von einer Rolex, ist nur relativ und vom Standpunkt des Individuums gemessen.",en:"Even time, measured by a Rolex, is only relative and measured from the individual's point of view."}},
+{s:"lid:d9",p:{es:"¿Qué tiene que ver el gato de Schrödinger con dirigir personas?",de:"Was hat Schrödingers Katze mit Führung zu tun?",en:"What does Schrödinger's cat have to do with leading people?"},q:{es:"todo es posible, hasta el momento en que es observado.",de:"alles ist möglich, bis zu dem Moment, in dem es beobachtet wird.",en:"everything is possible until the moment it is observed."}},
+{s:"lid:d10",p:{es:"¿Qué le dijo un director de hotel de lujo al autor?",de:"Was sagte ein Hoteldirektor im Luxussegment dem Autor?",en:"What did a luxury hotel director tell the author?"},q:{es:"Paso toda mi vida profesional diciendo cada día con otras palabras lo mismo.",de:"Ich verbringe mein gesamtes berufliches Leben damit, jeden Tag mit anderen Worten das Gleiche zu sagen.",en:"I spend my whole working life saying the same thing every day in different words."}},
+{s:"lid:d12",p:{es:"¿Te fías de una máquina que solo está «probablemente» en lo cierto?",de:"Vertraust du einer Maschine, die nur „wahrscheinlich“ recht hat?",en:"Do you trust a machine that is only “probably” right?"},q:{es:"Solo probablemente correctas. Pero presentadas como factualmente correctas.",de:"Eben nur wahrscheinlich richtig. Aber präsentiert als faktisch richtig.",en:"Only probably correct. But presented as factually correct."}},
+{s:"txt:icaro",p:{es:"¿Qué hacía Ícaro en un viaje de Creta a Sicilia?",de:"Was hatte Ikarus auf einer Reise von Kreta nach Sizilien zu suchen?",en:"What was Icarus doing on a trip from Crete to Sicily?"},q:{es:"Ícaro advierte: estad satisfechos y soñad, aspirad a lo grande, a lo imposible, pero por el camino … observaos a vosotros mismos",de:"Ikarus mahnt: Seid zufrieden und träumt, strebt nach Großem, nach Unmöglichem, aber auf dem Weg … beobachtet euch selbst",en:"Icarus warns: be content and dream, strive for the great, the impossible, but along the way … watch yourselves"}},
+{s:"txt:icaro",p:{es:"¿Cómo puede alguien pobre y enfermo ser feliz?",de:"Wie kann jemand arm und krank und doch glücklich sein?",en:"How can someone poor and ill be happy?"},q:{es:"Y ya no aspira a lo absoluto, sino a lo relativo, a lo que actúa ahora, desde mí, como soy, no como quiero ser.",de:"Und strebt nicht mehr nach dem Absoluten, sondern nach dem Relativen, dem, was jetzt wirkt, aus mir, wie ich bin, nicht wie ich sein will.",en:"And no longer strives for the absolute, but for the relative, for what works now, from me, as I am, not as I want to be."}},
+{s:"txt:querencia",p:{es:"¿Cuál es tu querencia?",de:"Was ist deine Querencia?",en:"What is your querencia?"},q:{es:"La querencia es el lugar, real o interior, al que regresamos para reconocernos, recobrar nuestra fuerza y sentir que seguimos perteneciendo.",de:"Die querencia ist der Ort, wirklich oder innerlich, an den wir zurückkehren, um uns wiederzuerkennen, unsere Kraft zurückzugewinnen und zu fühlen, dass wir weiter dazugehören.",en:"The querencia is the place, real or inner, to which we return to recognise ourselves, regain our strength and feel that we still belong."}},
+{s:"txt:querencia",p:{es:"¿Quedarse o partir?",de:"Bleiben oder gehen?",en:"Stay or leave?"},q:{es:"es refugio, pero también límite; es raíz, pero también punto de partida.",de:"Sie ist Zuflucht, aber auch Grenze; sie ist Wurzel, aber auch Ausgangspunkt.",en:"it is refuge, but also limit; it is root, but also starting point."}},
+{s:"txt:vikingo",p:{es:"¿Qué hace un vikingo en el bufé de Benidorm?",de:"Was macht ein Wikinger am Frühstücksbuffet in Benidorm?",en:"What is a Viking doing at the breakfast buffet in Benidorm?"},q:{es:"el invierno ha desaparecido, pero la precaución permanece.",de:"Der Winter ist verschwunden, aber die Vorsicht bleibt.",en:"winter has gone, but the caution remains."}},
+{s:"txt:vikingo",p:{es:"¿Entender significa aprobar?",de:"Heißt verstehen zustimmen?",en:"Does understanding mean approving?"},q:{es:"Eso no significa aceptarlo todo, pues entender no es aprobar.",de:"Das heißt nicht, alles zu akzeptieren, denn Verstehen ist nicht Zustimmung.",en:"That does not mean accepting everything, for understanding is not approving."}},
+{s:"txt:vikingo",p:{es:"¿Dónde empieza la reconciliación?",de:"Wo beginnt Versöhnung?",en:"Where does reconciliation begin?"},q:{es:"no te entiendo del todo, pero te encuentro sin rechazo.",de:"Ich verstehe dich nicht ganz, aber ich begegne dir ohne Abwehr.",en:"I don't fully understand you, but I meet you without rejection."}},
+{s:"txt:islas",p:{es:"¿Cuántas realidades hay en el mundo?",de:"Wie viele Wirklichkeiten gibt es auf der Welt?",en:"How many realities are there in the world?"},q:{es:"Así que, con unos 8.000 millones de personas, tenemos aproximadamente 8.000 millones de realidades distintas.",de:"Bei rund 8 Milliarden Menschen haben wir also ungefähr 8 Milliarden verschiedene Wirklichkeiten.",en:"So with around 8 billion people, we have roughly 8 billion different realities."}},
+{s:"txt:islas",p:{es:"¿Por qué un plano no es la ciudad?",de:"Warum ist ein Stadtplan nicht die Stadt?",en:"Why is a map not the city?"},q:{es:"Un plano de la ciudad no es la ciudad.",de:"Ein Stadtplan ist nicht die Stadt.",en:"A city map is not the city."}},
+{s:"txt:islas",p:{es:"¿Primero comprender o primero discrepar?",de:"Erst verstehen oder erst widersprechen?",en:"Understand first or disagree first?"},q:{es:"Comprender no significa estar de acuerdo",de:"Verstehen heißt nicht zustimmen",en:"Understanding does not mean agreeing"}},
+{s:"txt:islas",p:{es:"¿Por qué no hay tantas islas desiertas?",de:"Warum gibt es nicht so viele einsame Inseln?",en:"Why are there not so many desert islands?"},q:{es:"Al fin y al cabo, para una mesa para dos no hace falta una ciudad entera.",de:"Für einen Tisch für zwei braucht man schließlich keine ganze Stadt.",en:"After all, a table for two does not need a whole city."}}
+];
+
+// v236: Sabiduría del día — tabla completa, cada frase con su fuente.
+// Elección al azar sin repetición; cuando se han mostrado todas, la lista vuelve a empezar.
+const SAB_FUENTES = {
+  res: { datos: () => EXP_RESILIENCIA_ELAB, pantalla: 'exp-nuevo', tarjeta: 'exp-card-', titulo: 'expTitleResiliencia' },
+  tra: { datos: () => EXP_TRAUMA, pantalla: 'exp-nuevo', tarjeta: 'exp-card-', titulo: 'expTitleTrauma' },
+  ana: { datos: () => EXP_ANALISIS_ELAB, pantalla: 'exp-analisis', tarjeta: 'analisis-card-', titulo: 'tileExpAnalisis' },
+  lid: { datos: () => EXP_LIDERAZGO_ELAB, pantalla: 'exp-comunicacion', tarjeta: 'liderazgo-card-', titulo: 'tileExpComunicacion' }
+};
+function sabTxt(o) { const x = o[currentLang] || o.es; return x.charAt(0).toUpperCase() + x.slice(1); }
+function sabId(e) { return e.s + '|' + e.q.es.slice(0, 40); }
+function sabFuente(e) {
+  const [tipo, clave] = e.s.split(':');
+  if (tipo === 'cap') {
+    const c = CHAPTERS[+clave - 1];
+    return t('readerCapitulo') + ' ' + clave + (c ? ' — ' + c.titulo : '');
+  }
+  if (tipo === 'txt') {
+    const tx = INSPIRA_TEXTOS[clave];
+    return t('tileExpInspira') + ' — ' + (tx ? tx[inspiraLang()].title : clave);
+  }
+  const f = SAB_FUENTES[tipo];
+  const d = f.datos();
+  const b = (d[currentLang] || d.es).find(x => x.id === clave) || d.es.find(x => x.id === clave);
+  return t(f.titulo) + (b ? ' — ' + b.title : '');
+}
+function sabAbrir(i) {
+  const e = SABIDURIAS[i];
+  if (!e) return;
+  const [tipo, clave] = e.s.split(':');
+  if (tipo === 'cap') { openReader(+clave); return; }
+  if (tipo === 'txt') { inspiraSel = clave; navTo('exp-texto'); return; }
+  const f = SAB_FUENTES[tipo];
+  navTo(f.pantalla);
+  if (tipo === 'tra') switchExpMain('trauma');
+  setTimeout(() => {
+    let el = document.getElementById(f.tarjeta + clave);
+    if (!el) {
+      // Las tarjetas de Trauma no llevan id: se busca el título del bloque.
+      const d = f.datos();
+      const b = (d[currentLang] || d.es).find(x => x.id === clave);
+      const caja = document.getElementById(tipo === 'tra' ? 'exp-nuevo-content-trauma' : 'exp-nuevo-content');
+      if (b && caja) el = [...caja.querySelectorAll('div')].find(x => x.children.length === 0 && x.textContent.trim() === b.title);
+      if (el && el.parentElement) el = el.parentElement;
+    }
+    if (!el) return;
+    el.style.scrollMarginTop = '110px';
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.style.boxShadow = '0 0 0 2px var(--gold)';
+    setTimeout(() => { el.style.boxShadow = ''; }, 2500);
+  }, 300);
+}
+function sabHoy() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function sabElegir(otra) {
+  const ids = SABIDURIAS.map(sabId);
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem('mc_sabiduria') || '{}') || {}; } catch (err) { st = {}; }
+  st.visto = (st.visto || []).filter(x => ids.includes(x));
+  if (!otra && st.fecha === sabHoy() && ids.includes(st.actual)) return ids.indexOf(st.actual);
+  let libres = ids.filter(x => !st.visto.includes(x));
+  if (!libres.length) {
+    st.visto = [];
+    libres = ids.filter(x => x !== st.actual);
+  }
+  const id = libres[Math.floor(Math.random() * libres.length)];
+  st.visto.push(id);
+  st.actual = id;
+  st.fecha = sabHoy();
+  localStorage.setItem('mc_sabiduria', JSON.stringify(st));
+  return ids.indexOf(id);
+}
+function renderSabiduria(otra) {
+  const box = document.getElementById('midia-sabiduria');
+  if (!box) return;
+  const i = sabElegir(otra);
+  const e = SABIDURIAS[i];
+  box.innerHTML = `
+      <div style="font-family:'DM Sans',sans-serif;font-weight:500;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8B3A1E;margin-bottom:8px;">${t('midiaSabiduriaLabel')}<\/div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:10px;">${sabTxt(e.p)}<\/div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);line-height:1.7;font-style:italic;margin-bottom:12px;">${currentLang === 'de' ? '„' + sabTxt(e.q) + '“' : currentLang === 'en' ? '“' + sabTxt(e.q) + '”' : '«' + sabTxt(e.q) + '»'}<\/div>
+      <button onclick="sabAbrir(${i})" style="display:block;width:100%;text-align:left;background:none;border:none;padding:0;margin-bottom:12px;font-family:'DM Sans',sans-serif;font-size:12px;color:#8a5530;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">→ ${sabFuente(e)}<\/button>
+      <button onclick="renderSabiduria(true)" style="display:inline-flex;align-items:center;gap:4px;background:rgba(139,58,30,0.14);border:none;border-radius:6px;padding:6px 12px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:11px;letter-spacing:1px;color:#8B3A1E;cursor:pointer;">${t('sabOtra')}<\/button>`;
+}
+
 const INICIO_SECTIONS = {
   prologo: {
     render: () => `
@@ -8833,7 +9113,7 @@ const UI = {
     tramitesAviso: '⚖︎ Esta guía describe las vías legales disponibles. Las leyes cambian — consulta siempre a un abogado de extranjería.',
     tramitesLegalBtn: '🛡️ Buscar consulta jurídica gratuita',
     finanzasH1: 'Finanzas Conscientes', finanzasSub: 'El Migrante Consciente · Tu realidad económica', finanzasSituacion: 'Mi situación hoy',
-    midiaProgresoLabel: 'Progreso del Contrato', midiaCompromisosActivos: 'compromisos activos', midiaCompromisoLabel: 'Compromiso', midiaSeeActions: '→ Ver acciones concretas', midiaSabiduriaLabel: 'Sabiduría del día',
+    midiaProgresoLabel: 'Progreso del Contrato', midiaCompromisosActivos: 'compromisos activos', midiaCompromisoLabel: 'Compromiso', midiaSeeActions: '→ Ver acciones concretas', midiaSabiduriaLabel: 'Sabiduría del día', sabOtra: 'Otra más…',
     midiaProcesoLegitimo: 'Tu proceso es <em>legítimo.</em>', midiaPasoConsciente: 'Cada día, un paso consciente.',
     midiaNuevaEntrada: 'Nueva entrada', midiaTipoReflexion: '💭 Reflexión', midiaTipoPensamiento: '💡 Pensamiento', midiaTipoTarea: '✅ Tarea',
     midiaReflexionPlaceholder: '¿Qué reflexionaste hoy?', midiaTareaPlaceholder: '¿Qué tienes que hacer?', midiaInsightPlaceholder: '¿Qué insight quieres recordar?',
@@ -9082,7 +9362,7 @@ const UI = {
     tramitesAviso: '⚖︎ Dieser Leitfaden beschreibt die verfügbaren rechtlichen Wege. Gesetze ändern sich — konsultiere immer einen Anwalt für Ausländerrecht.',
     tramitesLegalBtn: '🛡️ Kostenlose Rechtsberatung suchen',
     finanzasH1: 'Bewusste Finanzen', finanzasSub: 'El Migrante Consciente · Deine wirtschaftliche Realität', finanzasSituacion: 'Meine heutige Situation',
-    midiaProgresoLabel: 'Vertragsfortschritt', midiaCompromisosActivos: 'aktive Verpflichtungen', midiaCompromisoLabel: 'Verpflichtung', midiaSeeActions: '→ Konkrete Aktionen sehen', midiaSabiduriaLabel: 'Ratschlag des Tages',
+    midiaProgresoLabel: 'Vertragsfortschritt', midiaCompromisosActivos: 'aktive Verpflichtungen', midiaCompromisoLabel: 'Verpflichtung', midiaSeeActions: '→ Konkrete Aktionen sehen', midiaSabiduriaLabel: 'Ratschlag des Tages', sabOtra: 'Noch einen…',
     midiaProcesoLegitimo: 'Dein Prozess ist <em>legitim.</em>', midiaPasoConsciente: 'Jeden Tag ein bewusster Schritt.',
     midiaNuevaEntrada: 'Neuer Eintrag', midiaTipoReflexion: '💭 Reflexion', midiaTipoPensamiento: '💡 Gedanke', midiaTipoTarea: '✅ Aufgabe',
     midiaReflexionPlaceholder: 'Was hast du heute reflektiert?', midiaTareaPlaceholder: 'Was musst du tun?', midiaInsightPlaceholder: 'Welche Einsicht möchtest du dir merken?',
@@ -9335,7 +9615,7 @@ const UI = {
     tramitesAviso: '⚖︎ This guide describes available legal paths. Laws change — always consult an immigration lawyer.',
     tramitesLegalBtn: '🛡️ Find free legal consultation',
     finanzasH1: 'Conscious Finances', finanzasSub: 'El Migrante Consciente · Your economic reality', finanzasSituacion: 'My situation today',
-    midiaProgresoLabel: 'Contract Progress', midiaCompromisosActivos: 'active commitments', midiaCompromisoLabel: 'Commitment', midiaSeeActions: '→ See concrete actions', midiaSabiduriaLabel: 'Wisdom of the day',
+    midiaProgresoLabel: 'Contract Progress', midiaCompromisosActivos: 'active commitments', midiaCompromisoLabel: 'Commitment', midiaSeeActions: '→ See concrete actions', midiaSabiduriaLabel: 'Wisdom of the day', sabOtra: 'Another one…',
     midiaProcesoLegitimo: 'Your process is <em>legitimate.</em>', midiaPasoConsciente: 'Each day, one conscious step.',
     midiaNuevaEntrada: 'New entry', midiaTipoReflexion: '💭 Reflection', midiaTipoPensamiento: '💡 Thought', midiaTipoTarea: '✅ Task',
     midiaReflexionPlaceholder: 'What did you reflect on today?', midiaTareaPlaceholder: 'What do you have to do?', midiaInsightPlaceholder: 'What insight do you want to remember?',
