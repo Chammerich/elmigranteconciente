@@ -1496,6 +1496,7 @@
   body.is-home .home-tile.t-expertos { background: #f2dfc9; color: #6a3e1c; }
   body.is-home .home-tile.t-finanzas { background: #ede2c8; color: #4d3e1a; }
   body.is-home .home-tile.t-tramites { background: #dde3ed; color: #1a2a4a; }
+  body.is-home .home-tile.t-docs { background: #e4e8df; color: #2d4029; }
 
   /* Doc-Divider innerhalb Buchklammer — ⚖︎ Goldlinie */
   body.is-home .home-doc-divider {
@@ -4275,6 +4276,7 @@
   <button class="sidebar-item" data-section="manifiesto" onclick="navTo('manifiesto');closeSidebar()"><span class="notif-dot" id="dot-sidebar-manifiesto"></span><span class="sidebar-item-icon">⚖︎</span><span class="sidebar-item-label">Manifiesto</span></button>
   <button class="sidebar-item" data-section="expertos" onclick="navTo('expertos');closeSidebar()"><span class="notif-dot" id="dot-sidebar-expertos"></span><span class="sidebar-item-icon">🔬</span><span class="sidebar-item-label" id="sidebar-expertos-label">Tu mejor Versión</span></button>
   <button class="sidebar-item" data-section="finanzas" onclick="navTo('finanzas');closeSidebar()"><span class="notif-dot" id="dot-sidebar-finanzas"></span><span class="sidebar-item-icon">💰</span><span class="sidebar-item-label">Mis Finanzas</span></button>
+  <button class="sidebar-item" data-section="docs" onclick="navTo('docs');closeSidebar()"><span class="sidebar-item-icon">📁</span><span class="sidebar-item-label">Mis documentos</span></button>
   <button class="sidebar-item" data-section="tramites" onclick="navTo('tramites');closeSidebar()"><span class="notif-dot" id="dot-sidebar-tramites"></span><span class="sidebar-item-icon">🗂️</span><span class="sidebar-item-label" id="sidebar-tramites-label">Migración & Trámites</span></button>
   <div class="sidebar-divider-orn"><div></div><span>⚖︎</span><div></div></div>
   <button class="sidebar-item" data-section="contacto" onclick="navTo('contacto');closeSidebar()"><span class="sidebar-item-icon">✉️</span><span class="sidebar-item-label" data-i18n="sidebarContactBtn">Contactar al autor</span></button>
@@ -4337,6 +4339,7 @@
     <button class="home-tile t-manifiesto" onclick="navTo('manifiesto')"><span class="notif-dot" id="dot-home-manifiesto"></span><div class="home-tile-icon">⚖︎</div><div class="home-tile-body"><div class="home-tile-title" id="tile-title-manifiesto">Mi Manifiesto</div><div class="home-tile-sub" id="tile-sub-manifiesto">14 afirmaciones · 3 compromisos propios · Tu contrato</div></div><div class="home-tile-arrow">›</div></button>
     <button class="home-tile t-expertos" onclick="navTo('expertos')"><span class="notif-dot" id="dot-home-expertos"></span><div class="home-tile-icon">🔬</div><div class="home-tile-body"><div class="home-tile-title" id="tile-title-expertos">Tu mejor Versión</div><div class="home-tile-sub" id="tile-sub-expertos">Sobre el autor · Inconsciente y Trauma · Autoanálisis · Liderazgo</div></div><div class="home-tile-arrow">›</div></button>
     <button class="home-tile t-finanzas" onclick="navTo('finanzas')"><span class="notif-dot" id="dot-home-finanzas"></span><div class="home-tile-icon">💰</div><div class="home-tile-body"><div class="home-tile-title" id="tile-title-finanzas">Mis Finanzas</div><div class="home-tile-sub" id="tile-sub-finanzas">Activos · Compromisos · Ampel · El Freno</div></div><div class="home-tile-arrow">›</div></button>
+    <button class="home-tile t-docs" onclick="navTo('docs')"><div class="home-tile-icon">📁</div><div class="home-tile-body"><div class="home-tile-title">Mis documentos</div><div class="home-tile-sub">Pasaporte · NIE · Padrón · Contratos — todo a mano</div></div><div class="home-tile-arrow">›</div></button>
     <button class="home-tile t-tramites" onclick="navTo('tramites')"><span class="notif-dot" id="dot-home-tramites"></span><div class="home-tile-icon">🗂️</div><div class="home-tile-body"><div class="home-tile-title" id="tile-title-tramites">Migración & Trámites</div><div class="home-tile-sub" id="tile-sub-tramites">Guía legal 2026 · Visados · Arraigo · LGBTIQ+</div></div><div class="home-tile-arrow">›</div></button>
     <div class="home-doc-divider"><div></div><span>⚖︎</span><div></div></div>
     <button class="home-tile t-epilogo" onclick="navTo('epilogo')"><span class="notif-dot" id="dot-home-epilogo"></span><div class="home-tile-icon">🌅</div><div class="home-tile-body"><div class="home-tile-title" id="tile-title-epilogo">Epílogo</div><div class="home-tile-sub" id="tile-sub-epilogo">Cuando todo se calma. La llegada consciente.</div></div><div class="home-tile-arrow">›</div></button>
@@ -4352,6 +4355,7 @@
 <div class="screen tint-midia" id="screen-midia">
   <div class="screen-actionbar"><button class="action-back" onclick="goBack()">← <span class="back-label" data-i18n="backLabel">Atrás</span></button><button class="action-emerg" onclick="openEmergencia()" data-i18n="emergBtn">🌿 No me siento bien</button></div>
   <div class="screen-hero"><h2 data-i18n="tileMidia">Mi Día</h2></div>
+  <div class="inst-aviso-slot" style="margin:8px 16px 0;"></div>
   <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 20px 6px;">
     <div style="flex:1;height:1px;max-width:60px;background:linear-gradient(90deg,transparent,rgba(200,146,42,0.5),transparent);"></div>
     <span style="color:var(--gold);font-size:11px;opacity:0.7;">⚖︎</span>
@@ -4587,6 +4591,64 @@
   </div>
 
   <div id="tramites-content"></div>
+</div>
+
+<!-- SCREEN: MIS DOCUMENTOS (v228) — misma base de datos que Finanzas › Documentos (IndexedDB 'mc_docs') -->
+<div class="screen tint-docs" id="screen-docs">
+<style>
+.tint-docs { background: #e4e8df; min-height: calc(100vh - 52px); }
+#screen-docs .md-wrap { padding: 8px 16px 40px; max-width: 640px; margin: 0 auto; }
+#screen-docs h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #2d4029; margin: 10px 2px 4px; }
+#screen-docs .md-sub { font-size: 13px; color: #55634f; margin: 0 2px 14px; line-height: 1.5; }
+#screen-docs .md-card { background: #fbfaf6; border: 1px solid rgba(45,64,41,.18); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+#screen-docs .md-card-t { font-weight: 700; font-size: 14px; color: #2d4029; margin-bottom: 8px; }
+#screen-docs .md-f { display: block; margin: 0 0 10px; }
+#screen-docs .md-f > span { display: block; font-size: 11px; color: #6b7766; margin-bottom: 3px; letter-spacing: .3px; }
+#screen-docs .md-f input, #screen-docs .md-f select { width: 100%; box-sizing: border-box; border: 1px solid rgba(45,64,41,.25); border-radius: 8px; padding: 9px 10px; font-size: 15px; font-family: 'DM Sans', sans-serif; background: white; color: #1f261d; min-height: 40px; }
+#screen-docs .md-file { display: block; text-align: center; border: 1.5px dashed #4d6a47; color: #2d4029; border-radius: 10px; padding: 14px; font-weight: 600; font-size: 14px; cursor: pointer; margin-bottom: 10px; }
+#screen-docs .md-file input { display: none; }
+#screen-docs .md-file small { display: block; font-weight: 400; color: #6b7766; margin-top: 4px; }
+#screen-docs .md-btn { display: block; width: 100%; border: none; border-radius: 10px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; background: #4d6a47; color: white; }
+#screen-docs .md-btn.sec { background: none; border: 1px solid rgba(45,64,41,.35); color: #2d4029; font-weight: 600; margin-top: 8px; }
+#screen-docs details.md-carpeta { background: #fbfaf6; border: 1px solid rgba(45,64,41,.18); border-radius: 14px; margin-bottom: 10px; }
+#screen-docs details.md-carpeta summary { padding: 13px 14px; font-weight: 700; font-size: 14px; color: #2d4029; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+#screen-docs details.md-carpeta summary::-webkit-details-marker { display: none; }
+#screen-docs details.md-carpeta summary small { font-weight: 400; color: #6b7766; }
+#screen-docs .md-cuerpo { padding: 0 14px 10px; }
+#screen-docs .md-ej { font-size: 12px; color: #6b7766; margin-bottom: 6px; }
+#screen-docs .md-doc { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(45,64,41,.12); }
+#screen-docs .md-doc .n { flex: 1; min-width: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+#screen-docs .md-doc .n small { display: block; color: #6b7766; font-size: 11.5px; margin-top: 2px; }
+#screen-docs .md-doc button { border: 1px solid rgba(45,64,41,.3); background: white; border-radius: 8px; padding: 7px 9px; cursor: pointer; font-size: 12px; color: #2d4029; }
+#screen-docs .md-doc button.del { color: #a33; }
+#screen-docs .md-vacio { font-size: 12.5px; color: #6b7766; padding: 6px 0; }
+#screen-docs .md-aviso { background: #fff7e0; border: 1px solid #c9a23a; border-radius: 14px; padding: 13px 14px; margin-bottom: 12px; font-size: 13px; line-height: 1.55; color: #5a4512; }
+#screen-docs .md-aviso b { display: block; font-size: 14px; margin-bottom: 3px; }
+#screen-docs .md-aviso .md-fila { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+#screen-docs .md-aviso button { border: none; border-radius: 9px; padding: 8px 12px; font-weight: 700; cursor: pointer; background: #c9a23a; color: white; font-size: 13px; }
+#screen-docs .md-aviso button.x { background: none; color: #5a4512; font-weight: 400; }
+#screen-docs .md-espacio { font-size: 12px; color: #6b7766; margin: 4px 2px 12px; }
+</style>
+  <div class="screen-actionbar"><button class="action-back" onclick="goBack()">← <span class="back-label" data-i18n="backLabel">Atrás</span></button><button class="action-emerg" onclick="openEmergencia()" data-i18n="emergBtn">🌿 No me siento bien</button></div>
+  <div class="md-wrap">
+    <h2>Mis documentos</h2>
+    <p class="md-sub">Pasaporte, NIE, padrón, contratos, títulos… Todo a mano, en tu móvil, para cada trámite. Nadie más los ve.</p>
+    <div class="bk-aviso-slot"></div>
+    <div class="inst-aviso-slot"></div>
+    <div class="md-card">
+      <div class="md-card-t">Añadir un documento</div>
+      <label class="md-file">📎 Elegir foto o archivo<small>Foto, PDF o Word · puedes elegir varios</small>
+        <input type="file" id="md-archivo" accept="image/*,application/pdf,.doc,.docx" multiple onchange="mdElegido(this)">
+      </label>
+      <label class="md-f"><span>Carpeta</span><select id="md-carpeta"></select></label>
+      <label class="md-f"><span>Nombre (por ejemplo: NIE por delante)</span><input type="text" id="md-nombre" placeholder="Vacío: el nombre del archivo"></label>
+      <label class="md-f"><span>Nota</span><input type="text" id="md-nota" placeholder="Por ejemplo: válido hasta 2028"></label>
+      <button class="md-btn" onclick="mdGuardar()">Guardar</button>
+    </div>
+    <div class="md-espacio" id="md-espacio"></div>
+    <div id="md-lista"></div>
+    <button class="md-btn sec" onclick="exportBackup()">💾 Guardar copia de seguridad (incluye los documentos)</button>
+  </div>
 </div>
 
 <!-- SCREEN: CONTACTO -->
@@ -5249,7 +5311,7 @@ function getActivePuntosDoneCount() {
 }
 
 // ─── STATE ──────────────────────────────────────────────────
-const APP_VERSION = 227;
+const APP_VERSION = 228;
 // Auto-sync visible version badge from APP_VERSION constant (no manual update needed)
 document.addEventListener('DOMContentLoaded', () => {
   const badge = document.getElementById('sidebar-version-badge');
@@ -5467,12 +5529,13 @@ function navTo(key) {
                           document.getElementById('sidebar').classList.contains('open');
   try { closeSidebar(); } catch(e) {}
   const map = {
-    'midia':            () => { showScreen('midia'); initMiDia(); markVisited('midia'); },
+    'midia':            () => { showScreen('midia'); initMiDia(); markVisited('midia'); if (typeof instAvisoPintar === 'function') instAvisoPintar(); },
     'guia':             () => { showScreen('guia'); initGuia(); markVisited('guia'); },
     'manifiesto':       () => { showScreen('manifiesto'); initManifiesto(); markVisited('manifiesto'); },
     'contrato':         () => { showScreen('manifiesto'); initManifiesto(); markVisited('manifiesto'); },
     'tramites':         () => { showScreen('tramites'); initTramites(); markVisited('tramites'); },
     'finanzas':         () => { showScreen('finanzas'); initFinanzas(); markVisited('finanzas'); },
+    'docs':             () => { showScreen('docs'); initDocs(); },
     'prologo':          () => { showScreen('prologo'); renderInicioSection('prologo', 'prologo-content'); renderReadBtn('prologo'); },
     'epilogo':          () => { showScreen('epilogo'); renderInicioSection('epilogo', 'epilogo-content'); renderReadBtn('epilogo'); },
     'contacto':         () => { showScreen('contacto'); },
@@ -12595,6 +12658,7 @@ function bkPintar() {
   const ck = document.getElementById('bk-clave');
   if (ck) { ck.checked = !!state.backupClave && bkCifradoDisponible(); ck.disabled = !bkCifradoDisponible(); }
   const no = document.getElementById('bk-clave-no'); if (no) no.style.display = bkCifradoDisponible() ? 'none' : '';
+  if (typeof instAvisoPintar === 'function') instAvisoPintar();
 }
 
 // ---------- contraseña opcional ----------
@@ -12661,7 +12725,7 @@ async function exportBackup() {
   if (state.backupIncludeDocs !== false && typeof ptDocsAll === 'function') {
     try {
       const docs = await ptDocsAll();
-      contenido.docs = await Promise.all(docs.map(async d => ({ id: d.id, nombre: d.nombre, tipo: d.tipo, size: d.size, cat: d.cat, fecha: d.fecha, data: await ptB64(d.blob) })));
+      contenido.docs = await Promise.all(docs.map(async d => ({ id: d.id, nombre: d.nombre, tipo: d.tipo, size: d.size, cat: d.cat, fecha: d.fecha, nota: d.nota || '', archivo: d.archivo || '', data: await ptB64(d.blob) })));
     } catch (e) { console.warn('Backup docs', e); }
   }
   // Format 2: Kopfzeile immer lesbar; Inhalt offen (wie Format 1) oder verschlüsselt
@@ -12757,6 +12821,27 @@ async function importBackup() {
   let c;
   try { c = await bkLeer(file); } catch (e) { bkAvisoError(e); return; }
   if (!confirm(t('backupImportConfirm'))) return;
+  // v228: Erst die Dokumente vollständig einlesen, dann in EINER Transaktion ersetzen.
+  // Scheitert etwas, bleibt alles wie vorher (alte Dokumente und alte Daten) und die Person erfährt es.
+  if (Array.isArray(c.docs) && typeof ptDb === 'function') {
+    try {
+      const neu = [];
+      for (const x of c.docs) {
+        const blob = await (await fetch(x.data)).blob();
+        neu.push({ id: x.id, nombre: x.nombre, tipo: x.tipo, size: x.size, cat: x.cat, fecha: x.fecha, nota: x.nota || '', archivo: x.archivo || '', blob });
+      }
+      const db = await ptDb();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('docs', 'readwrite'), st = tx.objectStore('docs');
+        st.clear(); neu.forEach(d => st.put(d));
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error('abort'));
+      });
+    } catch (e) {
+      console.warn('Import docs', e);
+      alert('No se pudo recuperar la copia: los documentos no caben o el archivo está dañado.\n\nNo se ha cambiado nada: tus datos y documentos siguen como estaban.' + (e && e.name === 'QuotaExceededError' ? '\n\nFalta espacio en el móvil. Libera espacio y vuelve a intentarlo.' : ''));
+      return;
+    }
+  }
   _finRestored = false; // keine Zwischenspeicherung des alten DOM mehr
   BACKUP_KEYS.forEach(k => localStorage.removeItem(k));
   Object.keys(c.data).forEach(k => { if (BACKUP_KEYS.includes(k)) localStorage.setItem(k, c.data[k]); });
@@ -12766,16 +12851,6 @@ async function importBackup() {
     st.lastBackupAt = c.meta.createdAt || new Date().toISOString(); st.backupPendiente = false;
     localStorage.setItem('mc_state', JSON.stringify(st));
   } catch (e) {}
-  // v223: Dokumente nur ersetzen, wenn die Sicherung welche enthält
-  if (Array.isArray(c.docs) && typeof ptTx === 'function') {
-    try {
-      await ptTx('readwrite', st => st.clear());
-      for (const x of c.docs) {
-        const blob = await (await fetch(x.data)).blob();
-        await ptDocPut({ id: x.id, nombre: x.nombre, tipo: x.tipo, size: x.size, cat: x.cat, fecha: x.fecha, blob });
-      }
-    } catch (e) { console.warn('Import docs', e); }
-  }
   alert(t('backupImportDone'));
   window.location.replace(window.location.pathname + '?v=' + Date.now());
 }
@@ -15771,10 +15846,12 @@ async function ptDocsAdd(inp) {
   inp.value = ''; ptRenderDocs();
 }
 async function ptRenderDocs() {
-  const box = document.getElementById('pt-docs-list'); if (!box) return;
+  const box = document.getElementById('pt-docs-list');
   let docs = [];
-  try { docs = await ptDocsAll(); } catch (e) { box.innerHTML = '<p class="pt-note">Este navegador no permite guardar documentos.</p>'; return; }
-  if (!docs.length) box.innerHTML = '<p class="pt-note" style="text-align:center">Todavía no hay documentos.</p>';
+  try { docs = await ptDocsAll(); } catch (e) { if (box) box.innerHTML = '<p class="pt-note">Este navegador no permite guardar documentos.</p>'; return; }
+  window._mdHayDocs = docs.length > 0;
+  if (!box) {} // v228: die Liste steht jetzt unter «Mis documentos»
+  else if (!docs.length) box.innerHTML = '<p class="pt-note" style="text-align:center">Todavía no hay documentos.</p>';
   else {
     const cats = [...new Set(docs.map(d => d.cat))];
     box.innerHTML = cats.map(c => `<div class="card"><div class="card-body"><div class="pt-item-h">${ptEsc(c)}</div>` +
@@ -15805,6 +15882,124 @@ async function ptDocQuitar(id) {
 }
 const ptB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
 // Sicherung: gemeinsame Funktion exportBackup()/importBackup() (Haupt-Script)
+
+// ============================================================
+// v228: MIS DOCUMENTOS — eigener Teil, dieselbe Datenbank wie Finanzas › Documentos
+// Ordner nach dem Weg einer zugewanderten Person; Name, Nota, Ver, Compartir, Borrar.
+// ============================================================
+const MD_CARPETAS = [
+  ['Identidad y pasaporte', 'pasaporte, cédula, partida de nacimiento'],
+  ['Residencia: NIE, TIE y permisos', 'resolución, TIE, resguardos, citas'],
+  ['Padrón y vivienda', 'volante de empadronamiento, contrato de alquiler'],
+  ['Trabajo y Seguridad Social', 'número de la Seguridad Social, contratos, nóminas, vida laboral'],
+  ['Salud', 'tarjeta sanitaria, informes'],
+  ['Estudios y títulos', 'títulos, notas, homologación, cursos'],
+  ['Bancos e impuestos', 'cuenta, préstamos, renta'],
+  ['Contratos y seguros', 'móvil, seguros, otros contratos'],
+  ['General', '']
+];
+const mdEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let _mdAbierta = null;
+const mdTam = b => (b = b || 0) < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1024 / 1024).toFixed(1) + ' MB';
+function mdCarpetas(docs) {
+  const fijas = MD_CARPETAS.map(c => c[0]);
+  const aptos = (typeof pt === 'object' && pt && Array.isArray(pt.aptos)) ? pt.aptos.map(a => '🏠 ' + a.nombre) : [];
+  const extra = [...new Set((docs || []).map(d => d.cat).filter(c => c && !fijas.includes(c) && !aptos.includes(c)))];
+  return fijas.concat(aptos, extra);
+}
+async function mdRender() {
+  const box = document.getElementById('md-lista'); if (!box) return;
+  let docs = [];
+  try { docs = await ptDocsAll(); }
+  catch (e) { box.innerHTML = '<div class="md-aviso"><b>Este navegador no permite guardar documentos.</b>Puede que estés en una ventana privada. Abre la app en una ventana normal o instálala.</div>'; return; }
+  window._mdHayDocs = docs.length > 0;
+  const carpetas = mdCarpetas(docs);
+  const sel = document.getElementById('md-carpeta');
+  if (sel) { const v = sel.value; sel.innerHTML = carpetas.map(c => `<option>${mdEsc(c)}</option>`).join(''); if (v && carpetas.includes(v)) sel.value = v; }
+  const ej = Object.fromEntries(MD_CARPETAS);
+  box.innerHTML = carpetas.map(c => {
+    const mios = docs.filter(d => (d.cat || 'General') === c).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    if (!mios.length && !MD_CARPETAS.some(x => x[0] === c)) return '';
+    return `<details class="md-carpeta"${_mdAbierta === c ? ' open' : ''}><summary>${mdEsc(c)} <small>${mios.length}</small></summary><div class="md-cuerpo">` +
+      (ej[c] ? `<div class="md-ej">Por ejemplo: ${mdEsc(ej[c])}</div>` : '') +
+      (mios.length ? mios.map(d => `<div class="md-doc"><span>${(d.tipo || '').startsWith('image/') ? '🖼️' : '📄'}</span>
+        <div class="n">${mdEsc(d.nombre)}<small>${mdEsc(d.fecha)} · ${mdTam(d.size)}${d.nota ? ' · ' + mdEsc(d.nota) : ''}</small></div>
+        <button onclick="ptDocOpen('${mdEsc(d.id)}')">Ver</button><button onclick="mdCompartir('${mdEsc(d.id)}')">Compartir</button><button class="del" onclick="mdBorrar('${mdEsc(d.id)}')" aria-label="Borrar">✕</button></div>`).join('')
+        : '<div class="md-vacio">Todavía no hay documentos aquí.</div>') + '</div></details>';
+  }).join('');
+  const esp = document.getElementById('md-espacio');
+  if (esp && navigator.storage && navigator.storage.estimate) {
+    navigator.storage.estimate().then(e => { esp.textContent = `${docs.length} documento${docs.length === 1 ? '' : 's'} · usado ${(e.usage / 1024 / 1024).toFixed(1)} MB de unos ${(e.quota / 1024 / 1024 / 1024).toFixed(1)} GB disponibles.`; }).catch(() => {});
+  }
+  if (typeof bkPintar === 'function') bkPintar();
+}
+function mdElegido(inp) {
+  const n = document.getElementById('md-nombre');
+  if (n && !n.value && inp.files && inp.files.length === 1) n.placeholder = inp.files[0].name.replace(/\.[^.]+$/, '');
+}
+async function mdGuardar() {
+  const inp = document.getElementById('md-archivo');
+  const archivos = inp && inp.files ? Array.from(inp.files) : [];
+  if (!archivos.length) { alert('Elige primero una foto o un archivo.'); return; }
+  const cat = document.getElementById('md-carpeta').value || 'General';
+  const nombre = document.getElementById('md-nombre').value.trim();
+  const nota = document.getElementById('md-nota').value.trim();
+  try {
+    if (typeof finRequestPersist === 'function') { _finPersistAsked = false; finRequestPersist(); }
+    const hoy = new Date().toISOString().slice(0, 10);
+    for (let i = 0; i < archivos.length; i++) {
+      const f = archivos[i];
+      const n = nombre ? (archivos.length > 1 ? `${nombre} (${i + 1})` : nombre) : f.name.replace(/\.[^.]+$/, '');
+      await ptDocPut({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), nombre: n, archivo: f.name, tipo: f.type, size: f.size, cat, fecha: hoy, nota, blob: f });
+    }
+    if (typeof showToast === 'function') showToast(archivos.length === 1 ? 'Documento guardado ✓' : archivos.length + ' documentos guardados ✓');
+    if (typeof bkMarcarPendiente === 'function') bkMarcarPendiente();
+  } catch (e) {
+    alert('No se pudo guardar el documento' + (e && e.name === 'QuotaExceededError' ? ': falta espacio en el móvil.' : ': ' + (e && e.message || e)));
+    return;
+  }
+  inp.value = ''; document.getElementById('md-nombre').value = ''; document.getElementById('md-nombre').placeholder = 'Vacío: el nombre del archivo'; document.getElementById('md-nota').value = '';
+  _mdAbierta = cat;
+  mdRender();
+}
+async function mdCompartir(id) {
+  const d = (await ptDocsAll()).find(x => x.id === id); if (!d) return;
+  const ext = ((d.archivo || '').match(/\.[^.]+$/) || [''])[0] || ((d.tipo || '').includes('pdf') ? '.pdf' : (d.tipo || '').startsWith('image/') ? '.' + d.tipo.split('/')[1] : '');
+  const file = new File([d.blob], d.nombre.endsWith(ext) ? d.nombre : d.nombre + ext, { type: d.tipo || 'application/octet-stream' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: file.name }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function mdBorrar(id) {
+  const d = (await ptDocsAll()).find(x => x.id === id); if (!d) return;
+  if (!confirm('¿Borrar «' + d.nombre + '» de la app?\n\nSi no está en una copia de seguridad, no se puede recuperar.')) return;
+  _mdAbierta = d.cat;
+  await ptDocDel(id); mdRender(); if (typeof ptRenderDocs === 'function') ptRenderDocs();
+}
+function initDocs() { mdRender(); }
+
+// v228: Hinweis «instala la app» überall, wo Daten entstehen (Slots .inst-aviso-slot)
+function instAvisoPintar() {
+  const slots = document.querySelectorAll('.inst-aviso-slot'); if (!slots.length) return;
+  let h = '';
+  try {
+    const standalone = typeof finIsStandalone === 'function' && finIsStandalone();
+    const hay = (typeof bkTieneDatos === 'function' && bkTieneDatos()) || !!window._mdHayDocs;
+    const oculto = state.instAvisoHasta && Date.now() < new Date(state.instAvisoHasta).getTime();
+    if (!standalone && hay && !oculto) {
+      const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const txt = ios
+        ? 'En iPhone, Safari borra los datos de una web si no la abres durante 7 días de uso. Instalada en tu pantalla de inicio, la app no tiene ese límite.'
+        : 'Abierta en el navegador, tus datos pueden borrarse si falta espacio o si se borran los datos de navegación. Instalada, la app los guarda mejor.';
+      h = `<div class="md-aviso" style="background:#fff7e0;border:1px solid #c9a23a;border-radius:14px;padding:13px 14px;margin-bottom:12px;font-size:13px;line-height:1.55;color:#5a4512"><b style="display:block;font-size:14px;margin-bottom:3px">📲 Instala la app para proteger tus datos</b>${txt}
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button onclick="installApp()" style="border:none;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;background:#c9a23a;color:white;font-size:13px">Instalar app</button><button onclick="instAvisoLuego()" style="border:none;border-radius:9px;padding:8px 12px;cursor:pointer;background:none;color:#5a4512;font-size:13px">Más tarde</button></div></div>`;
+    }
+  } catch (e) {}
+  slots.forEach(el => { el.innerHTML = h; });
+}
+function instAvisoLuego() { const d = new Date(); d.setDate(d.getDate() + 14); state.instAvisoHasta = d.toISOString(); saveState(); instAvisoPintar(); }
 
 // ============================================================
 // INICIO
@@ -16786,13 +16981,10 @@ function ptInit() { const _c = pt.cfg.creado; ptTocar(); if (pt.cfg.creado !== _
   <h2 class="section-title">Documentos</h2>
   <p class="section-subtitle">Contratos, escrituras, fotos, recibos — guardados en este móvil</p>
   <div class="card"><div class="card-body">
-    <label class="pt-f"><span>¿De qué es?</span><select id="pt-doc-cat"></select></label>
-    <label class="pt-big pt-file">📎 Añadir foto o PDF
-      <input type="file" id="pt-doc-file" accept="image/*,application/pdf" multiple onchange="ptDocsAdd(this)">
-    </label>
+    <p class="pt-txt">Tus documentos tienen ahora su propio lugar: <b>Mis documentos</b>. Allí los ordenas en carpetas (también una por cada inmueble), les pones nombre y nota, y los compartes cuando un trámite los pide.</p>
+    <button class="pt-big" onclick="navTo('docs')">📁 Abrir Mis documentos</button>
     <div class="pt-note" id="pt-doc-espacio"></div>
   </div></div>
-  <div id="pt-docs-list"></div>
 
   <h3 class="pt-h3">🔒 Copia de seguridad</h3>
   <div class="bk-aviso-slot"></div>
