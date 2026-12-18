@@ -1302,6 +1302,34 @@
   /* badge-gold (in tramites-Kontext) → navy variante */
   .tint-tramites .badge-gold { background: rgba(26,42,74,0.10) !important; color: #1a2a4a !important; }
 
+  /* v232: Kopfzeile wie in allen Bereichen — kleine Knöpfe «Atrás» und «No me siento bien» nebeneinander */
+  .tint-tramites .screen-actionbar, .tint-docs .screen-actionbar {
+    border-bottom: none; padding: 10px 20px; gap: 8px;
+    display: flex; align-items: center; justify-content: flex-start;
+  }
+  .tint-docs .screen-actionbar { background: #e4e8df; }
+  .tint-docs .action-back {
+    flex: 0 0 auto; margin-left: -10px; padding: 5px 10px;
+    background: rgba(45,64,41,0.14); color: #2d4029; border: none; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    gap: 4px; min-width: 0; width: auto; justify-content: flex-start;
+  }
+  .tint-tramites .action-emerg, .tint-docs .action-emerg {
+    flex: 0 0 auto; padding: 5px 10px;
+    background: rgba(74,103,65,0.16); color: #4a6741; border: none; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    gap: 4px; min-width: 0; width: auto; justify-content: flex-start;
+  }
+  .tint-tramites .action-back, .tint-docs .action-back { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+  .tint-finanzas .screen-actionbar { padding: 10px 20px; gap: 8px; display: flex; align-items: center; justify-content: flex-start; border-bottom: none; }
+  .tint-finanzas .action-back, .tint-finanzas .action-emerg { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+  .tint-prologo .screen-actionbar, .tint-midia .screen-actionbar { padding: 10px 20px !important; gap: 8px; display: flex; align-items: center; justify-content: flex-start; }
+  .tint-prologo .action-back, .tint-prologo .action-emerg { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; }
+  .tint-tramites .tramites-hero::before { display: none; }
+  /* v232: Themen als ruhiges Raster, zwei gleich breite Spalten statt Flattersatz */
+  #tramites-pills { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #tramites-pills .tpill { width: 100%; margin: 0; text-align: center; justify-content: center; }
+
   /* ============================================
      PRÓLOGO / EPÍLOGO — Cream-Buchklammer + Gold
      bg #f5f0e8, accent var(--gold) #c8922a
@@ -4598,7 +4626,8 @@
 <style>
 .tint-docs { background: #e4e8df; min-height: calc(100vh - 52px); }
 #screen-docs .md-wrap { padding: 8px 16px 40px; max-width: 640px; margin: 0 auto; }
-#screen-docs h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #2d4029; margin: 10px 2px 4px; }
+#screen-docs h2 { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 22px; line-height: 1.2; letter-spacing: 0.2px; color: #2d4029; margin: 0 2px 4px; }
+#screen-docs .md-tag { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; color: #2d4029; margin: 6px 2px 8px; }
 #screen-docs .md-sub { font-size: 13px; color: #55634f; margin: 0 2px 14px; line-height: 1.5; }
 #screen-docs .md-card { background: #fbfaf6; border: 1px solid rgba(45,64,41,.18); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
 #screen-docs .md-card-t { font-weight: 700; font-size: 14px; color: #2d4029; margin-bottom: 8px; }
@@ -4631,6 +4660,7 @@
 </style>
   <div class="screen-actionbar"><button class="action-back" onclick="goBack()">← <span class="back-label" data-i18n="backLabel">Atrás</span></button><button class="action-emerg" onclick="openEmergencia()" data-i18n="emergBtn">🌿 No me siento bien</button></div>
   <div class="md-wrap">
+    <div class="md-tag">Tus papeles</div>
     <h2>Mis documentos</h2>
     <p class="md-sub">Pasaporte, NIE, padrón, contratos, títulos… Todo a mano, en tu móvil, para cada trámite. Nadie más los ve.</p>
     <div class="bk-aviso-slot"></div>
@@ -5313,7 +5343,7 @@ function getActivePuntosDoneCount() {
 }
 
 // ─── STATE ──────────────────────────────────────────────────
-const APP_VERSION = 231;
+const APP_VERSION = 232;
 // Auto-sync visible version badge from APP_VERSION constant (no manual update needed)
 document.addEventListener('DOMContentLoaded', () => {
   const badge = document.getElementById('sidebar-version-badge');
