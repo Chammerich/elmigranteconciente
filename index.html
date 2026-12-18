@@ -4328,6 +4328,7 @@
   <div class="home-emerg-row">
     <button class="home-emerg-pill" onclick="openEmergencia()"><span>🌿</span><span data-i18n="emergBannerText">No me siento bien — Ayuda inmediata</span></button>
   </div>
+  <div id="mud-slot" style="margin:10px 16px 0;"></div>
   <div class="home-divider"><div></div><span>⚖︎</span><div></div></div>
   <div class="home-screen">
     <div class="home-prologo-group" id="home-prologo-group">
@@ -5311,7 +5312,7 @@ function getActivePuntosDoneCount() {
 }
 
 // ─── STATE ──────────────────────────────────────────────────
-const APP_VERSION = 228;
+const APP_VERSION = 229;
 // Auto-sync visible version badge from APP_VERSION constant (no manual update needed)
 document.addEventListener('DOMContentLoaded', () => {
   const badge = document.getElementById('sidebar-version-badge');
@@ -12821,13 +12822,20 @@ async function importBackup() {
   let c;
   try { c = await bkLeer(file); } catch (e) { bkAvisoError(e); return; }
   if (!confirm(t('backupImportConfirm'))) return;
-  // v228: Erst die Dokumente vollständig einlesen, dann in EINER Transaktion ersetzen.
-  // Scheitert etwas, bleibt alles wie vorher (alte Dokumente und alte Daten) und die Person erfährt es.
+  if (!(await bkAplicar(c))) return;
+  alert(t('backupImportDone'));
+  window.location.replace(window.location.pathname + '?v=' + Date.now());
+}
+
+// v229: Eine gelesene Sicherung anwenden — aus einer Datei (Dokumente als data-URL)
+// oder aus dem Umzug (Dokumente als Blob). Erst alles lesen, dann in EINER Transaktion ersetzen;
+// scheitert etwas, bleibt alles wie vorher, und die Person erfährt es. Rückgabe: true/false.
+async function bkAplicar(c) {
   if (Array.isArray(c.docs) && typeof ptDb === 'function') {
     try {
       const neu = [];
       for (const x of c.docs) {
-        const blob = await (await fetch(x.data)).blob();
+        const blob = x.blob instanceof Blob ? x.blob : await (await fetch(x.data)).blob();
         neu.push({ id: x.id, nombre: x.nombre, tipo: x.tipo, size: x.size, cat: x.cat, fecha: x.fecha, nota: x.nota || '', archivo: x.archivo || '', blob });
       }
       const db = await ptDb();
@@ -12838,22 +12846,128 @@ async function importBackup() {
       });
     } catch (e) {
       console.warn('Import docs', e);
-      alert('No se pudo recuperar la copia: los documentos no caben o el archivo está dañado.\n\nNo se ha cambiado nada: tus datos y documentos siguen como estaban.' + (e && e.name === 'QuotaExceededError' ? '\n\nFalta espacio en el móvil. Libera espacio y vuelve a intentarlo.' : ''));
-      return;
+      alert('No se pudieron recuperar los datos: los documentos no caben o los datos están dañados.\n\nNo se ha cambiado nada: tus datos y documentos siguen como estaban.' + (e && e.name === 'QuotaExceededError' ? '\n\nFalta espacio en el móvil. Libera espacio y vuelve a intentarlo.' : ''));
+      return false;
     }
   }
   _finRestored = false; // keine Zwischenspeicherung des alten DOM mehr
   BACKUP_KEYS.forEach(k => localStorage.removeItem(k));
   Object.keys(c.data).forEach(k => { if (BACKUP_KEYS.includes(k)) localStorage.setItem(k, c.data[k]); });
-  // Die Datei, aus der gerade wiederhergestellt wurde, IST die letzte Kopie
+  // Die Daten, aus denen gerade wiederhergestellt wurde, SIND die letzte Kopie
   try {
     const st = JSON.parse(c.data.mc_state);
-    st.lastBackupAt = c.meta.createdAt || new Date().toISOString(); st.backupPendiente = false;
+    st.lastBackupAt = (c.meta && c.meta.createdAt) || new Date().toISOString(); st.backupPendiente = false;
     localStorage.setItem('mc_state', JSON.stringify(st));
   } catch (e) {}
-  alert(t('backupImportDone'));
-  window.location.replace(window.location.pathname + '?v=' + Date.now());
+  return true;
 }
+
+// ============================================================
+// v229: NOS MUDAMOS — Umzug von elmigranteconciente.com (ohne «s») nach elmigranteconsciente.com
+// Der Browser trennt den Speicher nach Adresse. Die alte Adresse öffnet die neue in einem Fenster
+// und übergibt Daten und Dokumente direkt im Handy (postMessage, nur an die genau benannte Adresse).
+// Kein Server, nichts geht durchs Netz. Klappt das nicht (z. B. installierte App auf dem iPhone),
+// bleibt Plan B: Kopie speichern und unter der neuen Adresse «Restaurar».
+// ============================================================
+const MUD_ACTIVA = false; // wird true, sobald die neue Adresse ausgeliefert wird
+let MUD_NUEVO = 'https://elmigranteconsciente.com';
+let MUD_VIEJOS = ['https://elmigranteconciente.com', 'https://www.elmigranteconciente.com', 'https://chammerich.github.io'];
+const MUD_LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+try { // Probe nur auf dem eigenen Rechner: zwei Adressen desselben lokalen Servers
+  if (MUD_LOCAL && localStorage.getItem('mud_test')) {
+    const tst = JSON.parse(localStorage.getItem('mud_test')); MUD_NUEVO = tst.nuevo; MUD_VIEJOS = tst.viejos;
+  }
+} catch (e) {}
+const mudEsViejo = () => (MUD_ACTIVA || MUD_LOCAL) && MUD_VIEJOS.includes(location.origin);
+const mudEsNuevo = () => location.origin === MUD_NUEVO;
+const mudDominio = () => MUD_NUEVO.replace(/^https?:\/\//, '');
+
+function mudPintar() {
+  const el = document.getElementById('mud-slot'); if (!el) return;
+  if (!mudEsViejo()) { el.innerHTML = ''; return; }
+  const hecho = !!state.mudadoAt;
+  const titulo = hecho ? '✓ Tus datos ya están en la nueva dirección' : '🏡 Nos mudamos';
+  const texto = hecho
+    ? 'Desde ahora abre la app en <a href="' + MUD_NUEVO + '/">' + mudDominio() + '</a> e instálala allí. Esta dirección dejará de funcionar más adelante.'
+    : 'La app tiene una nueva dirección: <b>' + mudDominio() + '</b> (con «s»). Tus datos y documentos vienen contigo con un toque. Nada pasa por internet: van de una ventana a otra dentro de tu móvil.';
+  const boton = hecho
+    ? '<button onclick="window.open(MUD_NUEVO + \'/\', \'_blank\')">Abrir la app nueva</button>'
+    : '<button onclick="mudIniciar()">Llevar mis datos</button>';
+  el.innerHTML = '<div class="mud-card"><b>' + titulo + '</b><span>' + texto + '</span>' + boton + '<div class="mud-planb" id="mud-planb" style="display:none"></div></div>';
+}
+
+async function mudPaquete() {
+  try { finFlush(); saveState(); } catch (e) {}
+  const data = {};
+  BACKUP_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data[k] = v; });
+  if (!data.mc_state) data.mc_state = JSON.stringify(state || {});
+  let docs = [];
+  try { docs = (await ptDocsAll()).map(d => ({ id: d.id, nombre: d.nombre, tipo: d.tipo, size: d.size, cat: d.cat, fecha: d.fecha, nota: d.nota || '', archivo: d.archivo || '', blob: d.blob })); } catch (e) {}
+  return { app: BACKUP_APP_ID, appVersion: APP_VERSION, createdAt: new Date().toISOString(), data, docs };
+}
+
+function mudPlanB(motivo) {
+  const pb = document.getElementById('mud-planb'); if (!pb) return;
+  pb.style.display = '';
+  pb.innerHTML = motivo + '<br><br><b>Plan B, en dos pasos:</b><br>1. Guarda una copia de seguridad.<br>2. Abre <a href="' + MUD_NUEVO + '/" target="_blank">' + mudDominio() + '</a> y, en el menú, toca «Restaurar copia de seguridad».' +
+    '<div class="mud-fila"><button onclick="exportBackup()">💾 Guardar copia</button><button onclick="window.open(MUD_NUEVO + \'/\', \'_blank\')">Abrir la app nueva</button></div>';
+}
+
+function mudIniciar() {
+  const w = window.open(MUD_NUEVO + '/?mudanza=1', '_blank');
+  if (!w) { mudPlanB('Tu navegador no dejó abrir la nueva dirección.'); return; }
+  let listo = false;
+  const fin = setTimeout(() => { if (!listo) { window.removeEventListener('message', oir); mudPlanB('No se pudo conectar con la nueva dirección.'); } }, 25000);
+  async function oir(ev) {
+    if (ev.origin !== MUD_NUEVO || ev.source !== w || !ev.data) return;
+    if (ev.data.tipo === 'mud-listo' && !listo) {
+      listo = true; clearTimeout(fin);
+      try { w.postMessage({ tipo: 'mud-datos', paquete: await mudPaquete() }, MUD_NUEVO); }
+      catch (e) { mudPlanB('No se pudieron preparar tus datos.'); }
+    } else if (ev.data.tipo === 'mud-hecho') {
+      window.removeEventListener('message', oir);
+      state.mudadoAt = new Date().toISOString(); saveState(); mudPintar();
+    } else if (ev.data.tipo === 'mud-error') {
+      window.removeEventListener('message', oir);
+      mudPlanB('La nueva dirección no guardó tus datos.');
+    }
+  }
+  window.addEventListener('message', oir);
+}
+
+// Neue Adresse: mit ?mudanza=1 aus der alten geöffnet → Daten annehmen
+function mudRecibir() {
+  if (!mudEsNuevo() || !/[?&]mudanza=1/.test(location.search) || !window.opener) return;
+  const caja = document.createElement('div');
+  caja.className = 'mud-modal';
+  caja.innerHTML = '<div class="mud-caja"><b>🏡 Recibiendo tus datos…</b><span>No cierres esta ventana.</span></div>';
+  document.body.appendChild(caja);
+  const decir = html => { caja.querySelector('.mud-caja').innerHTML = html; };
+  async function oir(ev) {
+    if (!MUD_VIEJOS.includes(ev.origin) || ev.source !== window.opener || !ev.data || ev.data.tipo !== 'mud-datos') return;
+    window.removeEventListener('message', oir);
+    const p = ev.data.paquete;
+    try {
+      if (!p || p.app !== BACKUP_APP_ID || !p.data || typeof p.data.mc_state !== 'string') throw new Error('formato');
+      const hay = (typeof bkTieneDatos === 'function' && bkTieneDatos()) || ((await ptDocsAll().catch(() => [])).length > 0);
+      if (hay && !confirm('En esta dirección ya hay datos.\n\n¿Reemplazarlos por los que traes de la dirección antigua?')) {
+        ev.source.postMessage({ tipo: 'mud-error' }, ev.origin); caja.remove(); return;
+      }
+      const ok = await bkAplicar({ data: p.data, docs: p.docs, meta: { createdAt: p.createdAt } });
+      if (!ok) { ev.source.postMessage({ tipo: 'mud-error' }, ev.origin); caja.remove(); return; }
+      ev.source.postMessage({ tipo: 'mud-hecho' }, ev.origin);
+      decir('<b>✓ Tus datos ya están aquí</b><span>' + (p.docs || []).length + ' documento(s) incluidos. Ahora instala la app desde esta dirección.</span><button onclick="location.replace(location.pathname + \'?v=\' + Date.now())">Continuar</button>');
+    } catch (e) {
+      try { ev.source.postMessage({ tipo: 'mud-error' }, ev.origin); } catch (x) {}
+      decir('<b>No se pudieron recibir tus datos</b><span>Vuelve a la dirección antigua y usa el plan B: guardar una copia y restaurarla aquí.</span><button onclick="this.closest(\'.mud-modal\').remove()">Cerrar</button>');
+    }
+  }
+  window.addEventListener('message', oir);
+  // Ohne Daten: nur «bereit». Daten werden nur von den genau benannten alten Adressen angenommen.
+  window.opener.postMessage({ tipo: 'mud-listo' }, '*');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try { mudPintar(); mudRecibir(); } catch (e) { console.warn('mudanza', e); } });
+else setTimeout(() => { try { mudPintar(); mudRecibir(); } catch (e) { console.warn('mudanza', e); } }, 0);
 
 let _ratesRequested = false;
 function initFinanzas() {
@@ -16101,6 +16215,17 @@ function ptInit() { const _c = pt.cfg.creado; ptTocar(); if (pt.cfg.creado !== _
 #screen-finanzas .pt-dsec { font-family: 'DM Sans', sans-serif; font-size: 15px; color: #6a5830; margin: 18px 0 8px; }
 
 /* v226: copia de seguridad — aviso en rojo y diálogo de contraseña (valen en toda la app) */
+/* v229: Nos mudamos */
+.mud-card { background: #eef3ea; border: 1.5px solid #4d6a47; border-radius: 14px; padding: 14px 16px; color: #24361f; font-size: 13.5px; line-height: 1.55; }
+.mud-card b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+.mud-card a { color: #2d4029; font-weight: 700; }
+.mud-card button, .mud-caja button { margin-top: 10px; background: #4d6a47; color: white; border: 0; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.mud-planb { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(45,64,41,.25); font-size: 13px; }
+.mud-fila { display: flex; gap: 8px; flex-wrap: wrap; }
+.mud-fila button { background: white; color: #2d4029; border: 1px solid #4d6a47; }
+.mud-modal { position: fixed; inset: 0; background: rgba(26,18,8,.75); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.mud-caja { background: #fbfaf6; border-radius: 16px; padding: 22px 20px; max-width: 360px; width: 100%; color: #24361f; font-size: 14px; line-height: 1.55; }
+.mud-caja b { display: block; font-size: 17px; margin-bottom: 6px; }
 .bk-aviso { background: #fdecea; border: 1px solid #c0392b; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; color: #8a1f14; }
 .bk-aviso b { display: block; font-size: 15px; margin-bottom: 4px; }
 .bk-aviso span { display: block; font-size: 13px; line-height: 1.5; }
